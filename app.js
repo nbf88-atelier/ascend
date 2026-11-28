@@ -1,5 +1,5 @@
 /* app.js — ASCEND, moteur.
-   Version de l'appli : 3.3 (LOT 5, étape 9 : ligne d'écran courte pour une semaine sans programme).
+   Version de l'appli : 3.4 (LOT 6 : hors ligne, mise à jour d'un seul bloc, icône, démarrage).
    JavaScript pur, sans bibliothèque.
    Base IndexedDB « ascend » : l'adresse nbf88-atelier.github.io est partagée
    avec d'éventuels autres projets, qui utilisent d'autres noms de base. */
@@ -7,7 +7,7 @@
 var ASCEND = (function () {
   "use strict";
 
-  var VERSION_APPLI = "3.3";
+  var VERSION_APPLI = "3.4";
   var VERSION_STOCKAGE = 1;
   var NOM_BASE = "ascend";
   var VERSION_BASE = 1;
@@ -2457,7 +2457,8 @@ var ASCEND = (function () {
       var zoneTexte = $("zone-import"), res = $("resultat-import"), bt = $("bouton-importer");
       if (res) vider(res);
       if (bt) bt.disabled = true;
-      var fin = function (r) { if (bt) bt.disabled = false; return r; };
+      operations++; // pas de mise à jour pendant un import
+      var fin = function (r) { if (bt) bt.disabled = false; operations--; appliquerMiseAJour(); return r; };
       var texte = zoneTexte ? zoneTexte.value : "";
       var lu = lireProgramme(texte);
       if (!lu.ok) { if (res) afficherRefus(doc, res, lu, null, presse); return Promise.resolve(fin(lu)); }
@@ -2582,6 +2583,7 @@ var ASCEND = (function () {
       if (ecr) { ecr.hidden = true; vider(ecr); }
       afficherMateriel();
       majRappel();
+      win.setTimeout ? win.setTimeout(appliquerMiseAJour, 0) : appliquerMiseAJour(); // libre à l'accueil
       var etat = stockage.lire(), zone = $("liste-seances"), titre = $("programme-actif");
       if (!zone || !etat) return;
       vider(zone);
@@ -2746,10 +2748,57 @@ var ASCEND = (function () {
     if (btSauv) btSauv.addEventListener("click", function () { exporterSauvegarde(); });
 
 
+
+    /* ---------- Mise à jour (LOT 6) ----------
+       Le service worker installe la nouvelle version d'un seul bloc (code, bibliothèque, contrat),
+       puis attend. L'appli l'active quand elle est libre : ni séance en cours, ni import,
+       ni restauration. Les données (IndexedDB) ne sont jamais touchées. */
+    var operations = 0, restaurationOuverte = false, versionEnAttente = null;
+    function appliLibre() { return operations === 0 && !restaurationOuverte && !((enCours && !enCours.resume) || aReprendre); }
+    function appliquerMiseAJour() {
+      if (!versionEnAttente || !appliLibre()) return false;
+      var w = versionEnAttente; versionEnAttente = null;
+      try { w.postMessage({ type: "activer" }); } catch (e) { /* rien */ }
+      return true;
+    }
+    var swNav = deps.serviceWorker !== undefined ? deps.serviceWorker : (nav && nav.serviceWorker ? nav.serviceWorker : null);
+    if (swNav && typeof swNav.register === "function") {
+      var avaitControleur = !!swNav.controller, rechargee = false;
+      swNav.addEventListener("controllerchange", function () {
+        if (!avaitControleur || rechargee) { avaitControleur = true; return; } // première installation : rien à recharger
+        rechargee = true;
+        if (win.location && typeof win.location.reload === "function") win.location.reload();
+      });
+      Promise.resolve().then(function () { return swNav.register("sw.js"); }).then(function (reg) {
+        function suivre(w) {
+          if (!w) return;
+          var pret2 = function () { if (w.state === "installed" && swNav.controller) { versionEnAttente = w; appliquerMiseAJour(); } };
+          w.addEventListener("statechange", pret2); pret2();
+        }
+        if (reg.waiting && swNav.controller) { versionEnAttente = reg.waiting; appliquerMiseAJour(); }
+        reg.addEventListener("updatefound", function () { suivre(reg.installing); });
+        if (doc.addEventListener) doc.addEventListener("visibilitychange", function () {
+          if (!doc.hidden) { try { reg.update(); } catch (e) { /* hors ligne */ } }
+        });
+      }, function () { /* pas de service worker : l'appli marche en ligne */ });
+    }
+    /* « Mise à jour installée : version X. », une seule fois après le passage. */
+    function annoncerVersion() {
+      return stockage.lireCle("version_vue").then(function (v) {
+        if (v && v !== VERSION_APPLI) {
+          var za = $("alertes");
+          if (za) { var p = el(doc, "p", "alerte", "Mise à jour installée : version " + VERSION_APPLI + "."); p.id = "annonce-version"; za.insertBefore(p, za.firstChild); }
+        }
+        return v === VERSION_APPLI ? null : stockage.ecrireCle("version_vue", VERSION_APPLI);
+      });
+    }
+
     /* ---------- Restauration ---------- */
     var aRestaurer = null;
     function zoneRestaurer(ouverte) {
       var b = $("bloc-reglages"), z = $("zone-restaurer");
+      restaurationOuverte = !!ouverte; // pas de mise à jour pendant une restauration
+      if (!ouverte) appliquerMiseAJour();
       if (b) b.hidden = ouverte; if (z) z.hidden = !ouverte;
       aRestaurer = null;
       var d = $("detail-restauration"); if (d) vider(d);
@@ -3503,6 +3552,7 @@ var ASCEND = (function () {
     pret.then(function (r) {
       if (!r || !r.ok) return r;
       majDerniereSauvegarde();
+      annoncerVersion();
       return stockage.lireCle("seance_en_cours").then(function (st) {
         if (st && !enCours) aReprendre = st;
         afficherAccueil();
@@ -3510,7 +3560,7 @@ var ASCEND = (function () {
     });
 
     return { stockage: stockage, pret: pret, lancerVerification: lancerVerification, importer: importer, lireFichier: lireFichier,
-             commencer: commencer, reprendre: reprendre, effacer: effacer, afficherAujourdhui: afficherAujourdhui, afficherMesures: afficherMesures, afficherBilan: afficherBilan, exporterSauvegarde: exporterSauvegarde, preparerRestauration: preparerRestauration, restaurer: restaurer, afficherAccueil: afficherAccueil, enCours: function () { return enCours; }, tic: tic, maintien: maintien };
+             commencer: commencer, reprendre: reprendre, appliLibre: function () { return appliLibre(); }, versionEnAttente: function () { return versionEnAttente; }, effacer: effacer, afficherAujourdhui: afficherAujourdhui, afficherMesures: afficherMesures, afficherBilan: afficherBilan, exporterSauvegarde: exporterSauvegarde, preparerRestauration: preparerRestauration, restaurer: restaurer, afficherAccueil: afficherAccueil, enCours: function () { return enCours; }, tic: tic, maintien: maintien };
   }
 
   return {
