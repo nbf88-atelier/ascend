@@ -1,5 +1,5 @@
 /* app.js — ASCEND, moteur.
-   Version de l'appli : 3.1 (LOT 5, étape 8 : restaurer une sauvegarde ; pesée exclue effacée).
+   Version de l'appli : 3.3 (LOT 5, étape 9 : ligne d'écran courte pour une semaine sans programme).
    JavaScript pur, sans bibliothèque.
    Base IndexedDB « ascend » : l'adresse nbf88-atelier.github.io est partagée
    avec d'éventuels autres projets, qui utilisent d'autres noms de base. */
@@ -7,7 +7,7 @@
 var ASCEND = (function () {
   "use strict";
 
-  var VERSION_APPLI = "3.1";
+  var VERSION_APPLI = "3.3";
   var VERSION_STOCKAGE = 1;
   var NOM_BASE = "ascend";
   var VERSION_BASE = 1;
@@ -1048,16 +1048,22 @@ var ASCEND = (function () {
   var PRIORITES = { epaules: ["epaules", "arriere_epaules"], bras: ["biceps", "triceps", "avant_bras"], poitrine: ["poitrine"],
                     dos: ["dos", "lombaires"], jambes: ["cuisses", "ischios", "fessiers", "mollets"], ventre: ["ventre", "obliques"] };
   var MESSAGES_BILAN = {
-    pas_de_programme: ["Aucun programme pour cette semaine.", "Importe le programme de la semaine, puis recommence."]
+    pas_de_programme: ["Aucun programme importé.", "Importe un programme, puis recommence."]
   };
+  /* Semaine sans son programme dans l'appli (décision de Nicolas, 28/11, 19:25). */
+  var MENTION_SANS_PROGRAMME = "Pas de programme de la semaine dans l'appli : séances non suivies."; // commentaire, mot pour mot (prompt Coach, section 11)
+  var ECRAN_SANS_PROGRAMME = "Pas de programme cette semaine : séances non suivies."; // écran, 10 mots au plus (décision du 28/11, 19:29)
 
   function moyenne(l) { return l.length ? l.reduce(function (t, x) { return t + x; }, 0) / l.length : null; }
 
   function calculerBilan(etat, semaine, ctx) {
     var lundi = lundiSemaine(semaine), du = jourLocal(lundi), au = jourLocal(plusJours(lundi, 6));
     var dans = function (d) { return d >= du && d <= au; };
-    var prog = etat.programmes.filter(function (p) { return p.semaine === semaine; })[0]
-      || etat.programmes.filter(function (p) { return p.id === etat.reglages.programme_actif && p.semaine === semaine; })[0];
+    var prog = etat.programmes.filter(function (p) { return p.semaine === semaine; })[0];
+    var sansProgramme = !prog;
+    if (sansProgramme) { // le dernier programme importé : le programme actif, sinon le dernier de la liste
+      prog = etat.programmes.filter(function (p) { return p.id === etat.reglages.programme_actif; })[0] || etat.programmes[etat.programmes.length - 1];
+    }
     if (!prog) { var m = MESSAGES_BILAN.pas_de_programme; return { ok: false, code: "pas_de_programme", cause: m[0], correction: m[1] }; }
     var lib = {}; (ctx.bibliotheque ? ctx.bibliotheque.exercices : []).forEach(function (x) { lib[x.id] = x; });
 
@@ -1097,7 +1103,7 @@ var ASCEND = (function () {
       });
     });
     var faites = seances.map(function (x) { return x.seance_id; });
-    var manquees = prog.seances.filter(function (x) { return !contient(faites, x.id); }).map(function (x) {
+    var manquees = sansProgramme ? [] : prog.seances.filter(function (x) { return !contient(faites, x.id); }).map(function (x) {
       var o = { seance_id: x.id }, r = ctx.raisons && ctx.raisons[x.id];
       if (r && String(r).trim()) o.raison = String(r).trim().slice(0, 120);
       return o;
@@ -1138,7 +1144,7 @@ var ASCEND = (function () {
     }); });
 
     // Commentaire : mentions des séances (dans l'ordre), puis le mot libre
-    var mentions = [];
+    var mentions = sansProgramme ? [MENTION_SANS_PROGRAMME] : []; // toujours en tête
     seances.forEach(function (sc) {
       var l = ctx.mentions && ctx.mentions[sc.date + "|" + sc.seance_id];
       if (l && l.length) mentions = mentions.concat(l);
@@ -1163,7 +1169,7 @@ var ASCEND = (function () {
       douleurs: douleurs
     };
     if (com.texte) bilan.commentaire = com.texte;
-    return { ok: true, bilan: bilan, commentaire: com, mentions: mentions, suspecte: suspecte };
+    return { ok: true, bilan: bilan, commentaire: com, mentions: mentions, suspecte: suspecte, sansProgramme: sansProgramme };
   }
 
   /* Pesée suspecte : sur les deux semaines, celle qui s'écarte le plus de la médiane ; à égalité, la plus récente. */
@@ -2840,7 +2846,12 @@ var ASCEND = (function () {
         zone.appendChild(el(doc, "p", "texte", dates.charAt(0).toUpperCase() + dates.slice(1) + "."));
         var ctxB = { bibliotheque: c.bibliotheque, maintenant: maintenant, raisons: bilanCourant.raisons, motLibre: bilanCourant.motLibre, mentions: mentions, exclues: exclues };
         var r = calculerBilan(etat, sem, ctxB);
-        if (!r.ok) { var zr = el(doc, "div", "resultat-materiel"); zone.appendChild(zr); afficherRefus(doc, zr, r, null, presse); return r; }
+        if (!r.ok) { // pas un fichier de Coach : message seul, sans « Copier pour Coach »
+          var zr = el(doc, "div", "refus"); zone.appendChild(zr);
+          zr.appendChild(el(doc, "p", "refus-cause", r.cause)); zr.appendChild(el(doc, "p", "refus-correction", r.correction));
+          return r;
+        }
+        if (r.sansProgramme) zone.appendChild(el(doc, "p", "alerte", ECRAN_SANS_PROGRAMME));
         var suspecte = r.suspecte;
         // Résumé : la moyenne sans la pesée suspecte (aperçu) ou sans les pesées déjà exclues
         var vue = suspecte ? calculerBilan(etat, sem, Object.assign({}, ctxB, { exclues: exclues.concat([suspecte.date]) })) : r;
@@ -3570,6 +3581,8 @@ var ASCEND = (function () {
     texteDerniereSauvegarde: texteDerniereSauvegarde,
     texteSuspecte: texteSuspecte,
     texteExclue: texteExclue,
+    MENTION_SANS_PROGRAMME: MENTION_SANS_PROGRAMME,
+    ECRAN_SANS_PROGRAMME: ECRAN_SANS_PROGRAMME,
     effacerPesee: effacerPesee,
     resumeBilan: resumeBilan,
     lireMesure: lireMesure,
