@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "ASCEND test",
+  "short_name": "ASCEND test",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111418",
+  "theme_color": "#111418",
+  "lang": "fr",
+  "icons": [
+    { "src": "icone-180.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
