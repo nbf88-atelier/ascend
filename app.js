@@ -1,5 +1,5 @@
 /* app.js — ASCEND, moteur.
-   Version de l'appli : 3.4 (LOT 6 : hors ligne, mise à jour d'un seul bloc, icône, démarrage).
+   Version de l'appli : 3.5 (LOT 6 : écran de démarrage retiré, décision du 28/11, 20:10).
    JavaScript pur, sans bibliothèque.
    Base IndexedDB « ascend » : l'adresse nbf88-atelier.github.io est partagée
    avec d'éventuels autres projets, qui utilisent d'autres noms de base. */
@@ -7,7 +7,7 @@
 var ASCEND = (function () {
   "use strict";
 
-  var VERSION_APPLI = "3.4";
+  var VERSION_APPLI = "3.5";
   var VERSION_STOCKAGE = 1;
   var NOM_BASE = "ascend";
   var VERSION_BASE = 1;
