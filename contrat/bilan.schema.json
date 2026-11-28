@@ -1284,6 +1284,11 @@
           "muscle": "fessiers",
           "tours": 1.5,
           "seances": 1
+        },
+        {
+          "muscle": "ventre",
+          "tours": 1.5,
+          "seances": 1
         }
       ],
       "volume_par_priorite": [
@@ -1314,8 +1319,8 @@
         },
         {
           "priorite": "ventre",
-          "tours": 0,
-          "seances": 0
+          "tours": 1.5,
+          "seances": 1
         }
       ],
       "propositions_suivi": [

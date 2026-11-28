@@ -1,5 +1,5 @@
 /* app.js — ASCEND, moteur.
-   Version de l'appli : 2.3 (LOT 4, étape 9 : durée faite d'un seul côté pré-remplie).
+   Version de l'appli : 3.1 (LOT 5, étape 8 : restaurer une sauvegarde ; pesée exclue effacée).
    JavaScript pur, sans bibliothèque.
    Base IndexedDB « ascend » : l'adresse nbf88-atelier.github.io est partagée
    avec d'éventuels autres projets, qui utilisent d'autres noms de base. */
@@ -7,7 +7,7 @@
 var ASCEND = (function () {
   "use strict";
 
-  var VERSION_APPLI = "2.3";
+  var VERSION_APPLI = "3.1";
   var VERSION_STOCKAGE = 1;
   var NOM_BASE = "ascend";
   var VERSION_BASE = 1;
@@ -956,6 +956,353 @@ var ASCEND = (function () {
     var d = date || new Date();
     var m = d.getMonth() + 1, j = d.getDate();
     return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (j < 10 ? "0" : "") + j;
+  }
+
+
+  /* ==========================================================
+     SUIVI HORS SÉANCE (LOT 5) — « Aujourd'hui » : poids et sommeil.
+     Pas de protéines (décision de Nicolas, 28/11, 18:28).
+     Correction possible sur les 7 derniers jours.
+     ========================================================== */
+  var JOURS_CORRIGEABLES = 7;
+  var NOMS_JOURS = ["dim.", "lun.", "mar.", "mer.", "jeu.", "ven.", "sam."];
+  var MESSAGES_SUIVI = {
+    poids_format: "Entre un poids comme 70,5.",
+    poids_decimale: "Une décimale au plus.",
+    poids_bornes: "Poids entre 30 et 250 kg.",
+    sommeil: "Sommeil entre 1 et 5.",
+    jour: "Jour hors des 7 derniers jours."
+  };
+
+  /* Les 7 jours corrigeables, du plus récent au plus ancien : [{ date, libelle }]. */
+  function joursCorrigeables(maintenant) {
+    var l = [];
+    for (var i = 0; i < JOURS_CORRIGEABLES; i++) {
+      var d = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate() - i, 12);
+      l.push({ date: jourLocal(d), libelle: i === 0 ? "Auj." : i === 1 ? "Hier" : NOMS_JOURS[d.getDay()] + " " + d.getDate() });
+    }
+    return l;
+  }
+
+  /* Poids saisi : vide → null ; « 70,5 » ou « 70.5 » → 70.5 ; une décimale au plus ; 30 à 250 kg. */
+  function lirePoids(texte) {
+    var t = String(texte === undefined || texte === null ? "" : texte).trim().replace(",", ".");
+    if (t === "") return { ok: true, valeur: null };
+    if (!/^\d+(\.\d+)?$/.test(t)) return { ok: false, message: MESSAGES_SUIVI.poids_format };
+    if (/\.\d{2,}$/.test(t)) return { ok: false, message: MESSAGES_SUIVI.poids_decimale };
+    var n = Number(t);
+    if (n < 30 || n > 250) return { ok: false, message: MESSAGES_SUIVI.poids_bornes };
+    return { ok: true, valeur: n };
+  }
+
+  /* Note un jour dans suivi_quotidien. valeurs : { pesee_kg: nombre|null, sommeil: 1..5|null }.
+     null efface le champ ; un jour sans rien disparaît. Renvoie { ok } ou { ok:false, message }. */
+  function noterJour(etat, date, valeurs, maintenant) {
+    var permis = joursCorrigeables(maintenant).map(function (j) { return j.date; });
+    if (!contient(permis, date)) return { ok: false, message: MESSAGES_SUIVI.jour };
+    var s = valeurs.sommeil;
+    if (s !== null && s !== undefined && !(s === 1 || s === 2 || s === 3 || s === 4 || s === 5)) return { ok: false, message: MESSAGES_SUIVI.sommeil };
+    var lp = valeurs.pesee_kg === null || valeurs.pesee_kg === undefined ? { ok: true, valeur: null } : lirePoids(String(valeurs.pesee_kg));
+    if (!lp.ok) return lp;
+    var autres = etat.suivi_quotidien.filter(function (x) { return x.date !== date; });
+    var ancien = etat.suivi_quotidien.filter(function (x) { return x.date === date; })[0] || { date: date };
+    var ligne = { date: date };
+    Object.keys(ancien).forEach(function (k) { if (k !== "date" && k !== "pesee_kg" && k !== "sommeil") ligne[k] = ancien[k]; }); // garde un champ venu d'une sauvegarde
+    if (lp.valeur !== null) ligne.pesee_kg = lp.valeur;
+    if (s !== null && s !== undefined) ligne.sommeil = s;
+    if (Object.keys(ligne).length > 1) autres.push(ligne);
+    autres.sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : 0; });
+    etat.suivi_quotidien = autres;
+    return { ok: true, vide: Object.keys(ligne).length === 1 };
+  }
+
+
+
+  /* Lundi d'une semaine ISO « AAAA-Www », à midi (heure locale). */
+  function lundiSemaine(semaine) {
+    var a = Number(semaine.slice(0, 4)), n = Number(semaine.slice(6));
+    var j4 = new Date(a, 0, 4, 12), decal = (j4.getDay() + 6) % 7;
+    return new Date(a, 0, 4 - decal + (n - 1) * 7, 12);
+  }
+  function plusJours(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12); }
+  /* « du 23 au 29/11 » ; à cheval sur deux mois : « du 30/11 au 6/12 ». */
+  function texteSemaine(semaine) {
+    var l = lundiSemaine(semaine), dmc = plusJours(l, 6);
+    var m2 = (dmc.getMonth() + 1 < 10 ? "0" : "") + (dmc.getMonth() + 1);
+    var debut = l.getMonth() === dmc.getMonth() ? String(l.getDate()) : l.getDate() + "/" + (l.getMonth() + 1 < 10 ? "0" : "") + (l.getMonth() + 1);
+    return "du " + debut + " au " + dmc.getDate() + "/" + m2;
+  }
+  /* Date et heure locales avec fuseau : 2026-12-06T20:00:00+01:00. */
+  function dateHeureLocale(d) {
+    function z(n) { return (n < 10 ? "0" : "") + n; }
+    var o = -d.getTimezoneOffset(), sg = o >= 0 ? "+" : "-"; o = Math.abs(o);
+    return jourLocal(d) + "T" + z(d.getHours()) + ":" + z(d.getMinutes()) + ":" + z(d.getSeconds()) + sg + z(Math.floor(o / 60)) + ":" + z(o % 60);
+  }
+  function arrondi1(x) { return Math.round(x * 10) / 10; }
+
+  /* ==========================================================
+     BILAN DE LA SEMAINE (LOT 5, étape 5) — modèle « bilan » du contrat 1.1.
+     Protéines non suivies : toujours { jours: [] } (décision de Nicolas, 18:28).
+     ctx : { bibliotheque, maintenant, raisons: { seance_id: texte }, motLibre, mentions: { "date|seance_id": [..] } }
+     ========================================================== */
+  var PRIORITES = { epaules: ["epaules", "arriere_epaules"], bras: ["biceps", "triceps", "avant_bras"], poitrine: ["poitrine"],
+                    dos: ["dos", "lombaires"], jambes: ["cuisses", "ischios", "fessiers", "mollets"], ventre: ["ventre", "obliques"] };
+  var MESSAGES_BILAN = {
+    pas_de_programme: ["Aucun programme pour cette semaine.", "Importe le programme de la semaine, puis recommence."]
+  };
+
+  function moyenne(l) { return l.length ? l.reduce(function (t, x) { return t + x; }, 0) / l.length : null; }
+
+  function calculerBilan(etat, semaine, ctx) {
+    var lundi = lundiSemaine(semaine), du = jourLocal(lundi), au = jourLocal(plusJours(lundi, 6));
+    var dans = function (d) { return d >= du && d <= au; };
+    var prog = etat.programmes.filter(function (p) { return p.semaine === semaine; })[0]
+      || etat.programmes.filter(function (p) { return p.id === etat.reglages.programme_actif && p.semaine === semaine; })[0];
+    if (!prog) { var m = MESSAGES_BILAN.pas_de_programme; return { ok: false, code: "pas_de_programme", cause: m[0], correction: m[1] }; }
+    var lib = {}; (ctx.bibliotheque ? ctx.bibliotheque.exercices : []).forEach(function (x) { lib[x.id] = x; });
+
+    // Mesures : pesées, moyenne, évolution, tours, photo
+    var exclues = ctx.exclues || []; // aperçu seulement : moyenne « hors pesée suspecte » sur l'écran
+    var pesable = function (x) { return x.pesee_kg !== undefined && !contient(exclues, x.date); };
+    var suivi = etat.suivi_quotidien.filter(function (x) { return dans(x.date); });
+    var pesees = suivi.filter(pesable).map(function (x) { return { date: x.date, kg: x.pesee_kg }; });
+    var moy = moyenne(pesees.map(function (x) { return x.kg; }));
+    var lundiAvant = plusJours(lundi, -7), duA = jourLocal(lundiAvant), auA = jourLocal(plusJours(lundiAvant, 6));
+    var moyAvant = moyenne(etat.suivi_quotidien.filter(function (x) { return x.date >= duA && x.date <= auA && pesable(x); }).map(function (x) { return x.pesee_kg; }));
+    var evo = null, suspecte = null;
+    if (moy !== null && moyAvant !== null) {
+      evo = arrondi1((arrondi1(moy) - arrondi1(moyAvant)) / arrondi1(moyAvant) * 100);
+      if (evo < -10 || evo > 10) {
+        evo = null; // écart impossible en une semaine : non transmis ; l'écran signale la pesée suspecte
+        suspecte = peseeSuspecte(etat.suivi_quotidien.filter(function (x) { return x.date >= duA && x.date <= au && pesable(x); }));
+      }
+      if (evo === 0) evo = 0; // pas de « -0 »
+    }
+    var mes = etat.mesures.filter(function (x) { return x.semaine === semaine; })[0] || {};
+    var mesures = { pesees: pesees, poids_moyen_kg: moy === null ? null : arrondi1(moy), evolution_poids_pct: evo,
+                    tour_taille_cm: mes.tour_taille_cm !== undefined ? mes.tour_taille_cm : null,
+                    tour_bras_cm: mes.tour_bras_cm !== undefined ? mes.tour_bras_cm : null,
+                    photo_faite: mes.photo_faite === true };
+    var notes = suivi.filter(function (x) { return x.sommeil !== undefined; }).map(function (x) { return { date: x.date, note: x.sommeil }; });
+    var sm = moyenne(notes.map(function (x) { return x.note; }));
+
+    // Séances de la semaine, propositions (règles de suivi, avec l'historique d'avant chaque séance)
+    var seances = etat.historique.filter(function (h) { return dans(h.date); });
+    var propositions = [], cles = {};
+    seances.forEach(function (sc) {
+      var avant = etat.historique.filter(function (h) { return h !== sc && h.date < sc.date; });
+      evaluerSeance(sc, etat.records, prog, ctx.bibliotheque, avant).propositions.forEach(function (p) {
+        var k = p.seance_id + "|" + p.id;
+        if (cles[k] !== undefined) propositions[cles[k]] = p; else { cles[k] = propositions.length; propositions.push(p); }
+      });
+    });
+    var faites = seances.map(function (x) { return x.seance_id; });
+    var manquees = prog.seances.filter(function (x) { return !contient(faites, x.id); }).map(function (x) {
+      var o = { seance_id: x.id }, r = ctx.raisons && ctx.raisons[x.id];
+      if (r && String(r).trim()) o.raison = String(r).trim().slice(0, 120);
+      return o;
+    });
+
+    // Volume : 1 par tour fait au muscle principal, 0,5 par muscle secondaire ; exercices seulement
+    var vol = {}, ordre = [], parSeance = {};
+    seances.forEach(function (sc, i) {
+      sc.exercices.forEach(function (x) {
+        var f = lib[x.id];
+        if (!f || f.categorie !== "exercice") return;
+        var n = (x.realise || []).length;
+        if (!n) return;
+        [[f.muscle_principal, 1]].concat((f.muscles_secondaires || []).map(function (mm) { return [mm, 0.5]; })).forEach(function (c) {
+          if (vol[c[0]] === undefined) { vol[c[0]] = 0; ordre.push(c[0]); parSeance[c[0]] = {}; }
+          vol[c[0]] += n * c[1];
+          parSeance[c[0]][i] = (parSeance[c[0]][i] || 0) + n * c[1];
+        });
+      });
+    });
+    var volumeMuscle = ordre.map(function (mm) {
+      return { muscle: mm, tours: vol[mm], seances: Object.keys(parSeance[mm]).filter(function (i) { return parSeance[mm][i] >= 1; }).length };
+    });
+    var volumePriorite = Object.keys(PRIORITES).map(function (pr) {
+      var t = 0, nb = 0;
+      PRIORITES[pr].forEach(function (mm) { if (vol[mm]) t += vol[mm]; });
+      seances.forEach(function (sc, i) {
+        var u = 0; PRIORITES[pr].forEach(function (mm) { if (parSeance[mm] && parSeance[mm][i]) u += parSeance[mm][i]; });
+        if (u >= 1) nb++;
+      });
+      return { priorite: pr, tours: t, seances: nb };
+    });
+
+    // Douleurs
+    var douleurs = [];
+    seances.forEach(function (sc) { sc.exercices.forEach(function (x) {
+      if (x.douleur_zone) douleurs.push({ date: sc.date, seance_id: sc.seance_id, id: x.id, zone: x.douleur_zone });
+    }); });
+
+    // Commentaire : mentions des séances (dans l'ordre), puis le mot libre
+    var mentions = [];
+    seances.forEach(function (sc) {
+      var l = ctx.mentions && ctx.mentions[sc.date + "|" + sc.seance_id];
+      if (l && l.length) mentions = mentions.concat(l);
+      else if (sc.terminee === false) mentions.push("Séance arrêtée."); // mentions perdues (restauration) : repli
+    });
+    var com = composerCommentaire(mentions, ctx.motLibre || "");
+
+    var bilan = {
+      contrat: "ascend", type: "bilan", version: "1.1",
+      semaine: semaine, du: du, au: au, genere_le: dateHeureLocale(ctx.maintenant || new Date()),
+      programme_id: prog.id,
+      phase: { nom: prog.phase.nom, semaine_numero: prog.phase.semaine_numero, semaines_total: prog.phase.semaines_total, decharge: prog.phase.decharge },
+      materiel: copie(etat.materiel),
+      mesures: mesures,
+      proteines: { jours: [] },
+      sommeil: { jours: notes, moyenne: sm === null ? null : arrondi1(sm) },
+      seances: copie(seances),
+      seances_manquees: manquees,
+      volume_par_muscle: volumeMuscle,
+      volume_par_priorite: volumePriorite,
+      propositions_suivi: propositions,
+      douleurs: douleurs
+    };
+    if (com.texte) bilan.commentaire = com.texte;
+    return { ok: true, bilan: bilan, commentaire: com, mentions: mentions, suspecte: suspecte };
+  }
+
+  /* Pesée suspecte : sur les deux semaines, celle qui s'écarte le plus de la médiane ; à égalité, la plus récente. */
+  function peseeSuspecte(lignes) {
+    var v = lignes.map(function (x) { return x.pesee_kg; }).sort(function (a, b) { return a - b; });
+    var n = v.length, med = n % 2 ? v[(n - 1) / 2] : (v[n / 2 - 1] + v[n / 2]) / 2;
+    var pire = null;
+    // à égalité (deux pesées seulement), la plus récente : c'est elle qui fait l'écart de la semaine
+    lignes.forEach(function (x) {
+      var dx = Math.abs(x.pesee_kg - med), dp = pire ? Math.abs(pire.pesee_kg - med) : -1;
+      if (!pire || dx > dp || (dx === dp && x.date > pire.date)) pire = x;
+    });
+    return pire ? { date: pire.date, kg: pire.pesee_kg } : null;
+  }
+  function texteExclue(date) { var d = date.split("-"); return "Pesée du " + d[2] + "/" + d[1] + " exclue : erreur de saisie."; }
+  /* « Envoyer sans cette pesée » : le poids de ce jour est effacé (le sommeil reste). */
+  function effacerPesee(etat, date) {
+    etat.suivi_quotidien = etat.suivi_quotidien.map(function (x) {
+      if (x.date !== date) return x;
+      var y = copie(x); delete y.pesee_kg; return y;
+    }).filter(function (x) { return Object.keys(x).length > 1; });
+  }
+  function texteSuspecte(date) { var d = date.split("-"); return "Pesée suspecte le " + d[2] + "/" + d[1] + ". Vérifie-la dans Aujourd'hui."; }
+
+  /* Résumé du bilan, 5 lignes. */
+  function resumeBilan(b, horsSuspecte) {
+    function n(x) { return String(x).replace(".", ","); }
+    var m = b.mesures, l = [];
+    var evo = m.evolution_poids_pct === null ? null : (m.evolution_poids_pct > 0 ? "+" : "") + n(m.evolution_poids_pct) + " %";
+    var entre = horsSuspecte ? (evo ? " (" + evo + ", hors pesée suspecte)." : " (hors pesée suspecte).") : (evo ? " (" + evo + ")." : ".");
+    l.push(m.poids_moyen_kg === null ? "Poids moyen : pas de pesée." : "Poids moyen : " + n(m.poids_moyen_kg) + " kg" + entre);
+    l.push(b.sommeil.moyenne === null ? "Sommeil : pas de note." : "Sommeil : " + n(b.sommeil.moyenne) + " sur 5.");
+    l.push("Séances : " + b.seances.length + (b.seances.length > 1 ? " faites, " : " faite, ") + b.seances_manquees.length + (b.seances_manquees.length > 1 ? " manquées." : " manquée."));
+    var c = { monter: 0, garder: 0, baisser: 0, retirer: 0 };
+    b.propositions_suivi.forEach(function (p) { c[p.proposition]++; });
+    var parts = Object.keys(c).filter(function (k) { return c[k]; }).map(function (k) { return c[k] + " " + k; });
+    l.push(parts.length ? "Propositions : " + parts.join(", ") + "." : "Propositions : aucune.");
+    l.push(b.douleurs.length ? "Douleurs : " + b.douleurs.length + "." : "Douleurs : aucune.");
+    return l;
+  }
+
+
+  /* ==========================================================
+     SAUVEGARDE (LOT 5, étape 7) — modèle « sauvegarde » du contrat 1.1.
+     Hors contrat, non sauvegardés : séance en cours, mentions des séances,
+     brouillons du bilan, pesées exclues, journaux internes.
+     ========================================================== */
+  function construireSauvegarde(etat, maintenant) {
+    var s = { contrat: "ascend", type: "sauvegarde", version: "1.1",
+              exporte_le: dateHeureLocale(maintenant), version_appli: VERSION_APPLI };
+    PARTIES.forEach(function (k) { s[k] = copie(etat[k]); });
+    return s;
+  }
+
+  /* Restauration : lecture d'un fichier de sauvegarde (texte), avant vérification. */
+  var MESSAGES_RESTAURATION = {
+    illisible: ["Fichier illisible.", "Choisis un fichier ascend-sauvegarde."],
+    pas_sauvegarde: ["Ce fichier n'est pas une sauvegarde.", "Choisis un fichier ascend-sauvegarde."],
+    non_confirme: ["Remplacement non confirmé.", "Tape REMPLACER pour confirmer."]
+  };
+  function refusRestauration(code) {
+    var m = MESSAGES_RESTAURATION[code];
+    return { ok: false, niveau: "restauration", code: code, cause: m[0], correction: m[1] };
+  }
+  function lireSauvegarde(texte) {
+    var d;
+    try { d = JSON.parse(nettoyerTexte(String(texte || ""))); } catch (e) { return refusRestauration("illisible"); }
+    if (!d || typeof d !== "object" || d.type !== "sauvegarde") return refusRestauration("pas_sauvegarde");
+    return { ok: true, doc: d };
+  }
+  /* Résumé avant « REMPLACER ». */
+  function resumeSauvegarde(d) {
+    var e = String(d.exporte_le).slice(0, 10).split("-");
+    return ["Sauvegarde du " + e[2] + "/" + e[1] + "/" + e[0] + ", appli " + d.version_appli + ".",
+            "Séances : " + d.historique.length + ". Jours de suivi : " + d.suivi_quotidien.length + ".",
+            "Programmes : " + d.programmes.length + ". Records : " + d.records.length + "."];
+  }
+
+  function nomSauvegarde(maintenant) { return "ascend-sauvegarde-" + jourLocal(maintenant) + ".json"; }
+  function texteDerniereSauvegarde(iso) {
+    if (!iso) return "Dernière sauvegarde : jamais.";
+    var d = new Date(iso), j = d.getDate(), m = d.getMonth() + 1;
+    return "Dernière sauvegarde : le " + (j < 10 ? "0" : "") + j + "/" + (m < 10 ? "0" : "") + m + ".";
+  }
+
+  /* « Mesures » hebdomadaires : tour de taille, tour de bras, photo prise oui / non.
+     Semaine ISO en cours, ou la précédente (pour un bilan fait le lundi). La photo reste dans Photos. */
+  var MESURES_BORNES = { taille: [40, 200], bras: [15, 70] };
+  var MESSAGES_MESURES = {
+    format: "Entre une mesure comme 84,5.",
+    decimale: "Une décimale au plus.",
+    taille: "Tour de taille entre 40 et 200 cm.",
+    bras: "Tour de bras entre 15 et 70 cm.",
+    semaine: "Semaine hors de cette semaine ou la précédente."
+  };
+
+  function semainesMesures(maintenant) {
+    var avant = new Date(maintenant.getFullYear(), maintenant.getMonth(), maintenant.getDate() - 7, 12);
+    return [{ semaine: semaineIso(maintenant), libelle: "Cette semaine" }, { semaine: semaineIso(avant), libelle: "Semaine dernière" }];
+  }
+
+  function lireMesure(texte, quoi) {
+    var t = String(texte === undefined || texte === null ? "" : texte).trim().replace(",", ".");
+    if (t === "") return { ok: true, valeur: null };
+    if (!/^\d+(\.\d+)?$/.test(t)) return { ok: false, message: MESSAGES_MESURES.format };
+    if (/\.\d{2,}$/.test(t)) return { ok: false, message: MESSAGES_MESURES.decimale };
+    var n = Number(t), b = MESURES_BORNES[quoi];
+    if (n < b[0] || n > b[1]) return { ok: false, message: MESSAGES_MESURES[quoi] };
+    return { ok: true, valeur: n };
+  }
+
+  /* valeurs : { taille: nombre|null, bras: nombre|null, photo: booléen }.
+     Rien de mesuré et pas de photo : la semaine disparaît. */
+  function noterMesures(etat, semaine, valeurs, maintenant) {
+    if (!contient(semainesMesures(maintenant).map(function (x) { return x.semaine; }), semaine)) return { ok: false, message: MESSAGES_MESURES.semaine };
+    var lt = valeurs.taille === null || valeurs.taille === undefined ? { ok: true, valeur: null } : lireMesure(String(valeurs.taille), "taille");
+    if (!lt.ok) return lt;
+    var lb = valeurs.bras === null || valeurs.bras === undefined ? { ok: true, valeur: null } : lireMesure(String(valeurs.bras), "bras");
+    if (!lb.ok) return lb;
+    var ligne = { semaine: semaine, photo_faite: valeurs.photo === true };
+    if (lt.valeur !== null) ligne.tour_taille_cm = lt.valeur;
+    if (lb.valeur !== null) ligne.tour_bras_cm = lb.valeur;
+    var autres = etat.mesures.filter(function (x) { return x.semaine !== semaine; });
+    var vide = lt.valeur === null && lb.valeur === null && !ligne.photo_faite;
+    if (!vide) autres.push(ligne);
+    autres.sort(function (a, b) { return a.semaine < b.semaine ? -1 : a.semaine > b.semaine ? 1 : 0; });
+    etat.mesures = autres;
+    return { ok: true, vide: vide };
+  }
+
+  /* Rappel discret : vrai si rien n'est noté aujourd'hui (ni poids, ni sommeil). */
+  var TEXTE_RAPPEL = "Rien noté aujourd'hui.";
+  function rappelSuivi(etat, maintenant) {
+    var l = ligneDuJour(etat, jourLocal(maintenant));
+    return !l || (l.pesee_kg === undefined && l.sommeil === undefined);
+  }
+
+  function ligneDuJour(etat, date) {
+    return etat.suivi_quotidien.filter(function (x) { return x.date === date; })[0] || null;
   }
 
   /* ==========================================================
@@ -2048,6 +2395,7 @@ var ASCEND = (function () {
     function lancerVerification() {
       var zone = $("resultat-verification"), ecarts = $("liste-ecarts");
       if (zone) { zone.textContent = MESSAGES_ECRAN.verification_en_cours; zone.className = "resultat"; }
+      var rs = $("resultat-sauvegarde"); if (rs) vider(rs); // un seul message à la fois
       if (ecarts) vider(ecarts);
       var btv = $("lancer-verification"); if (btv) btv.disabled = true;
       var finV = function (r) { if (btv) btv.disabled = false; return r; };
@@ -2204,16 +2552,17 @@ var ASCEND = (function () {
     }
 
     /* Accueil sans défilement : Séances et menu ; chaque carte s'ouvre en page, avec « Retour à l'accueil ». */
-    var PAGES = ["materiel", "import", "reglages"];
+    var PAGES = ["aujourdhui", "mesures", "bilan", "materiel", "import", "reglages"];
     function montrerPage(nom) {
       PAGES.forEach(function (n) { var pg = $("page-" + n); if (pg) pg.hidden = n !== nom; });
       ["carte-seances", "menu-accueil", "alertes"].forEach(function (id) { var x = $(id); if (x) x.hidden = !!nom; });
       if (nom !== "reglages" && $("zone-effacer") && !$("zone-effacer").hidden) zoneEffacer(false);
+      if (nom !== "reglages" && $("zone-restaurer") && !$("zone-restaurer").hidden) zoneRestaurer(false);
       if (win.scrollTo) try { win.scrollTo(0, 0); } catch (e) { /* jsdom */ }
     }
     PAGES.forEach(function (n) {
       var b = $("ouvrir-" + n);
-      if (b) b.addEventListener("click", function () { montrerPage(n); });
+      if (b) b.addEventListener("click", function () { if (n === "aujourdhui") afficherAujourdhui(); if (n === "mesures") afficherMesures(); if (n === "bilan") { bilanCourant = null; afficherBilan(); } montrerPage(n); });
     });
     Array.prototype.forEach.call(doc.querySelectorAll(".retour-page"), function (b) {
       b.addEventListener("click", function () { montrerPage(null); });
@@ -2226,6 +2575,7 @@ var ASCEND = (function () {
       if (acc) acc.hidden = false;
       if (ecr) { ecr.hidden = true; vider(ecr); }
       afficherMateriel();
+      majRappel();
       var etat = stockage.lire(), zone = $("liste-seances"), titre = $("programme-actif");
       if (!zone || !etat) return;
       vider(zone);
@@ -2272,6 +2622,413 @@ var ASCEND = (function () {
         refusVu = false;
         return maintien.demarrer(enCours.etat.coupures || 0).then(function () { afficherEcran(); return enCours; });
       });
+    }
+
+
+    /* ---------- Aujourd'hui ---------- */
+    function majRappel() {
+      var r = $("rappel-suivi"), etat = stockage.lire();
+      if (!r || !etat) return;
+      r.textContent = TEXTE_RAPPEL;
+      r.hidden = !rappelSuivi(etat, deps.horloge ? deps.horloge() : new Date());
+    }
+    var jourChoisi = null, sommeilChoisi = null;
+    function afficherAujourdhui(date) {
+      var zone = $("zone-aujourdhui"), etat = stockage.lire();
+      if (!zone || !etat) return;
+      var maintenant = deps.horloge ? deps.horloge() : new Date();
+      var jours = joursCorrigeables(maintenant);
+      jourChoisi = date || jours[0].date;
+      var ligne = ligneDuJour(etat, jourChoisi) || {};
+      sommeilChoisi = ligne.sommeil || null;
+      vider(zone);
+      var choixJour = el(doc, "div", "choix choix-jour");
+      jours.forEach(function (j) {
+        choixJour.appendChild(bouton(j.libelle, j.date === jourChoisi ? "bouton-choix choisi" : "bouton-choix", function () { afficherAujourdhui(j.date); }));
+      });
+      zone.appendChild(choixJour);
+      zone.appendChild(el(doc, "p", "texte", "Poids du matin, à jeun (kg)"));
+      var champ = el(doc, "input", "champ-suivi", "");
+      champ.id = "saisie-poids";
+      champ.type = "text"; champ.inputMode = "decimal"; champ.autocomplete = "off";
+      champ.value = ligne.pesee_kg !== undefined ? String(ligne.pesee_kg).replace(".", ",") : "";
+      zone.appendChild(champ);
+      zone.appendChild(el(doc, "p", "texte", "Sommeil de la nuit (1 à 5)"));
+      var choixS = el(doc, "div", "choix");
+      [1, 2, 3, 4, 5].forEach(function (n) {
+        var b = bouton(String(n), sommeilChoisi === n ? "bouton-choix choisi" : "bouton-choix", function () {
+          sommeilChoisi = sommeilChoisi === n ? null : n; // second appui : efface
+          Array.prototype.forEach.call(choixS.querySelectorAll("button"), function (x) {
+            x.className = "bouton " + (Number(x.textContent) === sommeilChoisi ? "bouton-choix choisi" : "bouton-choix");
+          });
+        });
+        choixS.appendChild(b);
+      });
+      zone.appendChild(choixS);
+      var msg = el(doc, "p", "resultat", "");
+      msg.id = "resultat-aujourdhui";
+      zone.appendChild(bouton("Enregistrer", "bouton-principal", function () {
+        var lp = lirePoids(champ.value);
+        if (!lp.ok) { msg.textContent = lp.message; msg.className = "resultat resultat-ko"; return Promise.resolve(lp); }
+        var r = null;
+        return stockage.modifier(function (e) {
+          r = noterJour(e, jourChoisi, { pesee_kg: lp.valeur, sommeil: sommeilChoisi }, maintenant);
+          if (!r.ok) throw new Error(r.message);
+        }).then(function (m) {
+          if (!m.ok) { msg.textContent = (r && !r.ok) ? r.message : m.cause; msg.className = "resultat resultat-ko"; return m; }
+          var d = jourChoisi.split("-");
+          msg.textContent = r.vide ? "Rien de noté pour ce jour." : "Noté pour le " + d[2] + "/" + d[1] + ".";
+          msg.className = "resultat resultat-ok";
+          afficherAccueil();
+          return { ok: true };
+        });
+      }));
+      zone.appendChild(msg);
+    }
+
+
+
+
+    /* ---------- Sauvegarde ---------- */
+    function majDerniereSauvegarde() {
+      var z = $("derniere-sauvegarde");
+      if (!z) return Promise.resolve();
+      return stockage.lireCle("derniere_sauvegarde").then(function (iso) { z.textContent = texteDerniereSauvegarde(iso); });
+    }
+    /* Secours : téléchargement du fichier (lien « download »). */
+    function telecharger(nom, texte) {
+      if (deps.telecharger) return Promise.resolve(deps.telecharger(nom, texte));
+      try {
+        var url = win.URL.createObjectURL(new win.Blob([texte], { type: "application/json" }));
+        var a = doc.createElement("a");
+        a.href = url; a.download = nom; doc.body.appendChild(a); a.click(); doc.body.removeChild(a);
+        win.setTimeout(function () { try { win.URL.revokeObjectURL(url); } catch (e) { /* rien */ } }, 60000);
+        return Promise.resolve(true);
+      } catch (e) { return Promise.resolve(false); }
+    }
+    function exporterSauvegarde() {
+      var res = $("resultat-sauvegarde"), bt = $("bouton-sauvegarde");
+      if (bt) bt.disabled = true;
+      // un seul message à la fois sur la page : celui de la vérification s'efface
+      var rv = $("resultat-verification"), le = $("liste-ecarts");
+      if (rv) { rv.textContent = ""; rv.className = "resultat"; } if (le) vider(le);
+      var fin = function (r) { if (bt) bt.disabled = false; return r; };
+      var maintenant = deps.horloge ? deps.horloge() : new Date();
+      return pret.then(function () { return chargerContrat(); }).then(function (c) {
+        var sv = construireSauvegarde(stockage.lire(), maintenant);
+        var vf = verifierFichier(c.validateur, "sauvegarde", sv, { bibliotheque: c.bibliotheque });
+        if (!vf.ok) { if (res) afficherRefus(doc, res, vf, sv, presse); return fin(vf); }
+        var nom = nomSauvegarde(maintenant), texte = JSON.stringify(sv, null, 2);
+        return partagerFichier(nom, texte, { ok: "Sauvegarde exportée.", secours: "" }).then(function (p) {
+          if (p.annule) return p;
+          if (p.ok) return p;
+          return telecharger(nom, texte).then(function (t) {
+            return t ? { ok: true, message: "Fichier téléchargé. Range-le dans Fichiers." }
+                     : { ok: false, message: "Export impossible. Réessaie plus tard." };
+          });
+        }).then(function (p) {
+          var suite = p.ok ? stockage.marquerSauvegarde(maintenant) : Promise.resolve();
+          return suite.then(function () {
+            if (res) { vider(res); res.appendChild(el(doc, "p", p.ok ? "resultat resultat-ok" : "resultat resultat-ko", p.message)); }
+            if (p.ok) { var za = $("alertes"); if (za) Array.prototype.slice.call(za.childNodes).forEach(function (n) { if (/Sauvegarde de plus/.test(n.textContent)) za.removeChild(n); }); }
+            return majDerniereSauvegarde().then(function () { return fin(p); });
+          });
+        });
+      });
+    }
+    var btSauv = $("bouton-sauvegarde");
+    if (btSauv) btSauv.addEventListener("click", function () { exporterSauvegarde(); });
+
+
+    /* ---------- Restauration ---------- */
+    var aRestaurer = null;
+    function zoneRestaurer(ouverte) {
+      var b = $("bloc-reglages"), z = $("zone-restaurer");
+      if (b) b.hidden = ouverte; if (z) z.hidden = !ouverte;
+      aRestaurer = null;
+      var d = $("detail-restauration"); if (d) vider(d);
+      var f = $("fichier-restauration"); if (f) f.value = "";
+    }
+    function seanceEnCours() { return !!((enCours && !enCours.resume) || aReprendre); }
+    /* Étape 1 : un fichier choisi → vérifié (modèle + règles), puis résumé et confirmation. */
+    function preparerRestauration(texte) {
+      var det = $("detail-restauration");
+      if (det) vider(det);
+      aRestaurer = null;
+      var lu = lireSauvegarde(texte);
+      if (!lu.ok) { if (det) afficherRefus(doc, det, lu, null, presse); return Promise.resolve(lu); }
+      return chargerContrat().then(function (c) {
+        var vf = verifierFichier(c.validateur, "sauvegarde", lu.doc, { bibliotheque: c.bibliotheque });
+        if (!vf.ok) { if (det) afficherRefus(doc, det, vf, lu.doc, presse); return vf; }
+        aRestaurer = lu.doc;
+        if (det) {
+          resumeSauvegarde(lu.doc).forEach(function (x) { det.appendChild(el(doc, "p", "reglage", x)); });
+          if (seanceEnCours()) det.appendChild(el(doc, "p", "alerte", "Une séance est en cours. Elle sera perdue."));
+          det.appendChild(el(doc, "p", "texte", "Tout sera remplacé. Tape REMPLACER, puis confirme."));
+          var ch = el(doc, "input", "zone-effacer", "");
+          ch.id = "saisie-remplacer"; ch.type = "text"; ch.autocomplete = "off"; ch.placeholder = "REMPLACER";
+          det.appendChild(ch);
+          det.appendChild(bouton("Remplacer mes données", "bouton-danger", function () { return restaurer(ch.value); }));
+          var rf = el(doc, "p", "resultat", ""); rf.id = "refus-remplacer";
+          det.appendChild(rf);
+        }
+        return { ok: true, resume: resumeSauvegarde(lu.doc), seance_en_cours: seanceEnCours() };
+      });
+    }
+    /* Étape 2 : « REMPLACER » → tout remplacé en une transaction. */
+    function restaurer(saisie) {
+      var rf = $("refus-remplacer");
+      if (!aRestaurer) return Promise.resolve(refusRestauration("illisible"));
+      if (String(saisie || "").trim() !== "REMPLACER") {
+        var r = refusRestauration("non_confirme");
+        if (rf) { rf.textContent = r.cause + " " + r.correction; rf.className = "resultat resultat-ko"; }
+        return Promise.resolve(r);
+      }
+      var d = aRestaurer;
+      return stockage.modifier(function (e) { PARTIES.forEach(function (k) { e[k] = copie(d[k]); }); }).then(function (m) {
+        if (!m.ok) { if (rf) { rf.textContent = m.cause + " " + (m.correction || ""); rf.className = "resultat resultat-ko"; } return m; }
+        // l'ancienne séance en cours et les notes liées aux anciennes données sont oubliées
+        enCours = null; aReprendre = null;
+        return Promise.all(["seance_en_cours", "mentions_seances", "brouillons_bilan"].map(function (k) { return stockage.ecrireCle(k, null); })).then(function () {
+          try { maintien.arreter(); } catch (e) { /* rien */ }
+          zoneRestaurer(false);
+          var e2 = String(d.exporte_le).slice(0, 10).split("-");
+          var res = $("resultat-effacer");
+          if (res) { res.textContent = "Données restaurées. Sauvegarde du " + e2[2] + "/" + e2[1] + "."; res.className = "resultat resultat-ok"; }
+          var zt = $("taille-stockage"); if (zt) zt.textContent = texteTaille(stockage.tailleDonnees());
+          afficherAccueil();
+          return { ok: true };
+        });
+      });
+    }
+    var btOuvRest = $("ouvrir-restaurer");
+    if (btOuvRest) btOuvRest.addEventListener("click", function () { zoneRestaurer(true); var r0 = $("resultat-effacer"); if (r0) r0.textContent = ""; });
+    var btAnnRest = $("annuler-restaurer");
+    if (btAnnRest) btAnnRest.addEventListener("click", function () { zoneRestaurer(false); });
+    var champRest = $("fichier-restauration");
+    if (champRest) champRest.addEventListener("change", function () {
+      var f = champRest.files && champRest.files[0];
+      var lire = f && typeof f.text === "function" ? f.text() : Promise.reject(new Error("illisible"));
+      lire.then(preparerRestauration, function () { preparerRestauration(""); });
+    });
+
+    /* ---------- Bilan de la semaine ---------- */
+    var bilanCourant = null; // { semaine, raisons, motLibre }
+    function brouillonsBilan() { return stockage.lireCle("brouillons_bilan").then(function (x) { return x || {}; }); }
+    function garderBrouillon() {
+      return brouillonsBilan().then(function (b) {
+        b[bilanCourant.semaine] = { raisons: bilanCourant.raisons, motLibre: bilanCourant.motLibre };
+        return stockage.ecrireCle("brouillons_bilan", b);
+      });
+    }
+    function afficherBilan(semaine) {
+      var zone = $("zone-bilan"), etat = stockage.lire();
+      if (!zone || !etat) return Promise.resolve(null);
+      var maintenant = deps.horloge ? deps.horloge() : new Date();
+      var sems = semainesMesures(maintenant);
+      var sem = semaine || (bilanCourant && bilanCourant.semaine) || sems[0].semaine;
+      return Promise.all([chargerContrat(), brouillonsBilan(), stockage.lireCle("mentions_seances")]).then(function (v) {
+        var c = v[0], br = v[1][sem] || {}, mentions = v[2] || {}, exclues = [];
+        bilanCourant = { semaine: sem, raisons: br.raisons || {}, motLibre: br.motLibre || "" };
+        vider(zone);
+        var cs = el(doc, "div", "choix choix-jour");
+        sems.forEach(function (x) {
+          cs.appendChild(bouton(x.libelle, x.semaine === sem ? "bouton-choix choisi" : "bouton-choix", function () { afficherBilan(x.semaine); }));
+        });
+        zone.appendChild(cs);
+        var dates = texteSemaine(sem);
+        zone.appendChild(el(doc, "p", "texte", dates.charAt(0).toUpperCase() + dates.slice(1) + "."));
+        var ctxB = { bibliotheque: c.bibliotheque, maintenant: maintenant, raisons: bilanCourant.raisons, motLibre: bilanCourant.motLibre, mentions: mentions, exclues: exclues };
+        var r = calculerBilan(etat, sem, ctxB);
+        if (!r.ok) { var zr = el(doc, "div", "resultat-materiel"); zone.appendChild(zr); afficherRefus(doc, zr, r, null, presse); return r; }
+        var suspecte = r.suspecte;
+        // Résumé : la moyenne sans la pesée suspecte (aperçu) ou sans les pesées déjà exclues
+        var vue = suspecte ? calculerBilan(etat, sem, Object.assign({}, ctxB, { exclues: exclues.concat([suspecte.date]) })) : r;
+        resumeBilan(vue.bilan, !!suspecte).forEach(function (x) { zone.appendChild(el(doc, "p", "exercice-detail", x)); });
+        if (suspecte) {
+          zone.appendChild(el(doc, "p", "alerte", texteSuspecte(suspecte.date)));
+        }
+        if (r.bilan.seances_manquees.length) {
+          zone.appendChild(bouton("Raisons des séances manquées", "bouton-secondaire", function () { afficherRaisonsBilan(r.bilan, etat); }));
+        }
+        var mot = el(doc, "textarea", "zone-mot", "");
+        mot.id = "mot-libre"; mot.rows = 2; mot.placeholder = "Un mot pour Coach (facultatif)";
+        mot.value = bilanCourant.motLibre;
+        var compte = el(doc, "p", "consigne", "");
+        compte.id = "compte-mot";
+        var msg = el(doc, "div", "resultat-materiel");
+        msg.id = "resultat-bilan";
+        function majCompte() {
+          var cm = composerCommentaire(r.mentions, mot.value);
+          var n = Array.from(cm.texte || "").length;
+          compte.textContent = cm.ok ? n + " sur 300 caractères." : cm.cause; // la correction s'affiche au partage
+          compte.className = cm.ok ? "consigne" : "consigne resultat-ko";
+        }
+        mot.addEventListener("input", function () { bilanCourant.motLibre = mot.value; majCompte(); });
+        mot.addEventListener("change", function () { garderBrouillon(); });
+        zone.appendChild(mot);
+        zone.appendChild(compte);
+        function bilanFinal() {
+          bilanCourant.motLibre = mot.value;
+          return garderBrouillon().then(function () {
+            var rf = calculerBilan(stockage.lire(), sem, { bibliotheque: c.bibliotheque, maintenant: deps.horloge ? deps.horloge() : new Date(), raisons: bilanCourant.raisons, motLibre: bilanCourant.motLibre, mentions: mentions, exclues: exclues });
+            if (!rf.ok) return rf;
+            if (!rf.commentaire.ok) return { ok: false, niveau: "appli", code: rf.commentaire.code, cause: rf.commentaire.cause, correction: rf.commentaire.correction };
+            var vf = verifierFichier(c.validateur, "bilan", rf.bilan, { bibliotheque: c.bibliotheque });
+            if (!vf.ok) { vf.bilan = rf.bilan; return vf; }
+            return { ok: true, bilan: rf.bilan, texte: JSON.stringify(rf.bilan, null, 2) };
+          });
+        }
+        function refuser(x) {
+          vider(msg);
+          if (x.code === "commentaire_trop_long" || x.code === "mentions_trop_longues") { // le compteur dit déjà pourquoi
+            msg.appendChild(el(doc, "p", "resultat resultat-ko", x.correction)); return x;
+          }
+          afficherRefus(doc, msg, x, x.bilan || null, presse); return x;
+        }
+        if (suspecte) {
+          /* Tant que la pesée suspecte n'est ni corrigée ni exclue : deux choix, pas d'envoi. */
+          var dateS = suspecte.date;
+          if (contient(joursCorrigeables(maintenant).map(function (j) { return j.date; }), dateS)) { // corrigeable : 7 derniers jours
+            zone.appendChild(bouton("Ouvrir ce jour", "bouton-principal", function () {
+              afficherAujourdhui(dateS); montrerPage("aujourdhui");
+            }));
+          }
+          zone.appendChild(bouton("Envoyer sans cette pesée", "bouton-secondaire", function () {
+            return stockage.modifier(function (e) { effacerPesee(e, dateS); }).then(function (mm) {
+              if (!mm.ok) return mm;
+              // la mention va en tête du mot libre de la semaine, modifiable
+              var t = texteExclue(dateS), mot0 = (bilanCourant.motLibre || "").trim();
+              if (mot0.indexOf(t) === -1) bilanCourant.motLibre = mot0 ? t + " " + mot0 : t;
+              return garderBrouillon();
+            }).then(function () { return afficherBilan(sem); });
+          }));
+          zone.appendChild(msg);
+          majCompte();
+          return r;
+        }
+        zone.appendChild(bouton("Partager le bilan", "bouton-principal", function () {
+          return bilanFinal().then(function (x) {
+            if (!x.ok) return refuser(x);
+            return partagerFichier("ascend-bilan-" + sem + ".json", x.texte).then(function (p) {
+              vider(msg);
+              msg.appendChild(el(doc, "p", p.ok ? "resultat resultat-ok" : "resultat resultat-ko", p.message));
+              return p;
+            });
+          });
+        }));
+        zone.appendChild(bouton("Copier pour Coach", "bouton-secondaire", function () {
+          return bilanFinal().then(function (x) {
+            if (!x.ok) return refuser(x);
+            return copierTexte(x.texte, presse).then(function (cp) {
+              vider(msg);
+              msg.appendChild(el(doc, "p", cp.ok ? "resultat resultat-ok" : "resultat resultat-ko", cp.ok ? "Bilan copié. Colle-le chez Coach." : cp.message));
+              return cp;
+            });
+          });
+        }));
+        zone.appendChild(msg);
+        majCompte();
+        return r;
+      });
+    }
+
+    function afficherRaisonsBilan(b, etat) {
+      var zone = $("zone-bilan");
+      vider(zone);
+      var prog = etat.programmes.filter(function (p) { return p.id === b.programme_id; })[0];
+      zone.appendChild(el(doc, "p", "texte", "Pourquoi ces séances manquées ? (facultatif)"));
+      var champs = b.seances_manquees.map(function (m) {
+        var s = prog ? prog.seances.filter(function (x) { return x.id === m.seance_id; })[0] : null;
+        zone.appendChild(el(doc, "p", "exercice-detail", s ? s.nom : m.seance_id));
+        var c = el(doc, "input", "zone-effacer", "");
+        c.type = "text"; c.maxLength = 120; c.value = bilanCourant.raisons[m.seance_id] || "";
+        zone.appendChild(c);
+        return [m.seance_id, c];
+      });
+      zone.appendChild(bouton("Enregistrer les raisons", "bouton-principal", function () {
+        champs.forEach(function (x) { var v = x[1].value.trim(); if (v) bilanCourant.raisons[x[0]] = v; else delete bilanCourant.raisons[x[0]]; });
+        return garderBrouillon().then(function () { return afficherBilan(bilanCourant.semaine); });
+      }));
+      zone.appendChild(bouton("Annuler", "bouton-secondaire", function () { return afficherBilan(bilanCourant.semaine); }));
+    }
+
+    /* Partage natif (feuille de partage de l'iPhone) d'un fichier ; secours : message. */
+    function partagerFichier(nom, texte, textes) {
+      textes = textes || { ok: "Bilan partagé.", secours: "Partage impossible ici. Utilise « Copier pour Coach »." };
+      var n = deps.partage !== undefined ? deps.partage : (nav && typeof nav.share === "function" ? nav : null);
+      var fichier = null;
+      try { fichier = new win.File([texte], nom, { type: "application/json" }); } catch (e) { fichier = null; }
+      if (!n || !fichier || (typeof n.canShare === "function" && !n.canShare({ files: [fichier] }))) {
+        return Promise.resolve({ ok: false, impossible: true, message: textes.secours });
+      }
+      return Promise.resolve().then(function () { return n.share({ files: [fichier], title: nom }); }).then(function () {
+        return { ok: true, message: textes.ok };
+      }, function (e) {
+        if (e && e.name === "AbortError") return { ok: false, annule: true, message: "Partage annulé." };
+        return { ok: false, impossible: true, message: textes.secours };
+      });
+    }
+
+    /* ---------- Mesures ---------- */
+    var semaineChoisie = null, photoChoisie = false;
+    function afficherMesures(semaine) {
+      var zone = $("zone-mesures"), etat = stockage.lire();
+      if (!zone || !etat) return;
+      var maintenant = deps.horloge ? deps.horloge() : new Date();
+      var sems = semainesMesures(maintenant);
+      semaineChoisie = semaine || sems[0].semaine;
+      var ligne = etat.mesures.filter(function (x) { return x.semaine === semaineChoisie; })[0] || {};
+      photoChoisie = ligne.photo_faite === true;
+      vider(zone);
+      var cs = el(doc, "div", "choix choix-jour");
+      sems.forEach(function (x) {
+        cs.appendChild(bouton(x.libelle, x.semaine === semaineChoisie ? "bouton-choix choisi" : "bouton-choix", function () { afficherMesures(x.semaine); }));
+      });
+      zone.appendChild(cs);
+      function champ(titre, consigne, valeur) {
+        zone.appendChild(el(doc, "p", "texte", titre));
+        var c = el(doc, "input", "champ-suivi", "");
+        c.type = "text"; c.inputMode = "decimal"; c.autocomplete = "off";
+        c.value = valeur !== undefined ? String(valeur).replace(".", ",") : "";
+        zone.appendChild(c);
+        zone.appendChild(el(doc, "p", "consigne", consigne));
+        return c;
+      }
+      var ct = champ("Tour de taille (cm)", "Au nombril, ventre relâché.", ligne.tour_taille_cm);
+      ct.id = "saisie-taille";
+      var cb = champ("Tour de bras (cm)", "Bras droit, au plus large, relâché.", ligne.tour_bras_cm);
+      cb.id = "saisie-bras";
+      zone.appendChild(el(doc, "p", "texte", "Photo prise ?"));
+      var cp = el(doc, "div", "choix");
+      [["Oui", true], ["Non", false]].forEach(function (o) {
+        cp.appendChild(bouton(o[0], photoChoisie === o[1] ? "bouton-choix choisi" : "bouton-choix", function () {
+          photoChoisie = o[1];
+          Array.prototype.forEach.call(cp.querySelectorAll("button"), function (x) {
+            x.className = "bouton " + ((x.textContent === "Oui") === photoChoisie ? "bouton-choix choisi" : "bouton-choix");
+          });
+        }));
+      });
+      zone.appendChild(cp);
+      zone.appendChild(el(doc, "p", "consigne", "La photo reste dans Photos."));
+      var msg = el(doc, "p", "resultat", "");
+      msg.id = "resultat-mesures";
+      zone.appendChild(bouton("Enregistrer", "bouton-principal", function () {
+        var lt = lireMesure(ct.value, "taille"), lb = lireMesure(cb.value, "bras");
+        var refus = !lt.ok ? lt : !lb.ok ? lb : null;
+        if (refus) { msg.textContent = refus.message; msg.className = "resultat resultat-ko"; return Promise.resolve(refus); }
+        var r = null;
+        return stockage.modifier(function (e) {
+          r = noterMesures(e, semaineChoisie, { taille: lt.valeur, bras: lb.valeur, photo: photoChoisie }, maintenant);
+          if (!r.ok) throw new Error(r.message);
+        }).then(function (m) {
+          if (!m.ok) { msg.textContent = (r && !r.ok) ? r.message : m.cause; msg.className = "resultat resultat-ko"; return m; }
+          msg.textContent = r.vide ? "Rien de noté pour cette semaine." : "Mesures notées, " + texteSemaine(semaineChoisie) + ".";
+          msg.className = "resultat resultat-ok";
+          return { ok: true };
+        });
+      }));
+      zone.appendChild(msg);
     }
 
     /* ---------- Mon matériel ---------- */
@@ -2600,7 +3357,7 @@ var ASCEND = (function () {
     }
     if (deps.sansMinuterie !== true && typeof win.setInterval === "function") win.setInterval(tic, 250);
     if (doc.addEventListener) doc.addEventListener("visibilitychange", function () {
-      if (!doc.hidden) { tic(); if (enCours && !enCours.resume) maintien.auRetour(); }
+      if (!doc.hidden) { tic(); if (enCours && !enCours.resume) maintien.auRetour(); majRappel(); } // nouveau jour : rappel à jour
     });
 
 
@@ -2652,7 +3409,14 @@ var ASCEND = (function () {
           records: etat.records, programme: prog, bibliotheque: c.bibliotheque, historique: etat.historique
         });
         enCours.refuse = refusVu;
+        var mentionsFin = mentionsSeance(enCours.deroule, enCours.etat);
         return maintien.arreter().then(function () {
+          return stockage.lireCle("mentions_seances").then(function (toutes) {
+            toutes = toutes || {};
+            if (mentionsFin.length) toutes[r.seance.date + "|" + r.seance.seance_id] = mentionsFin;
+            return stockage.ecrireCle("mentions_seances", toutes);
+          });
+        }).then(function () {
           return stockage.modifier(function (e) {
             e.historique.push(r.seance);
             e.records = r.records;
@@ -2727,6 +3491,7 @@ var ASCEND = (function () {
 
     pret.then(function (r) {
       if (!r || !r.ok) return r;
+      majDerniereSauvegarde();
       return stockage.lireCle("seance_en_cours").then(function (st) {
         if (st && !enCours) aReprendre = st;
         afficherAccueil();
@@ -2734,7 +3499,7 @@ var ASCEND = (function () {
     });
 
     return { stockage: stockage, pret: pret, lancerVerification: lancerVerification, importer: importer, lireFichier: lireFichier,
-             commencer: commencer, reprendre: reprendre, effacer: effacer, afficherAccueil: afficherAccueil, enCours: function () { return enCours; }, tic: tic, maintien: maintien };
+             commencer: commencer, reprendre: reprendre, effacer: effacer, afficherAujourdhui: afficherAujourdhui, afficherMesures: afficherMesures, afficherBilan: afficherBilan, exporterSauvegarde: exporterSauvegarde, preparerRestauration: preparerRestauration, restaurer: restaurer, afficherAccueil: afficherAccueil, enCours: function () { return enCours; }, tic: tic, maintien: maintien };
   }
 
   return {
@@ -2789,6 +3554,30 @@ var ASCEND = (function () {
     texteCharge: texteCharge,
     texteCible: texteCible,
     texteProfil: texteProfil,
+    joursCorrigeables: joursCorrigeables,
+    lirePoids: lirePoids,
+    rappelSuivi: rappelSuivi,
+    semainesMesures: semainesMesures,
+    texteSemaine: texteSemaine,
+    lundiSemaine: lundiSemaine,
+    dateHeureLocale: dateHeureLocale,
+    calculerBilan: calculerBilan,
+    peseeSuspecte: peseeSuspecte,
+    construireSauvegarde: construireSauvegarde,
+    lireSauvegarde: lireSauvegarde,
+    resumeSauvegarde: resumeSauvegarde,
+    nomSauvegarde: nomSauvegarde,
+    texteDerniereSauvegarde: texteDerniereSauvegarde,
+    texteSuspecte: texteSuspecte,
+    texteExclue: texteExclue,
+    effacerPesee: effacerPesee,
+    resumeBilan: resumeBilan,
+    lireMesure: lireMesure,
+    noterMesures: noterMesures,
+    MESSAGES_MESURES: MESSAGES_MESURES,
+    TEXTE_RAPPEL: TEXTE_RAPPEL,
+    noterJour: noterJour,
+    MESSAGES_SUIVI: MESSAGES_SUIVI,
     dureeFaite: dureeFaite,
     creerMaintien: creerMaintien,
     texteEcranReste: texteEcranReste,

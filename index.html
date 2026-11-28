@@ -24,10 +24,32 @@
     <div class="alertes" id="alertes" aria-live="polite"></div>
 
     <nav class="menu" id="menu-accueil" aria-label="Menu">
+      <p class="rappel" id="rappel-suivi" hidden></p>
+      <button type="button" class="bouton bouton-principal" id="ouvrir-aujourdhui">Aujourd'hui</button>
+      <button type="button" class="bouton bouton-secondaire" id="ouvrir-mesures">Mesures de la semaine</button>
+      <button type="button" class="bouton bouton-secondaire" id="ouvrir-bilan">Bilan de la semaine</button>
       <button type="button" class="bouton bouton-secondaire" id="ouvrir-materiel">Mon matériel</button>
       <button type="button" class="bouton bouton-secondaire" id="ouvrir-import">Importer un programme</button>
       <button type="button" class="bouton bouton-secondaire" id="ouvrir-reglages">Vérification et réglages</button>
     </nav>
+
+    <section class="carte page" id="page-aujourdhui" aria-labelledby="titre-aujourdhui" hidden>
+      <h2 class="carte-titre" id="titre-aujourdhui">Aujourd'hui</h2>
+      <div id="zone-aujourdhui"></div>
+      <button type="button" class="bouton bouton-secondaire retour-page">Retour à l'accueil</button>
+    </section>
+
+    <section class="carte page" id="page-mesures" aria-labelledby="titre-mesures" hidden>
+      <h2 class="carte-titre" id="titre-mesures">Mesures de la semaine</h2>
+      <div id="zone-mesures"></div>
+      <button type="button" class="bouton bouton-secondaire retour-page">Retour à l'accueil</button>
+    </section>
+
+    <section class="carte page" id="page-bilan" aria-labelledby="titre-bilan" hidden>
+      <h2 class="carte-titre" id="titre-bilan">Bilan de la semaine</h2>
+      <div id="zone-bilan"></div>
+      <button type="button" class="bouton bouton-secondaire retour-page">Retour à l'accueil</button>
+    </section>
 
     <section class="carte page" id="page-materiel" aria-labelledby="titre-materiel" hidden>
       <h2 class="carte-titre" id="titre-materiel">Mon matériel</h2>
@@ -57,8 +79,23 @@
         <p class="reglage" id="etat-stockage">Chargement des données…</p>
         <p class="reglage" id="taille-stockage"></p>
         <p class="reglage" id="protection-stockage"></p>
-        <button type="button" class="bouton bouton-danger" id="ouvrir-effacer">Effacer toutes les données</button>
+        <h2 class="carte-titre" id="titre-sauvegarde">Sauvegarde</h2>
+        <p class="reglage" id="derniere-sauvegarde"></p>
+        <button type="button" class="bouton bouton-principal" id="bouton-sauvegarde">Exporter une sauvegarde</button>
+        <div class="resultat-materiel" id="resultat-sauvegarde" aria-live="polite"></div>
+        <div class="barre-actions">
+          <button type="button" class="bouton bouton-secondaire" id="ouvrir-restaurer">Restaurer une sauvegarde</button>
+          <button type="button" class="bouton bouton-danger" id="ouvrir-effacer">Effacer toutes les données</button>
+        </div>
         <p class="resultat" id="resultat-effacer" aria-live="polite"></p>
+      </div>
+      <div id="zone-restaurer" hidden>
+        <h2 class="carte-titre" id="titre-restaurer">Restaurer une sauvegarde</h2>
+        <p class="texte">Choisis un fichier ascend-sauvegarde dans Fichiers.</p>
+        <label class="bouton bouton-principal" for="fichier-restauration">Choisir le fichier</label>
+        <input type="file" class="champ-fichier" id="fichier-restauration">
+        <div id="detail-restauration" aria-live="polite"></div>
+        <button type="button" class="bouton bouton-secondaire" id="annuler-restaurer">Annuler</button>
       </div>
       <div id="zone-effacer" hidden>
         <h2 class="carte-titre" id="titre-effacer">Effacer toutes les données</h2>

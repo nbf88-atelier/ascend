@@ -1,5 +1,6 @@
 # ASCEND — Contrat de données — Conventions communes
-Version du contrat : 1.1 — 28/11/2026 (révision de 16:00)
+Version du contrat : 1.1 — 28/11/2026 (révision de 18:50)
+Révision du 28/11/2026, 18:50 : exemple de bilan corrigé (ventre du goblet squat, 1,5 tour, muscle et priorité) ; 111 tests.
 Révision du 28/11/2026, 16:00 : dates avec heure obligatoirement avec fuseau ; 2 exemples corrigés ; 111 tests.
 
 ## 1. En-tête de chaque fichier
