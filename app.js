@@ -1,5 +1,5 @@
 /* app.js — ASCEND, moteur.
-   Version de l'appli : 1.0 (LOT 3 : moteur complet).
+   Version de l'appli : 2.0 (LOT 4, étape 8 : Mon matériel, reprise, bords d'écran).
    JavaScript pur, sans bibliothèque.
    Base IndexedDB « ascend » : l'adresse nbf88-atelier.github.io est partagée
    avec d'éventuels autres projets, qui utilisent d'autres noms de base. */
@@ -7,7 +7,7 @@
 var ASCEND = (function () {
   "use strict";
 
-  var VERSION_APPLI = "1.0";
+  var VERSION_APPLI = "2.0";
   var VERSION_STOCKAGE = 1;
   var NOM_BASE = "ascend";
   var VERSION_BASE = 1;
@@ -383,7 +383,10 @@ var ASCEND = (function () {
     return { charger: charger, modifier: modifier, lire: lire, effacerTout: effacerTout,
              tailleDonnees: tailleDonnees, texteTaille: texteTailleActuelle,
              donneesProtegees: donneesProtegees, texteProtection: texteProtectionActuelle,
-             marquerSauvegarde: marquerSauvegarde, alertes: alertes, fermer: fermer };
+             marquerSauvegarde: marquerSauvegarde, alertes: alertes, fermer: fermer,
+             /* Données hors contrat (séance en cours…), dans le magasin meta. */
+             lireCle: function (cle) { return ouvrir().then(function () { return lireMeta(cle); }); },
+             ecrireCle: function (cle, valeur) { var o = {}; o[cle] = valeur; return ouvrir().then(function () { return ecrireMeta(o); }); } };
   }
 
 
@@ -1085,6 +1088,18 @@ var ASCEND = (function () {
     }).then(function (r) { return r.ok ? { ok: true, remise: c } : r; });
   }
 
+
+  /* « Mon matériel » : une ligne par profil. */
+  function texteProfil(p, etat, jour) {
+    if (aConfirmer(p) && !etat.reglages.braingain_confirme) return p.nom + " : BRAINGAIN à confirmer.";
+    if (p.disponible_a_partir_du && p.disponible_a_partir_du > jour) {
+      var d = p.disponible_a_partir_du.split("-");
+      return p.nom + " : à partir du " + d[2] + "/" + d[1] + ".";
+    }
+    return p.nom + " : disponible.";
+  }
+  function texteKg(c) { return String(c).replace(".", ",") + " kg"; }
+
   /* Lignes à afficher dans « Mon matériel » pour les charges retirées. */
   function chargesRetirees(etat) {
     if (!etat.reglages.braingain_confirme) return [];
@@ -1144,16 +1159,21 @@ var ASCEND = (function () {
     return avant;
   }
 
+  /* Incomplet : moins de tours faits que prévus (exercice passé, ou séance arrêtée).
+     Il compte pour le record de tour, jamais pour le total ni pour les propositions. */
+  function incomplet(ex) { return ex.realise.length < ex.prevu.length; }
+
   /* Calcule les drapeaux de records d'un exercice fait. */
   function evaluerExercice(ex, avant) {
     var out = copie(ex);
     out.record_avant = copie(avant);
     var tour = maxi(ex.realise), total = somme(ex.realise);
     var fait = !ex.retire && ex.realise.length > 0 && tour > 0;
+    var complet = fait && !incomplet(ex);
     out.record_tour_battu = fait && "meilleur_tour" in avant && tour > avant.meilleur_tour;
-    out.record_total_battu = fait && "meilleur_total" in avant && total > avant.meilleur_total;
+    out.record_total_battu = complet && "meilleur_total" in avant && total > avant.meilleur_total;
     out.nouveau_record_tour = fait && !("meilleur_tour" in avant);
-    out.nouveau_record_total = fait && !("meilleur_total" in avant);
+    out.nouveau_record_total = complet && !("meilleur_total" in avant);
     return out;
   }
 
@@ -1181,7 +1201,7 @@ var ASCEND = (function () {
     if (av.meilleur_tour && (!r.meilleur_tour || r.meilleur_tour.valeur < av.meilleur_tour)) r.meilleur_tour = { valeur: av.meilleur_tour, origine: "historique" };
     if (av.meilleur_total && (!r.meilleur_total || r.meilleur_total.valeur < av.meilleur_total)) r.meilleur_total = { valeur: av.meilleur_total, origine: "historique" };
     if (!r.meilleur_tour || tour > r.meilleur_tour.valeur) r.meilleur_tour = { valeur: tour, date: date, origine: "appli" };
-    if (!r.meilleur_total || total > r.meilleur_total.valeur) r.meilleur_total = { valeur: total, date: date, origine: "appli" };
+    if (!incomplet(ex) && (!r.meilleur_total || total > r.meilleur_total.valeur)) r.meilleur_total = { valeur: total, date: date, origine: "appli" };
     return records;
   }
 
@@ -1200,7 +1220,7 @@ var ASCEND = (function () {
     if (ex.retire) p = ["retirer", RAISONS.retirer];
     else {
       var b = bilanExercice(ex);
-      if (b.rate) p = precedent && !precedent.retire && bilanExercice(precedent).rate ? ["baisser", RAISONS.baisser] : ["garder", RAISONS.garder_rate];
+      if (b.rate) p = precedent && !precedent.retire && !incomplet(precedent) && bilanExercice(precedent).rate ? ["baisser", RAISONS.baisser] : ["garder", RAISONS.garder_rate];
       else if (b.dessus) p = ["monter", RAISONS.monter];
       else p = ["garder", RAISONS.garder_pile];
     }
@@ -1227,7 +1247,7 @@ var ASCEND = (function () {
     if (trouve) return trouve;
     var candidats = [];
     semaineAvant.forEach(function (h) {
-      h.exercices.forEach(function (x) { if (x.id === ex.id && x.charge_kg === ex.charge_kg && !x.retire) candidats.push(x); });
+      h.exercices.forEach(function (x) { if (x.id === ex.id && x.charge_kg === ex.charge_kg && !x.retire && !incomplet(x)) candidats.push(x); });
     });
     if (!candidats.length) return null;
     candidats.sort(function (a, b) { return ecartCible(a) - ecartCible(b); });
@@ -1267,7 +1287,7 @@ var ASCEND = (function () {
       if (ev.nouveau_record_tour || ev.nouveau_record_total) nouveaux++;
       majRecords(nouveauxRecords, ev, seance.date);
       out.exercices.push(ev);
-      propositions.push(proposer(seance.seance_id, ev, resultatPrecedent(precedente, semaineAvant, ex)));
+      if (ex.retire || !incomplet(ex)) propositions.push(proposer(seance.seance_id, ev, resultatPrecedent(precedente, semaineAvant, ex)));
     });
     out.records_battus = battus;
     out.nouveaux_records = nouveaux;
@@ -1344,6 +1364,580 @@ var ASCEND = (function () {
       return { ok: true, remplace: remplace, programme: doc,
                message: (remplace ? "Programme remplacé : " : "Programme importé : ") + doc.nom + "." };
     });
+  }
+
+
+  /* ==========================================================
+     DÉROULÉ D'UNE SÉANCE (LOT 4)
+     Une action par écran : début, réglage, exercice (un écran par tour), repos, fin.
+     Repos à 0 s : pas d'écran. Le réglage du bloc suivant s'affiche pendant le repos
+     qui le précède ; sans repos avant (premier bloc, ou repos à 0), il a son propre écran.
+     ========================================================== */
+  function construireDeroule(programme, seanceId, bibliotheque) {
+    var seance = null;
+    programme.seances.forEach(function (s) { if (s.id === seanceId) seance = s; });
+    if (!seance) return { ok: false, code: "seance_inconnue" };
+    var B = {};
+    (bibliotheque ? bibliotheque.exercices : []).forEach(function (x) { B[x.id] = x; });
+    var etapes = [];
+    etapes.push({ type: "debut", programme_id: programme.id, seance_id: seance.id, nom: seance.nom,
+      intention: seance.intention, but_records: seance.but_records, ce_qui_change: seance.ce_qui_change || [],
+      rappels: seance.rappels || [], decharge: programme.phase.decharge === true,
+      duree_estimee_min: seance.duree_estimee_min, profil: seance.profil,
+      modifies: [] });
+    var blocs = seance.blocs;
+    for (var bi = 0; bi < blocs.length; bi++) {
+      var b = blocs[bi];
+      var reposAvant = bi > 0 ? blocs[bi - 1].repos_avant_bloc_suivant_s : 0;
+      if (b.reglage && b.reglage.length && reposAvant <= 0) {
+        etapes.push({ type: "reglage", bloc: bi + 1, consignes: b.reglage.slice() });
+      }
+      for (var t = 1; t <= b.tours; t++) {
+        for (var ei = 0; ei < b.exercices.length; ei++) {
+          var e = b.exercices[ei], L = B[e.id] || {};
+          var lpp = e.le_plus_possible === "tous_les_tours" || (e.le_plus_possible === "dernier_tour" && t === b.tours);
+          var cible = Array.isArray(e.cible) ? e.cible[t - 1] : e.cible;
+          var etape = { type: "exercice", bloc: bi + 1, type_bloc: b.type, tour: t, tours: b.tours,
+            position: ei + 1, nombre: b.exercices.length, id: e.id, nom: L.nom || e.id,
+            mesure: e.mesure, cible: cible, le_plus_possible: lpp, charge_kg: e.charge_kg,
+            materiel_id: e.materiel_id || null, cotes: L.cotes || 1, consignes: L.consignes || [],
+            record_connu: e.record_connu || null, change: e.change === true, note_change: e.note_change || null };
+          if (e.methode && (e.methode.tours === "tous_les_tours" || t === b.tours)) etape.methode = copie(e.methode);
+          etapes.push(etape);
+          /* Écrans de méthode, juste après l'effort du tour (sans pause, sauf la pause courte). */
+          if (etape.methode) {
+            var m = etape.methode, base = { bloc: bi + 1, tour: t, tours: b.tours, id: e.id, nom: L.nom || e.id, cotes: L.cotes || 1, cible_tour: cible };
+            if (m.type === "charge_baissee") {
+              etapes.push(Object.assign({ type: "methode", methode: "charge_baissee", charge_kg: m.charge_kg_apres,
+                materiel_id: m.materiel_id_apres, cible_apres: m.cible_apres, reprise: 1 }, base));
+            } else if (m.type === "pause_courte") {
+              for (var rp = 1; rp <= m.reprises; rp++) {
+                etapes.push(Object.assign({ type: "methode", methode: "pause", duree_s: m.pause_s, reprise: rp, reprises: m.reprises }, base));
+                etapes.push(Object.assign({ type: "methode", methode: "reprise", cible_apres: m.cible_apres, reprise: rp, reprises: m.reprises,
+                  charge_kg: e.charge_kg, materiel_id: e.materiel_id || null }, base));
+              }
+            } else if (m.type === "tenue_position") {
+              etapes.push(Object.assign({ type: "methode", methode: "tenue", duree_s: m.secondes, position: m.position, reprise: 1 }, base));
+            }
+          }
+          /* « Il t'en restait combien ? » : après le dernier tour, sans « le plus possible ». */
+          if (t === b.tours && e.le_plus_possible === "aucun" && e.mesure === "fois" && L.categorie === "exercice") {
+            etapes.push({ type: "reste", bloc: bi + 1, tour: t, tours: b.tours, id: e.id, nom: L.nom || e.id });
+          }
+          if (e.change && etapes[0].modifies.indexOf(e.id) === -1) etapes[0].modifies.push(e.id);
+          var dernierExercice = ei === b.exercices.length - 1, dernierTour = t === b.tours;
+          if (!dernierExercice) {
+            if (b.repos_entre_exercices_s > 0) etapes.push({ type: "repos", duree_s: b.repos_entre_exercices_s, raison: "entre_exercices", bloc: bi + 1 });
+          } else if (!dernierTour) {
+            if (b.repos_fin_tour_s > 0) etapes.push({ type: "repos", duree_s: b.repos_fin_tour_s, raison: "fin_tour", bloc: bi + 1 });
+          } else if (bi < blocs.length - 1 && b.repos_avant_bloc_suivant_s > 0) {
+            var suivant = blocs[bi + 1];
+            etapes.push({ type: "repos", duree_s: b.repos_avant_bloc_suivant_s, raison: "avant_bloc", bloc: bi + 1,
+              reglage_suivant: suivant.reglage ? suivant.reglage.slice() : [] });
+          }
+        }
+      }
+    }
+    etapes.push({ type: "fin", seance_id: seance.id, but_records: seance.but_records });
+    return { ok: true, seance: seance, etapes: etapes };
+  }
+
+  /* Durée minimale des repos, en secondes (aide à comparer avec la durée estimée). */
+  function dureeRepos(deroule) {
+    return deroule.etapes.reduce(function (t, e) { return t + (e.type === "repos" ? e.duree_s : 0); }, 0);
+  }
+
+
+  /* ==========================================================
+     SÉANCE EN COURS : navigation, saisie, retour, passer
+     État gardé hors contrat (magasin meta, clé « seance_en_cours »).
+     ========================================================== */
+  var RAISONS_PASSER = ["Matériel", "Gêne", "Temps", "Autre"];
+
+  function cleTour(e) { return e.bloc + "|" + e.id + "|" + e.tour; }
+  function cleExercice(e) { return e.bloc + "|" + e.id; }
+
+  function nouvelleSeance(deroule, maintenant) {
+    return { programme_id: deroule.etapes[0].programme_id, seance_id: deroule.etapes[0].seance_id,
+             commencee_le: maintenant || new Date().toISOString(), index: 0,
+             resultats: {}, passes: {}, repos_fin: null };
+  }
+
+  /* Écrans visibles : sans les exercices passés, ni les repos devenus inutiles.
+     Un repos n'est gardé que s'il suit un exercice ; de deux repos qui se suivent,
+     on garde le second (fin de tour ou avant bloc, qui porte le réglage suivant) ;
+     pas de repos juste avant la fin. */
+  function ecransVisibles(deroule, etat) {
+    var E = deroule.etapes, garde = [];
+    for (var i = 0; i < E.length; i++) {
+      var e = E[i];
+      if ((e.type === "exercice" || e.type === "methode" || e.type === "reste") && (etat.passes[cleExercice(e)] || (etat.douleurs || {})[cleExercice(e)])) continue;
+      if (e.type === "repos") {
+        var prec = garde.length ? E[garde[garde.length - 1]] : null;
+        if (!prec || (prec.type !== "exercice" && prec.type !== "methode" && prec.type !== "reste" && prec.type !== "repos")) continue;
+        if (prec.type === "repos") garde.pop();
+      }
+      if (e.type === "fin" && garde.length && E[garde[garde.length - 1]].type === "repos") garde.pop();
+      garde.push(i);
+    }
+    return garde;
+  }
+
+  /* Écran courant (objet), et sa position parmi les écrans visibles. */
+  function ecranCourant(deroule, etat) {
+    var vis = ecransVisibles(deroule, etat);
+    if (vis.indexOf(etat.index) === -1) {
+      var suivant = vis.filter(function (i) { return i > etat.index; })[0];
+      etat.index = suivant !== undefined ? suivant : vis[vis.length - 1];
+    }
+    return { etape: deroule.etapes[etat.index], rang: vis.indexOf(etat.index) + 1, total: vis.length };
+  }
+
+  /* Valeur à afficher dans la saisie : le tour déjà saisi, sinon la cible. */
+  function valeurAffichee(etape, etat) {
+    if (etape.type === "methode") {
+      var vm = (etat.methodes || {})[cleMethode(etape)];
+      return vm !== undefined ? vm : (typeof etape.cible_apres === "number" ? etape.cible_apres : Math.round(etape.cible_tour / 2));
+    }
+    var r = etat.resultats[cleTour(etape)];
+    return r !== undefined ? r : etape.cible;
+  }
+
+  function avancer(deroule, etat) {
+    var vis = ecransVisibles(deroule, etat);
+    var suivant = vis.filter(function (i) { return i > etat.index; })[0];
+    if (suivant !== undefined) etat.index = suivant;
+    return etat;
+  }
+
+  /* Valide le tour : la valeur remplace toute saisie précédente (aucun doublon). */
+  function cleMethode(e) { return cleTour(e) + "|" + e.reprise; }
+
+  /* Bornes de saisie : nombre entier, de 0 à 500 fois, ou de 0 à 3600 s. */
+  var BORNES = { fois: 500, duree: 3600 };
+  var MESSAGES_SAISIE = { entier: "Entre un nombre entier.", hors_bornes: "Nombre entre 0 et " };
+
+  function borneMax(etape) { return etape.type === "exercice" && etape.mesure === "duree" ? BORNES.duree : BORNES.fois; }
+
+  /* Contrôle une saisie (texte du pavé numérique, ou nombre). Hors bornes : refusée. */
+  function controlerSaisie(valeur, etape) {
+    var t = typeof valeur === "number" ? String(valeur) : String(valeur === undefined || valeur === null ? "" : valeur).trim();
+    if (!/^-?\d+$/.test(t)) return { ok: false, message: MESSAGES_SAISIE.entier };
+    var n = Number(t), max = borneMax(etape);
+    if (n < 0 || n > max) return { ok: false, message: MESSAGES_SAISIE.hors_bornes + max + "." };
+    return { ok: true, valeur: n };
+  }
+
+  function validerTour(deroule, etat, valeur) {
+    var e = deroule.etapes[etat.index];
+    var saisie = (e.type === "methode" && (e.methode === "charge_baissee" || e.methode === "reprise")) || e.type === "exercice";
+    if (!saisie) return avancer(deroule, etat);
+    var c = controlerSaisie(valeur, e);
+    if (!c.ok) { etat.erreur_saisie = c.message; return etat; } // refusée : rien n'est noté, on reste
+    delete etat.erreur_saisie;
+    if (e.type === "methode") {
+      etat.methodes = etat.methodes || {};
+      etat.methodes[cleMethode(e)] = c.valeur;
+    } else etat.resultats[cleTour(e)] = c.valeur;
+    return avancer(deroule, etat);
+  }
+
+  /* Retour : écran visible précédent, sans les repos (un repos passé ne se refait pas). */
+  function retour(deroule, etat) {
+    if (etat.arretee && deroule.etapes[etat.index].type === "fin") { // annule l'arrêt
+      etat.index = etat.arretee.index; delete etat.arretee; return etat;
+    }
+    var vis = ecransVisibles(deroule, etat);
+    var avant = vis.filter(function (i) { return i < etat.index && deroule.etapes[i].type !== "repos"; });
+    if (avant.length) etat.index = avant[avant.length - 1];
+    return etat;
+  }
+
+  /* Passer : tout l'exercice (ce bloc) est noté passé, avec sa raison. */
+  function passer(deroule, etat, raison) {
+    var e = deroule.etapes[etat.index];
+    if (e.type !== "exercice" || RAISONS_PASSER.indexOf(raison) === -1) return { ok: false, etat: etat };
+    etat.passes[cleExercice(e)] = { id: e.id, bloc: e.bloc, raison: raison, tour: e.tour };
+    avancer(deroule, etat);
+    return { ok: true, etat: etat };
+  }
+
+  /* Exercices faits, au format du contrat (exercice_fait, sans les champs calculés).
+     Les exercices passés n'y figurent pas : aucun effet sur les records ni sur « raté ». */
+  function exercicesFaits(deroule, etat) {
+    var faits = {}, ordre = [];
+    deroule.etapes.forEach(function (e) {
+      if (e.type !== "exercice" || e.type_bloc === "echauffement" || e.type_bloc === "etirements") return;
+      var k = cleExercice(e);
+      if (!faits[k]) {
+        faits[k] = { id: e.id, charge_kg: e.charge_kg, prevu: [], realise: [], le_plus_possible: "aucun", retire: false };
+        if (e.materiel_id) faits[k].materiel_id = e.materiel_id;
+        ordre.push(k);
+      }
+      if (e.methode && !faits[k].methode) faits[k].methode = e.methode.type;
+      if (e.methode && (e.methode.type === "charge_baissee" || e.methode.type === "pause_courte")) {
+        var reprises = e.methode.type === "pause_courte" ? e.methode.reprises : 1;
+        for (var rp = 1; rp <= reprises; rp++) {
+          var vm = (etat.methodes || {})[cleTour(e) + "|" + rp];
+          if (vm !== undefined) faits[k].fois_apres_methode = (faits[k].fois_apres_methode || 0) + vm;
+        }
+      }
+      faits[k].prevu[e.tour - 1] = e.cible;
+      var r = etat.resultats[cleTour(e)];
+      if (r !== undefined) faits[k].realise[e.tour - 1] = r;
+      if (e.le_plus_possible) faits[k].le_plus_possible = e.tour === e.tours && faits[k].le_plus_possible === "aucun" ? "dernier_tour" : "tous_les_tours";
+    });
+    return ordre.map(function (k) {
+      var f = faits[k];
+      f.realise = f.realise.filter(function (x) { return x !== undefined; });
+      return f;
+    }).map(function (f, i) {
+      var d = (etat.douleurs || {})[ordre[i]];
+      if (d) { f.retire = true; f.douleur_zone = d.zone; }
+      var r = (etat.restes || {})[ordre[i]];
+      if (r !== undefined && f.le_plus_possible === "aucun") f.il_en_restait = r;
+      return f;
+    }).filter(function (f, i) {
+      /* passé sans aucun tour fait : absent ; passé après des tours : gardé, incomplet ; douleur : toujours gardé */
+      return f.retire || f.realise.length > 0 || !etat.passes[ordre[i]];
+    });
+  }
+
+  /* Mentions « Passé : <nom> (<raison>, après n tours). », dans l'ordre de la séance. */
+  function mentionsPasses(deroule, etat) {
+    var vues = {}, liste = [];
+    deroule.etapes.forEach(function (e) {
+      if (e.type !== "exercice") return;
+      var k = cleExercice(e), p = etat.passes[k];
+      if (!p || vues[k]) return;
+      vues[k] = true;
+      var faits = 0;
+      for (var t = 1; t <= e.tours; t++) if (etat.resultats[e.bloc + "|" + e.id + "|" + t] !== undefined) faits++;
+      var apres = faits === 0 ? "" : ", après " + faits + (faits === 1 ? " tour" : " tours");
+      liste.push("Passé : " + e.nom + " (" + p.raison + apres + ").");
+    });
+    return liste;
+  }
+
+  /* Commentaire du bilan : mentions « Passé » en tête, jamais coupées, puis le mot libre.
+     Plus de 300 caractères : l'appli prévient avant l'export. */
+  var MAX_COMMENTAIRE = 300;
+  function composerCommentaire(mentions, motLibre) {
+    var tete = mentions.join(" ");
+    var mot = String(motLibre || "").trim();
+    var texte = tete && mot ? tete + " " + mot : (tete || mot);
+    var longueurTexte = Array.from(texte).length;
+    if (Array.from(tete).length > MAX_COMMENTAIRE) {
+      return { ok: false, code: "mentions_trop_longues", texte: texte,
+               cause: "Trop d'exercices passés pour le commentaire.", correction: "Préviens Coach à part, dans la conversation." };
+    }
+    if (longueurTexte > MAX_COMMENTAIRE) {
+      var place = MAX_COMMENTAIRE - Array.from(tete).length - (tete ? 1 : 0);
+      return { ok: false, code: "commentaire_trop_long", texte: texte, en_trop: longueurTexte - MAX_COMMENTAIRE, place_mot: place,
+               cause: "Commentaire trop long : " + (longueurTexte - MAX_COMMENTAIRE) + " caractères en trop.",
+               correction: "Raccourcis ton mot libre à " + place + " caractères." };
+    }
+    return { ok: true, texte: texte };
+  }
+
+
+  /* ---------- Douleur, « Il t'en restait », fin ---------- */
+  var ZONES_DOULEUR = [["Épaule", "epaule"], ["Coude", "coude"], ["Poignet", "poignet"], ["Dos", "dos"], ["Genou", "genou"], ["Autre", "autre"]];
+  var CHOIX_RESTE = [["0", 0], ["1", 1], ["2", 2], ["3 ou plus", 3]];
+
+  /* « Douleur » : l'exercice est retiré pour la séance, avec la zone. */
+  function douleur(deroule, etat, zone) {
+    var e = deroule.etapes[etat.index];
+    var zones = ZONES_DOULEUR.map(function (z) { return z[1]; });
+    if ((e.type !== "exercice" && e.type !== "methode") || zones.indexOf(zone) === -1) return { ok: false, etat: etat };
+    etat.douleurs = etat.douleurs || {};
+    etat.douleurs[cleExercice(e)] = { id: e.id, bloc: e.bloc, zone: zone, tour: e.tour };
+    avancer(deroule, etat);
+    return { ok: true, etat: etat };
+  }
+
+  function noterReste(deroule, etat, n) {
+    var e = deroule.etapes[etat.index];
+    if (e.type !== "reste" || [0, 1, 2, 3].indexOf(n) === -1) return { ok: false, etat: etat };
+    etat.restes = etat.restes || {};
+    etat.restes[cleExercice(e)] = n;
+    avancer(deroule, etat);
+    return { ok: true, etat: etat };
+  }
+
+
+  /* « Arrêter la séance » : ce qui est fait est gardé, le reste est « non fait ».
+     Les exercices incomplets ne comptent ni pour le total, ni pour les propositions,
+     ni pour « raté deux semaines ». */
+  var TEXTE_DOULEUR = "Brûlure du muscle : normal. Pincement dans l'articulation : arrête.";
+  var QUESTION_ARRET = "Arrêter la séance ? Ce qui est fait est gardé.";
+
+  function dernierBlocFait(deroule, etat) {
+    var n = 0;
+    deroule.etapes.forEach(function (e) {
+      if (e.type === "exercice" && etat.resultats[cleTour(e)] !== undefined && e.bloc > n) n = e.bloc;
+    });
+    return n;
+  }
+
+  function arreterSeance(deroule, etat) {
+    etat.arretee = { bloc: dernierBlocFait(deroule, etat), index: etat.index };
+    etat.index = deroule.etapes.length - 1; // écran de fin
+    return etat;
+  }
+
+  /* Mentions du commentaire pour une séance : l'arrêt d'abord, puis les « Passé ». */
+  function mentionsSeance(deroule, etat) {
+    var l = [];
+    if (etat.arretee) l.push(etat.arretee.bloc > 0 ? "Séance arrêtée après le bloc " + etat.arretee.bloc + "." : "Séance arrêtée avant le premier bloc.");
+    return l.concat(mentionsPasses(deroule, etat));
+  }
+
+  /* Séance faite, au format du contrat (bilan, $defs seance), puis évaluée. */
+  function terminerSeance(deroule, etat, contexte) {
+    var debut = deroule.etapes[0];
+    var faits = exercicesFaits(deroule, etat);
+    var fin = contexte.maintenant;
+    var seance = {
+      seance_id: debut.seance_id,
+      date: jourLocal(fin),
+      profil: debut.profil,
+      duree_prevue_min: debut.duree_estimee_min,
+      duree_reelle_min: Math.max(0, Math.round((fin.getTime() - new Date(etat.commencee_le).getTime()) / 60000)),
+      terminee: !etat.arretee && contexte.terminee !== false,
+      but_records: debut.but_records,
+      records_battus: 0, nouveaux_records: 0,
+      difficulte: contexte.difficulte, j_ai_aime: contexte.j_ai_aime,
+      coupures_ecran: contexte.coupures_ecran || 0,
+      exercices: faits
+    };
+    return evaluerSeance(seance, contexte.records, contexte.programme, contexte.bibliotheque, contexte.historique);
+  }
+
+  /* Phrases de l'écran de fin. */
+  function texteBilanSeance(seance) {
+    var l = ["Records battus : " + seance.records_battus + ". But : " + seance.but_records + "."];
+    l.push(seance.records_battus >= seance.but_records ? "But atteint." : "But manqué de " + (seance.but_records - seance.records_battus) + ".");
+    if (seance.nouveaux_records) l.push("Nouveaux records : " + seance.nouveaux_records + ".");
+    l.push("Durée : " + seance.duree_reelle_min + " min.");
+    return l;
+  }
+
+  /* Texte de la charge, selon le matériel du profil. */
+  function texteCharge(etape, profil) {
+    if (!etape.charge_kg) return "Poids du corps";
+    var kg = String(etape.charge_kg).replace(".", ",") + " kg";
+    var m = null, genre = null;
+    (profil ? profil.paires : []).forEach(function (x) { if (x.id === etape.materiel_id) { m = x; genre = "paire"; } });
+    (profil ? profil.poids_seuls : []).forEach(function (x) { if (x.id === etape.materiel_id) { m = x; genre = "seul"; } });
+    if (genre === "seul") return kg + (m.objet === "kettlebell" ? " (kettlebell)" : " (un haltère)");
+    return kg + " chaque haltère";
+  }
+
+  var TEXTES_METHODE = {
+    charge_baissee: "Baisse la charge, continue sans pause.",
+    pause: "Courte pause, puis reprends.",
+    reprise: "Reprends à la même charge.",
+    tenue: "Tiens la position."
+  };
+
+  function texteDescente(m) { return "Descente lente : " + m.secondes_descente + " s."; }
+
+  function texteCible(etape) {
+    var t = etape.mesure === "duree" ? etape.cible + " s" : etape.cible + " fois";
+    return t + (etape.cotes === 2 ? " chaque côté" : "");
+  }
+
+
+  /* ==========================================================
+     CHRONOS ET BIP (LOT 4, étape 4)
+     Tout se calcule sur l'heure réelle (Date.now) : un chrono reprend à la bonne
+     seconde après une mise en arrière-plan ou une fermeture de l'appli.
+     ========================================================== */
+  var PREPARATION_S = 5;          // décompte « Mets-toi en position. »
+  var TEXTE_PREPARATION = "Mets-toi en position.";
+  var AVANCE_REPOS_S = 10;        // bip court 10 s avant la fin du repos
+  var REPOS_SANS_AVANCE_S = 15;   // pas de bip d'avance pour 15 s ou moins
+
+  function secondesRestantes(finMs, maintenantMs) {
+    return Math.max(0, Math.ceil((finMs - maintenantMs) / 1000));
+  }
+
+  /* Phases d'un exercice en durée : mise en position (5 s), effort ;
+     avec deux côtés : mise en position, côté 1, mise en position, côté 2.
+     Fin d'une mise en position : bip court (départ). Fin d'un effort : bip de fin. */
+  function phasesDuree(etape) {
+    var prep = { nom: TEXTE_PREPARATION, s: PREPARATION_S, preparation: true };
+    if (etape.cotes === 2) return [prep, { nom: "Côté 1", s: etape.cible }, copie(prep), { nom: "Côté 2", s: etape.cible }];
+    return [prep, { nom: "", s: etape.cible }];
+  }
+
+  /* Où en est le chrono : phase en cours, secondes restantes, phases terminées. */
+  function etatChrono(phases, debutMs, maintenantMs) {
+    var ecoule = Math.max(0, (maintenantMs - debutMs) / 1000), cumul = 0;
+    for (var i = 0; i < phases.length; i++) {
+      if (ecoule < cumul + phases[i].s) return { phase: i, nom: phases[i].nom, reste: Math.ceil(cumul + phases[i].s - ecoule), finies: i, fini: false };
+      cumul += phases[i].s;
+    }
+    return { phase: phases.length - 1, nom: phases[phases.length - 1].nom, reste: 0, finies: phases.length, fini: true };
+  }
+
+  /* Deux sons : court (départ, avance) et fin. */
+  var SONS = { court: { hz: 1320, s: 0.12 }, fin: { hz: 880, s: 0.4 } };
+
+  /* Son WAV fabriqué dans l'appli : voie de secours du bip. */
+  function wavBip(type) {
+    var son = SONS[type || "fin"] || SONS.fin;
+    var taux = 8000, n = Math.round(taux * son.s), octets = [];
+    function u32(v) { octets.push(v & 255, (v >> 8) & 255, (v >> 16) & 255, (v >> 24) & 255); }
+    function u16(v) { octets.push(v & 255, (v >> 8) & 255); }
+    function txt(t) { for (var i = 0; i < t.length; i++) octets.push(t.charCodeAt(i)); }
+    txt("RIFF"); u32(36 + n * 2); txt("WAVE"); txt("fmt "); u32(16); u16(1); u16(1); u32(taux); u32(taux * 2); u16(2); u16(16);
+    txt("data"); u32(n * 2);
+    for (var k = 0; k < n; k++) { var v = Math.round(Math.sin(2 * Math.PI * son.hz * k / taux) * 12000); u16(v < 0 ? v + 65536 : v); }
+    var bin = ""; for (var j = 0; j < octets.length; j++) bin += String.fromCharCode(octets[j]);
+    return "data:audio/wav;base64," + (typeof btoa === "function" ? btoa(bin) : Buffer.from(bin, "binary").toString("base64"));
+  }
+
+  /* Bip : Web Audio d'abord (son joué même en mode silencieux grâce à audioSession),
+     puis l'élément audio en secours. Renvoie la voie utilisée, ou null. */
+  function creerBip(win) {
+    var ctx = null, secours = {};
+    function preparer() {
+      try { if (win.navigator && win.navigator.audioSession) win.navigator.audioSession.type = "playback"; } catch (e) { /* sans effet */ }
+      try {
+        var C = win.AudioContext || win.webkitAudioContext;
+        if (C && !ctx) ctx = new C();
+        if (ctx && ctx.state === "suspended" && ctx.resume) ctx.resume();
+      } catch (e) { ctx = null; }
+      try { if (win.Audio) for (var t in SONS) if (!secours[t]) secours[t] = new win.Audio(wavBip(t)); } catch (e) { secours = {}; }
+    }
+    function jouer(type) {
+      var son = SONS[type || "fin"] || SONS.fin;
+      try {
+        if (ctx) {
+          var o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.value = son.hz; g.gain.value = 0.3;
+          o.connect(g); g.connect(ctx.destination);
+          o.start(); o.stop(ctx.currentTime + son.s);
+          return "web_audio";
+        }
+      } catch (e) { /* passe au secours */ }
+      try {
+        var a = secours[type || "fin"];
+        if (a) { a.currentTime = 0; var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); return "audio"; }
+      } catch (e) { /* rien */ }
+      return null;
+    }
+    return { preparer: preparer, jouer: jouer };
+  }
+
+
+  /* ==========================================================
+     MAINTIEN DE L'ÉCRAN ALLUMÉ (LOT 4, étape 7)
+     1. Wake Lock, demandé au lancement, redemandé au retour au premier plan, relâché à la fin.
+     2. Secours : vidéo muette en boucle (LOT 0).
+     3. Sinon : avertissement avec le réglage iOS à changer.
+     Une coupure = le maintien saute alors que l'appli est à l'écran.
+     ========================================================== */
+  var VIDEO_SECOURS = "data:video/mp4;base64,AAAAIGZ0eXBpc29tAAACAGlzb21pc28yYXZjMW1wNDEAAANybW9vdgAAAGxtdmhkAAAAAAAAAAAAAAAAAAAD6AAAB9AAAQAAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAgAAApx0cmFrAAAAXHRraGQAAAADAAAAAAAAAAAAAAABAAAAAAAAB9AAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAAAABAAAAAAEAAAABAAAAAAAAkZWR0cwAAABxlbHN0AAAAAAAAAAEAAAfQAAAAAAABAAAAAAIUbWRpYQAAACBtZGhkAAAAAAAAAAAAAAAAAAAoAAAAUABVxAAAAAAALWhkbHIAAAAAAAAAAHZpZGUAAAAAAAAAAAAAAABWaWRlb0hhbmRsZXIAAAABv21pbmYAAAAUdm1oZAAAAAEAAAAAAAAAAAAAACRkaW5mAAAAHGRyZWYAAAAAAAAAAQAAAAx1cmwgAAAAAQAAAX9zdGJsAAAAt3N0c2QAAAAAAAAAAQAAAKdhdmMxAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAEAAQABIAAAASAAAAAAAAAABFUxhdmM2MC4zMS4xMDIgbGlieDI2NAAAAAAAAAAAAAAAGP//AAAALWF2Y0MBQsAe/+EAFmdCwB7aEJsBEAAAAwAQAAADAUDxYuoBAARozjyAAAAAEHBhc3AAAAABAAAAAQAAABRidHJ0AAAAAAAADWwAAA1sAAAAGHN0dHMAAAAAAAAAAQAAABQAAAQAAAAAFHN0c3MAAAAAAAAAAQAAAAEAAAAcc3RzYwAAAAAAAAABAAAAAQAAABQAAAABAAAAZHN0c3oAAAAAAAAAAAAAABQAAAKdAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAAAoAAAAKAAAACgAAABRzdGNvAAAAAAAAAAEAAAOiAAAAYnVkdGEAAABabWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAbWRpcmFwcGwAAAAAAAAAAAAAAAAtaWxzdAAAACWpdG9vAAAAHWRhdGEAAAABAAAAAExhdmY2MC4xNi4xMDAAAAAIZnJlZQAAA2NtZGF0AAACewYF//933EXpvebZSLeWLNgg2SPu73gyNjQgLSBjb3JlIDE2NCByMzEwOCAzMWUxOWY5IC0gSC4yNjQvTVBFRy00IEFWQyBjb2RlYyAtIENvcHlsZWZ0IDIwMDMtMjAyMyAtIGh0dHA6Ly93d3cudmlkZW9sYW4ub3JnL3gyNjQuaHRtbCAtIG9wdGlvbnM6IGNhYmFjPTAgcmVmPTEgZGVibG9jaz0xOjA6MCBhbmFseXNlPTB4MToweDEgbWU9aGV4IHN1Ym1lPTIgcHN5PTEgcHN5X3JkPTEuMDA6MC4wMCBtaXhlZF9yZWY9MCBtZV9yYW5nZT0xNiBjaHJvbWFfbWU9MSB0cmVsbGlzPTAgOHg4ZGN0PTAgY3FtPTAgZGVhZHpvbmU9MjEsMTEgZmFzdF9wc2tpcD0xIGNocm9tYV9xcF9vZmZzZXQ9MCB0aHJlYWRzPTIgbG9va2FoZWFkX3RocmVhZHM9MSBzbGljZWRfdGhyZWFkcz0wIG5yPTAgZGVjaW1hdGU9MSBpbnRlcmxhY2VkPTAgYmx1cmF5X2NvbXBhdD0wIHN0aXRjaGFibGU9MSBjb25zdHJhaW5lZF9pbnRyYT0wIGJmcmFtZXM9MCB3ZWlnaHRwPTAga2V5aW50PTI1MCBrZXlpbnRfbWluPTEwIHNjZW5lY3V0PTQwIGludHJhX3JlZnJlc2g9MCByY19sb29rYWhlYWQ9MTAgcmM9Y3JmIG1idHJlZT0xIGNyZj0yMy4wIHFjb21wPTAuNjAgcXBtaW49MCBxcG1heD02OSBxcHN0ZXA9NCBpcF9yYXRpbz0xLjQwIGFxPTE6MS4wMACAAAAAGmWIhAS///8PRQABIF8nJyddddddddddddeAAAAABkGaIBLwjAAAAAZBmkAS8IwAAAAGQZpgEvCMAAAABkGagBLwjAAAAAZBmqAS8IwAAAAGQZrAEvCMAAAABkGa4BLwjAAAAAZBmwAS8IwAAAAGQZsgEvCMAAAABkGbQBLwjAAAAAZBm2AS8IwAAAAGQZuAEvCMAAAABkGboBLwjAAAAAZBm8AS8IwAAAAGQZvgEvCMAAAABkGaABLwjAAAAAZBmiAS8IwAAAAGQZpAEfCMAAAABkGaYBDwjA==";
+  var TEXTES_MAINTIEN = {
+    maintenu: "Écran maintenu allumé",
+    secours: "Écran allumé (secours)",
+    aucun: "Écran non maintenu"
+  };
+  var AVERTISSEMENT_ECRAN = [
+    "L'écran risque de s'éteindre pendant la séance.",
+    "Ouvre Réglages, puis Luminosité et affichage.",
+    "Touche Verrouillage automatique, puis Jamais.",
+    "Remets ton réglage habituel après la séance."
+  ];
+
+  /* journal(evenement) : note un événement du contrat (maintien_accorde, maintien_refuse,
+     maintien_relache, secours_active, coupure_detectee). */
+  function creerMaintien(win, journal, quandChange) {
+    var doc = win.document, nav = win.navigator || {};
+    var verrou = null, video = null, actif = false, etat = "aucun", coupures = 0, relachePrevu = false;
+    function changer(e) { etat = e; if (quandChange) quandChange(e); }
+
+    function secours() {
+      try {
+        if (!video) {
+          video = doc.createElement("video");
+          video.className = "video-secours";
+          video.muted = true; video.playsInline = true; video.loop = true; video.preload = "auto";
+          video.src = VIDEO_SECOURS;
+          video.addEventListener("pause", function () {
+            if (actif && etat === "secours" && !doc.hidden) { coupures++; journal("coupure_detectee"); relancerVideo(); }
+          });
+          doc.body.appendChild(video);
+        }
+        return relancerVideo();
+      } catch (e) { refuser(); return Promise.resolve(etat); }
+    }
+    function relancerVideo() {
+      var p;
+      try { p = video.play(); } catch (e) { p = Promise.reject(e); }
+      return Promise.resolve(p).then(function () {
+        if (etat !== "secours") { journal("secours_active"); changer("secours"); }
+        return etat;
+      }, function () { refuser(); return etat; });
+    }
+    function refuser() { if (etat !== "aucun" || actif) { journal("maintien_refuse"); } changer("aucun"); }
+
+    function demander() {
+      if (!actif) return Promise.resolve(etat);
+      if (!nav.wakeLock || typeof nav.wakeLock.request !== "function") return secours();
+      return Promise.resolve().then(function () { return nav.wakeLock.request("screen"); }).then(function (v) {
+        verrou = v;
+        journal("maintien_accorde");
+        changer("maintenu");
+        try { if (video) video.pause(); } catch (e) { /* rien */ } // la vidéo n'est plus utile
+        if (v && v.addEventListener) v.addEventListener("release", function () {
+          if (v.remplace) return; // ancien verrou relâché par l'appli au retour : rien à noter
+          verrou = null;
+          if (relachePrevu) return;
+          if (actif && !doc.hidden) { coupures++; journal("coupure_detectee"); demander(); }
+          else journal("maintien_relache");
+        });
+        return etat;
+      }, function () { return secours(); });
+    }
+
+    /* depart : coupures déjà comptées (reprise d'une séance après fermeture de l'appli). */
+    function demarrer(depart) { actif = true; relachePrevu = false; coupures = depart || 0; return demander(); }
+
+    function arreter() {
+      actif = false; relachePrevu = true;
+      var fin = verrou && verrou.release ? Promise.resolve(verrou.release()).catch(function () {}) : Promise.resolve();
+      verrou = null;
+      try { if (video) video.pause(); } catch (e) { /* rien */ }
+      journal("maintien_relache");
+      return fin.then(function () { return etat; });
+    }
+
+    /* À chaque retour au premier plan, le maintien est redemandé, même s'il semble tenir :
+       iOS peut l'avoir perdu sans prévenir. L'ancien verrou est relâché sans être compté. */
+    function auRetour() {
+      if (!actif || doc.hidden) return Promise.resolve(etat);
+      var ancien = verrou;
+      verrou = null;
+      if (ancien) {
+        ancien.remplace = true;
+        try { Promise.resolve(ancien.release && ancien.release()).catch(function () {}); } catch (e) { /* rien */ }
+      }
+      return demander();
+    }
+
+    return { demarrer: demarrer, arreter: arreter, auRetour: auRetour,
+             etat: function () { return etat; }, coupures: function () { return coupures; } };
+  }
+
+  /* « Écran resté allumé : oui. » / « … : non (2 coupures). » */
+  function texteEcranReste(coupures, refuse) {
+    if (refuse) return "Écran resté allumé : non (maintien refusé).";
+    if (!coupures) return "Écran resté allumé : oui.";
+    return "Écran resté allumé : non (" + coupures + (coupures === 1 ? " coupure)." : " coupures).");
   }
 
   /* ==========================================================
@@ -1509,6 +2103,7 @@ var ASCEND = (function () {
             res.appendChild(el(doc, "p", "resultat resultat-ok", r.message));
             if (zoneTexte) zoneTexte.value = "";
             var zt = $("taille-stockage"); if (zt) zt.textContent = texteTaille(stockage.tailleDonnees());
+            afficherAccueil();
           } else if (r.code === "confirmation_requise") {
             afficherQuestion(res, r.question);
           } else {
@@ -1557,10 +2152,474 @@ var ASCEND = (function () {
       if (champFichier.files && champFichier.files[0]) lireFichier(champFichier.files[0]);
     });
 
-    var bouton = $("lancer-verification");
-    if (bouton) bouton.addEventListener("click", function () { lancerVerification(); });
+    /* ---------- Séance guidée ---------- */
+    var enCours = null; // { deroule, etat, profil }
+    var bip = deps.bip || creerBip(win);
+    var maintenantMs = function () { return (deps.horloge ? deps.horloge() : new Date()).getTime(); };
+    var zoneChrono = null; // élément mis à jour par tic()
+    var journalAttente = []; // événements du maintien, enregistrés dans journal_ecran
+    function noterEcran(evenement) {
+      var entree = { date_heure: (deps.horloge ? deps.horloge() : new Date()).toISOString(), evenement: evenement };
+      if (enCours) entree.seance_id = enCours.etat.seance_id;
+      journalAttente.push(entree);
+      return stockage.modifier(function (e) {
+        e.journal_ecran = e.journal_ecran.concat(journalAttente.splice(0));
+        if (e.journal_ecran.length > 500) e.journal_ecran = e.journal_ecran.slice(-500);
+      });
+    }
+    var maintien = deps.maintien || creerMaintien(win, noterEcran, function () { majIndicateur(); });
+    var refusVu = false;
+    function majIndicateur() {
+      var i = $("indicateur-ecran");
+      if (!i) return;
+      var e = maintien.etat();
+      if (e === "aucun") refusVu = true;
+      i.textContent = TEXTES_MAINTIEN[e];
+      if (e === "maintenu") i.className = "indicateur-ecran indicateur-ok";
+      else if (e === "secours") i.className = "indicateur-ecran indicateur-secours";
+      else i.className = "indicateur-ecran indicateur-ko";
+    }
 
-    return { stockage: stockage, pret: pret, lancerVerification: lancerVerification, importer: importer, lireFichier: lireFichier };
+    var aReprendre = null; // séance en cours lue au lancement (meta « seance_en_cours »)
+
+    function afficherAccueil() {
+      var acc = $("accueil"), ecr = $("ecran-seance");
+      if (acc) acc.hidden = false;
+      if (ecr) { ecr.hidden = true; vider(ecr); }
+      afficherMateriel();
+      var etat = stockage.lire(), zone = $("liste-seances"), titre = $("programme-actif");
+      if (!zone || !etat) return;
+      vider(zone);
+      var prog = etat.programmes.filter(function (p) { return p.id === etat.reglages.programme_actif; })[0];
+      if (!prog) { if (titre) titre.textContent = "Aucun programme importé."; return; }
+      if (titre) titre.textContent = prog.nom + " — " + prog.phase.nom + ", semaine " + prog.phase.semaine_numero + " sur " + prog.phase.semaines_total + ".";
+      var suspendue = enCours && !enCours.resume ? enCours.etat : aReprendre;
+      if (suspendue) {
+        var sp = etat.programmes.filter(function (p) { return p.id === suspendue.programme_id; })[0];
+        var se = sp && sp.seances.filter(function (x) { return x.id === suspendue.seance_id; })[0];
+        if (se) {
+          zone.appendChild(el(doc, "p", "texte", "Séance en cours : " + se.nom + "."));
+          zone.appendChild(bouton("Reprendre la séance", "bouton-principal", function () { reprendre(); }));
+          return; // une seule séance à la fois
+        }
+        aReprendre = null; enCours = null; // programme remplacé : séance introuvable
+        stockage.ecrireCle("seance_en_cours", null);
+      }
+      prog.seances.forEach(function (s) {
+        var b = el(doc, "button", "bouton bouton-principal", "Commencer : " + s.nom);
+        b.type = "button";
+        b.addEventListener("click", function () { commencer(s.id); });
+        zone.appendChild(b);
+      });
+    }
+
+    function enregistrerSeance() {
+      if (enCours) enCours.etat.coupures = maintien.coupures();
+      return stockage.ecrireCle("seance_en_cours", enCours ? enCours.etat : null);
+    }
+
+    /* Reprise : même écran ; repos et chrono reprennent à la bonne seconde (heure réelle). */
+    function reprendre() {
+      return pret.then(function () { return chargerContrat(); }).then(function (c) {
+        bip.preparer(); // geste de l'utilisateur
+        if (!enCours || enCours.resume) {
+          var st = aReprendre, etat = stockage.lire();
+          var prog = etat.programmes.filter(function (p) { return p.id === st.programme_id; })[0];
+          var d = construireDeroule(prog, st.seance_id, c.bibliotheque);
+          var profil = etat.materiel.profils.filter(function (p) { return p.id === d.seance.profil; })[0];
+          enCours = { deroule: d, etat: st, profil: profil };
+          aReprendre = null;
+        }
+        refusVu = false;
+        return maintien.demarrer(enCours.etat.coupures || 0).then(function () { afficherEcran(); return enCours; });
+      });
+    }
+
+    /* ---------- Mon matériel ---------- */
+    function afficherMateriel() {
+      var zone = $("zone-materiel"), etat = stockage.lire();
+      if (!zone || !etat) return;
+      vider(zone);
+      var jour = jourLocal(deps.horloge ? deps.horloge() : new Date());
+      etat.materiel.profils.forEach(function (p) { zone.appendChild(el(doc, "p", "texte", texteProfil(p, etat, jour))); });
+      var res = el(doc, "div", "resultat-materiel");
+      res.id = "resultat-materiel";
+      if (!etat.reglages.braingain_confirme) {
+        zone.appendChild(el(doc, "p", "consigne", "Teste chaque charge des BRAINGAIN."));
+        zone.appendChild(el(doc, "p", "consigne", "Coche celles qui se règlent bien."));
+        var liste = el(doc, "div", "liste-charges");
+        var cases = CHARGES_BRAINGAIN.map(function (ch) {
+          var l = el(doc, "label", "case", "");
+          var cb = el(doc, "input", "case-charge", "");
+          cb.type = "checkbox"; cb.value = String(ch);
+          l.appendChild(cb);
+          l.appendChild(doc.createTextNode(" " + texteKg(ch)));
+          liste.appendChild(l);
+          return cb;
+        });
+        zone.appendChild(liste);
+        zone.appendChild(bouton("Confirmer les charges cochées", "bouton-principal", function (ev) {
+          var b = ev && ev.target; if (b) b.disabled = true;
+          var cochees = cases.filter(function (x) { return x.checked; }).map(function (x) { return Number(x.value); });
+          return confirmerBraingain(stockage, cochees, jour).then(function (r) {
+            if (b) b.disabled = false;
+            if (!r.ok) { vider(res); afficherRefus(doc, res, r, null, presse); return r; }
+            afficherMateriel();
+            var r2 = $("resultat-materiel");
+            if (r2) r2.appendChild(el(doc, "p", "resultat resultat-ok", "BRAINGAIN confirmés : " + (CHARGES_BRAINGAIN.length - r.retirees.length) + " charges."));
+            return r;
+          });
+        }));
+      } else {
+        zone.appendChild(el(doc, "p", "texte", "BRAINGAIN confirmés."));
+        var ret = chargesRetirees(etat);
+        if (!ret.length) zone.appendChild(el(doc, "p", "texte", "Toutes les charges sont là."));
+        ret.forEach(function (x) {
+          var ligne = el(doc, "div", "ligne-charge");
+          ligne.appendChild(el(doc, "p", "texte", x.texte));
+          ligne.appendChild(bouton("Remettre cette charge", "bouton-secondaire", function () {
+            return remettreCharge(stockage, x.charge_kg).then(function (r) {
+              if (!r.ok) { vider(res); afficherRefus(doc, res, r, null, presse); return r; }
+              afficherMateriel();
+              var r2 = $("resultat-materiel");
+              if (r2) r2.appendChild(el(doc, "p", "resultat resultat-ok", "Charge remise : " + texteKg(r.remise) + "."));
+              return r;
+            });
+          }));
+          zone.appendChild(ligne);
+        });
+      }
+      zone.appendChild(res);
+    }
+
+    function commencer(seanceId) {
+      return pret.then(function () { return chargerContrat(); }).then(function (c) {
+        var etat = stockage.lire();
+        var prog = etat.programmes.filter(function (p) { return p.id === etat.reglages.programme_actif; })[0];
+        var d = construireDeroule(prog, seanceId, c.bibliotheque);
+        var profil = etat.materiel.profils.filter(function (p) { return p.id === d.seance.profil; })[0];
+        enCours = { deroule: d, etat: nouvelleSeance(d, (deps.horloge ? deps.horloge() : new Date()).toISOString()), profil: profil };
+        aReprendre = null;
+        bip.preparer(); // geste de l'utilisateur : le son est autorisé
+        refusVu = false;
+        return enregistrerSeance().then(function () { return maintien.demarrer(); }).then(function () { afficherEcran(); return enCours; });
+      });
+    }
+
+    function bouton(texte, classe, action) {
+      var b = el(doc, "button", "bouton " + classe, texte);
+      b.type = "button";
+      b.addEventListener("click", action);
+      return b;
+    }
+
+
+    /* Saisie : gros − et +, et le chiffre lui-même, qui ouvre le pavé numérique de l'iPhone. */
+    function creerSaisie(conteneur, etape, depart) {
+      var z = el(doc, "div", "saisie");
+      var champ = el(doc, "input", "saisie-valeur");
+      champ.id = "saisie-valeur";
+      champ.type = "text";
+      champ.inputMode = "numeric";
+      champ.pattern = "[0-9]*";
+      champ.autocomplete = "off";
+      champ.value = String(depart);
+      var pas = etape.type === "exercice" && etape.mesure === "duree" ? 5 : 1, max = borneMax(etape);
+      var lire = function () { var c = controlerSaisie(champ.value, etape); return c.ok ? c.valeur : depart; };
+      var erreur = el(doc, "p", "saisie-erreur", "");
+      z.appendChild(bouton("−", "bouton-saisie", function () { champ.value = String(Math.max(0, lire() - pas)); erreur.textContent = ""; }));
+      z.appendChild(champ);
+      z.appendChild(bouton("+", "bouton-saisie", function () { champ.value = String(Math.min(max, lire() + pas)); erreur.textContent = ""; }));
+      conteneur.appendChild(z);
+      conteneur.appendChild(erreur);
+      return { champ: champ, erreur: erreur };
+    }
+
+    function validerSaisie(etape, s) {
+      var c = controlerSaisie(s.champ.value, etape);
+      if (!c.ok) { s.erreur.textContent = c.message; return Promise.resolve({ ok: false, message: c.message }); }
+      validerTour(enCours.deroule, enCours.etat, c.valeur);
+      return enregistrerSeance().then(afficherEcran).then(function () { return { ok: true }; });
+    }
+
+    function afficherEcran() {
+      var acc = $("accueil"), ecr = $("ecran-seance");
+      if (!ecr || !enCours) return;
+      if (acc) acc.hidden = true;
+      ecr.hidden = false;
+      vider(ecr);
+      zoneChrono = null;
+      var c = ecranCourant(enCours.deroule, enCours.etat), e = c.etape;
+      if (!enCours.resume) {
+        var ind = el(doc, "p", "indicateur-ecran", "");
+        ind.id = "indicateur-ecran";
+        ecr.appendChild(ind);
+        majIndicateur();
+        if (maintien.etat() === "aucun" && e.type === "debut") {
+          var av = el(doc, "div", "avertissement");
+          AVERTISSEMENT_ECRAN.forEach(function (x) { av.appendChild(el(doc, "p", "consigne", x)); });
+          ecr.appendChild(av);
+        }
+      }
+      ecr.appendChild(el(doc, "p", "seance-progression", "Écran " + c.rang + " sur " + c.total));
+      var actions = el(doc, "div", "barre-actions");
+
+      if (e.type === "debut") {
+        ecr.appendChild(el(doc, "h2", "seance-titre", e.nom));
+        if (e.decharge) ecr.appendChild(el(doc, "p", "alerte", "Semaine allégée."));
+        ecr.appendChild(el(doc, "p", "texte", e.intention));
+        ecr.appendChild(el(doc, "p", "exercice-detail", "But : battre " + e.but_records + " records."));
+        if (e.ce_qui_change.length) {
+          var encadre = el(doc, "div", "encadre");
+          encadre.appendChild(el(doc, "p", "carte-titre", "Ce qui change"));
+          e.ce_qui_change.forEach(function (x) { encadre.appendChild(el(doc, "p", "consigne", "★ " + x)); });
+          ecr.appendChild(encadre);
+        }
+        e.rappels.forEach(function (x) { ecr.appendChild(el(doc, "p", "consigne", x)); });
+        actions.appendChild(bouton("Commencer", "bouton-principal", function () { avancer(enCours.deroule, enCours.etat); enregistrerSeance(); afficherEcran(); }));
+      } else if (e.type === "reglage") {
+        ecr.appendChild(el(doc, "h2", "seance-titre", "Réglage"));
+        e.consignes.forEach(function (x) { ecr.appendChild(el(doc, "p", "consigne", x)); });
+        actions.appendChild(bouton("Prêt", "bouton-principal", function () { avancer(enCours.deroule, enCours.etat); enregistrerSeance(); afficherEcran(); }));
+      } else if (e.type === "exercice") {
+        ecr.appendChild(el(doc, "h2", "exercice-nom", (e.change ? "★ " : "") + e.nom));
+        if (e.note_change) ecr.appendChild(el(doc, "p", "exercice-note", e.note_change));
+        ecr.appendChild(el(doc, "p", "exercice-detail", "Tour " + e.tour + " sur " + e.tours + (e.nombre > 1 ? " · exercice " + e.position + " sur " + e.nombre : "")));
+        ecr.appendChild(el(doc, "p", "exercice-cible", texteCible(e)));
+        if (e.le_plus_possible) ecr.appendChild(el(doc, "p", "exercice-lpp", "Le plus possible."));
+        if (e.methode && e.methode.type === "descente_lente") ecr.appendChild(el(doc, "p", "methode-consigne", texteDescente(e.methode)));
+        if (e.methode && e.methode.type !== "descente_lente") ecr.appendChild(el(doc, "p", "methode-consigne", "Puis : " + TEXTES_METHODE[e.methode.type === "pause_courte" ? "pause" : e.methode.type === "tenue_position" ? "tenue" : "charge_baissee"]));
+        ecr.appendChild(el(doc, "p", "exercice-detail", texteCharge(e, enCours.profil)));
+        if (e.record_connu && e.record_connu.meilleur_tour) ecr.appendChild(el(doc, "p", "exercice-detail", "Record : " + e.record_connu.meilleur_tour + " sur un tour."));
+        e.consignes.forEach(function (x) { ecr.appendChild(el(doc, "p", "consigne", x)); });
+        var sx = creerSaisie(ecr, e, valeurAffichee(e, enCours.etat));
+        if (e.mesure === "duree") {
+          zoneChrono = el(doc, "p", "chrono", "");
+          zoneChrono.id = "chrono";
+          ecr.appendChild(zoneChrono);
+          var ch = enCours.etat.chrono;
+          if (!ch || ch.index !== enCours.etat.index) {
+            actions.appendChild(bouton("Démarrer le chrono", "bouton-principal", function () {
+              enCours.etat.chrono = { index: enCours.etat.index, debut: maintenantMs(), bips: 0 };
+              bip.preparer();
+              return enregistrerSeance().then(afficherEcran);
+            }));
+          }
+          tic();
+        }
+        actions.appendChild(bouton("Valider", "bouton-principal", function () { return validerSaisie(e, sx); }));
+        actions.appendChild(bouton("Passer", "bouton-secondaire", function () { afficherRaisons(ecr); }));
+        actions.appendChild(bouton("Douleur", "bouton-secondaire", function () { afficherZones(ecr); }));
+      } else if (e.type === "methode") {
+        ecr.appendChild(el(doc, "h2", "exercice-nom", e.nom));
+        ecr.appendChild(el(doc, "p", "exercice-detail", "Tour " + e.tour + " sur " + e.tours + (e.reprises > 1 ? " · reprise " + e.reprise + " sur " + e.reprises : "")));
+        ecr.appendChild(el(doc, "p", "methode-consigne", TEXTES_METHODE[e.methode]));
+        if (e.methode === "charge_baissee" || e.methode === "reprise") {
+          ecr.appendChild(el(doc, "p", "exercice-detail", texteCharge(e, enCours.profil)));
+          ecr.appendChild(el(doc, "p", e.cible_apres === "le_plus_possible" ? "exercice-lpp" : "exercice-cible",
+            e.cible_apres === "le_plus_possible" ? "Le plus possible." : e.cible_apres + " fois"));
+          var sxm = creerSaisie(ecr, e, valeurAffichee(e, enCours.etat));
+          actions.appendChild(bouton("Valider", "bouton-principal", function () { return validerSaisie(e, sxm); }));
+        } else {
+          if (e.methode === "tenue") ecr.appendChild(el(doc, "p", "consigne", e.position));
+          if (enCours.etat.methode_index !== enCours.etat.index || !enCours.etat.methode_fin) {
+            enCours.etat.methode_index = enCours.etat.index;
+            enCours.etat.methode_fin = maintenantMs() + e.duree_s * 1000;
+            enCours.etat.methode_bip = false;
+            enregistrerSeance();
+          }
+          zoneChrono = el(doc, "p", "chrono", "");
+          zoneChrono.id = "chrono";
+          ecr.appendChild(zoneChrono);
+          actions.appendChild(bouton("Continuer", "bouton-principal", function () { avancer(enCours.deroule, enCours.etat); enregistrerSeance(); afficherEcran(); }));
+          tic();
+        }
+      } else if (e.type === "repos") {
+        ecr.appendChild(el(doc, "h2", "seance-titre", "Repos"));
+        if (enCours.etat.repos_index !== enCours.etat.index || !enCours.etat.repos_fin) {
+          enCours.etat.repos_index = enCours.etat.index;
+          enCours.etat.repos_fin = maintenantMs() + e.duree_s * 1000;
+          enCours.etat.repos_bip = false;
+          enCours.etat.repos_avance = false;
+          enregistrerSeance();
+        }
+        zoneChrono = el(doc, "p", "chrono", "");
+        zoneChrono.id = "chrono";
+        ecr.appendChild(zoneChrono);
+        (e.reglage_suivant || []).forEach(function (x) { ecr.appendChild(el(doc, "p", "consigne", x)); });
+        actions.appendChild(bouton("Continuer", "bouton-principal", function () { avancer(enCours.deroule, enCours.etat); enregistrerSeance(); afficherEcran(); }));
+        tic();
+      } else if (e.type === "reste") {
+        ecr.appendChild(el(doc, "h2", "exercice-nom", e.nom));
+        ecr.appendChild(el(doc, "p", "seance-titre", "Il t'en restait combien ?"));
+        var zr = el(doc, "div", "choix");
+        CHOIX_RESTE.forEach(function (cx) {
+          zr.appendChild(bouton(cx[0], "bouton-choix", function () {
+            noterReste(enCours.deroule, enCours.etat, cx[1]);
+            return enregistrerSeance().then(afficherEcran);
+          }));
+        });
+        ecr.appendChild(zr);
+      } else if (e.type === "fin") {
+        if (enCours.resume) { afficherResume(ecr, actions); ecr.appendChild(actions); return; }
+        ecr.appendChild(el(doc, "h2", "seance-titre", "Fin de séance"));
+        if (enCours.etat.arretee) ecr.appendChild(el(doc, "p", "alerte", "Séance arrêtée. Ce qui est fait est gardé."));
+        var notes = { difficulte: enCours.etat.difficulte || null, j_ai_aime: enCours.etat.j_ai_aime || null };
+        [["difficulte", "Difficulté (1 facile, 5 très dur)"], ["j_ai_aime", "J'ai aimé (1 à 5)"]].forEach(function (q) {
+          ecr.appendChild(el(doc, "p", "texte", q[1]));
+          var z = el(doc, "div", "choix");
+          [1, 2, 3, 4, 5].forEach(function (n) {
+            var b = bouton(String(n), notes[q[0]] === n ? "bouton-choix choisi" : "bouton-choix", function () {
+              enCours.etat[q[0]] = n;
+              return enregistrerSeance().then(afficherEcran);
+            });
+            z.appendChild(b);
+          });
+          ecr.appendChild(z);
+        });
+        var term = bouton("Terminer", "bouton-principal", function () { return terminer(); });
+        term.disabled = !(notes.difficulte && notes.j_ai_aime);
+        actions.appendChild(term);
+      }
+      if (e.type !== "fin") actions.appendChild(bouton("Arrêter la séance", "bouton-secondaire", function () { afficherArret(ecr); }));
+      actions.appendChild(bouton("Retour", "bouton-secondaire", function () {
+        if (c.rang === 1) { afficherAccueil(); return; }
+        retour(enCours.deroule, enCours.etat);
+        return enregistrerSeance().then(afficherEcran);
+      }));
+      ecr.appendChild(actions);
+    }
+
+
+    /* Mise à jour du chrono affiché (appelée 4 fois par seconde, et au retour au premier plan). */
+    function tic() {
+      if (!enCours || !zoneChrono) return null;
+      var e = enCours.deroule.etapes[enCours.etat.index], st = enCours.etat;
+      if (e.type === "repos") {
+        var reste = secondesRestantes(st.repos_fin, maintenantMs());
+        zoneChrono.textContent = reste + " s";
+        zoneChrono.className = reste === 0 ? "chrono chrono-fini" : "chrono";
+        if (reste === 0 && !st.repos_bip) { st.repos_bip = true; st.repos_avance = true; bip.jouer("fin"); enregistrerSeance(); }
+        else if (reste > 0 && reste <= AVANCE_REPOS_S && e.duree_s > REPOS_SANS_AVANCE_S && !st.repos_avance) {
+          st.repos_avance = true; bip.jouer("court"); enregistrerSeance();
+        }
+        return { reste: reste };
+      }
+      if (e.type === "methode" && (e.methode === "pause" || e.methode === "tenue")) {
+        var rm = secondesRestantes(st.methode_fin, maintenantMs());
+        zoneChrono.textContent = rm + " s";
+        zoneChrono.className = rm === 0 ? "chrono chrono-fini" : "chrono";
+        if (rm === 0 && !st.methode_bip) { st.methode_bip = true; bip.jouer(e.methode === "pause" ? "court" : "fin"); enregistrerSeance(); }
+        return { reste: rm };
+      }
+      if (e.type === "exercice" && e.mesure === "duree") {
+        var ch = st.chrono;
+        if (!ch || ch.index !== st.index) { zoneChrono.textContent = e.cible + " s"; zoneChrono.className = "chrono"; return { reste: e.cible, attente: true }; }
+        var phases = phasesDuree(e), etatC = etatChrono(phases, ch.debut, maintenantMs());
+        var enPrep = !etatC.fini && phases[etatC.phase].preparation;
+        zoneChrono.textContent = enPrep ? TEXTE_PREPARATION + " " + etatC.reste + " s"
+          : (etatC.nom ? etatC.nom + " : " : "") + etatC.reste + " s";
+        zoneChrono.className = etatC.fini ? "chrono chrono-fini" : "chrono";
+        /* un bip à la fin de chaque phase : court après une mise en position, de fin après un effort.
+           Après une absence, seul le dernier bip dû sonne. */
+        if (etatC.finies > ch.bips) {
+          var derniere = phases[etatC.finies - 1];
+          ch.bips = etatC.finies;
+          bip.jouer(derniere.preparation ? "court" : "fin");
+          enregistrerSeance();
+        }
+        return etatC;
+      }
+      return null;
+    }
+    if (deps.sansMinuterie !== true && typeof win.setInterval === "function") win.setInterval(tic, 250);
+    if (doc.addEventListener) doc.addEventListener("visibilitychange", function () {
+      if (!doc.hidden) { tic(); if (enCours && !enCours.resume) maintien.auRetour(); }
+    });
+
+
+
+    function afficherArret(ecr) {
+      var q = el(doc, "div", "question");
+      q.appendChild(el(doc, "p", "question-texte", QUESTION_ARRET));
+      q.appendChild(bouton("Arrêter", "bouton-principal", function () {
+        arreterSeance(enCours.deroule, enCours.etat);
+        return enregistrerSeance().then(afficherEcran);
+      }));
+      q.appendChild(bouton("Continuer la séance", "bouton-secondaire", function () { afficherEcran(); }));
+      ecr.appendChild(q);
+    }
+
+    function afficherZones(ecr) {
+      var z = el(doc, "div", "raisons");
+      z.appendChild(el(doc, "p", "texte", "Où as-tu mal ?"));
+      z.appendChild(el(doc, "p", "consigne", TEXTE_DOULEUR));
+      ZONES_DOULEUR.forEach(function (zz) {
+        z.appendChild(bouton(zz[0], "bouton-secondaire", function () {
+          douleur(enCours.deroule, enCours.etat, zz[1]);
+          return enregistrerSeance().then(afficherEcran);
+        }));
+      });
+      ecr.appendChild(z);
+    }
+
+    /* Fin : séance faite enregistrée dans l'historique, records mis à jour, séance en cours effacée. */
+    function terminer() {
+      var etat = stockage.lire();
+      var prog = etat.programmes.filter(function (p) { return p.id === enCours.etat.programme_id; })[0];
+      return chargerContrat().then(function (c) {
+        var r = terminerSeance(enCours.deroule, enCours.etat, {
+          maintenant: deps.horloge ? deps.horloge() : new Date(),
+          difficulte: enCours.etat.difficulte, j_ai_aime: enCours.etat.j_ai_aime,
+          coupures_ecran: maintien.coupures(),
+          records: etat.records, programme: prog, bibliotheque: c.bibliotheque, historique: etat.historique
+        });
+        enCours.refuse = refusVu;
+        return maintien.arreter().then(function () {
+          return stockage.modifier(function (e) {
+            e.historique.push(r.seance);
+            e.records = r.records;
+          });
+        }).then(function (m) {
+          if (!m.ok) return m;
+          enCours.resume = r.seance;
+          return stockage.ecrireCle("seance_en_cours", null).then(function () { afficherEcran(); return { ok: true, seance: r.seance }; });
+        });
+      });
+    }
+
+    function afficherResume(ecr, actions) {
+      ecr.appendChild(el(doc, "h2", "seance-titre", "Séance terminée."));
+      texteBilanSeance(enCours.resume).forEach(function (l) { ecr.appendChild(el(doc, "p", "exercice-detail", l)); });
+      ecr.appendChild(el(doc, "p", "exercice-detail", texteEcranReste(enCours.resume.coupures_ecran, enCours.refuse)));
+      actions.appendChild(bouton("Retour à l'accueil", "bouton-principal", function () { enCours = null; afficherAccueil(); }));
+    }
+
+    function afficherRaisons(ecr) {
+      var z = el(doc, "div", "raisons");
+      z.appendChild(el(doc, "p", "texte", "Pourquoi passer cet exercice ?"));
+      RAISONS_PASSER.forEach(function (r) {
+        z.appendChild(bouton(r, "bouton-secondaire", function () {
+          passer(enCours.deroule, enCours.etat, r);
+          return enregistrerSeance().then(afficherEcran);
+        }));
+      });
+      ecr.appendChild(z);
+    }
+
+    var btVerif = $("lancer-verification");
+    if (btVerif) btVerif.addEventListener("click", function () { lancerVerification(); });
+
+    pret.then(function (r) {
+      if (!r || !r.ok) return r;
+      return stockage.lireCle("seance_en_cours").then(function (st) {
+        if (st && !enCours) aReprendre = st;
+        afficherAccueil();
+      }, function () { afficherAccueil(); });
+    });
+
+    return { stockage: stockage, pret: pret, lancerVerification: lancerVerification, importer: importer, lireFichier: lireFichier,
+             commencer: commencer, reprendre: reprendre, afficherAccueil: afficherAccueil, enCours: function () { return enCours; }, tic: tic, maintien: maintien };
   }
 
   return {
@@ -1593,6 +2652,48 @@ var ASCEND = (function () {
     texteResultat: texteResultat,
     afficherRefus: afficherRefus,
     demarrer: demarrer,
+    secondesRestantes: secondesRestantes,
+    phasesDuree: phasesDuree,
+    etatChrono: etatChrono,
+    wavBip: wavBip,
+    SONS: SONS,
+    TEXTE_PREPARATION: TEXTE_PREPARATION,
+    creerBip: creerBip,
+    mentionsPasses: mentionsPasses,
+    composerCommentaire: composerCommentaire,
+    MAX_COMMENTAIRE: MAX_COMMENTAIRE,
+    RAISONS_PASSER: RAISONS_PASSER,
+    nouvelleSeance: nouvelleSeance,
+    ecransVisibles: ecransVisibles,
+    ecranCourant: ecranCourant,
+    valeurAffichee: valeurAffichee,
+    validerTour: validerTour,
+    retour: retour,
+    passer: passer,
+    exercicesFaits: exercicesFaits,
+    texteCharge: texteCharge,
+    texteCible: texteCible,
+    texteProfil: texteProfil,
+    creerMaintien: creerMaintien,
+    texteEcranReste: texteEcranReste,
+    TEXTES_MAINTIEN: TEXTES_MAINTIEN,
+    AVERTISSEMENT_ECRAN: AVERTISSEMENT_ECRAN,
+    TEXTE_DOULEUR: TEXTE_DOULEUR,
+    QUESTION_ARRET: QUESTION_ARRET,
+    arreterSeance: arreterSeance,
+    mentionsSeance: mentionsSeance,
+    ZONES_DOULEUR: ZONES_DOULEUR,
+    CHOIX_RESTE: CHOIX_RESTE,
+    douleur: douleur,
+    noterReste: noterReste,
+    terminerSeance: terminerSeance,
+    texteBilanSeance: texteBilanSeance,
+    controlerSaisie: controlerSaisie,
+    BORNES: BORNES,
+    TEXTES_METHODE: TEXTES_METHODE,
+    texteDescente: texteDescente,
+    construireDeroule: construireDeroule,
+    dureeRepos: dureeRepos,
     remettreCharge: remettreCharge,
     RAISONS: RAISONS,
     evaluerSeance: evaluerSeance,

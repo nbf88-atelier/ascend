@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- index.html — ASCEND, version de travail du LOT 3 (moteur et vérification). -->
+<!-- index.html — ASCEND, version de travail du LOT 4 (mode séance guidé). -->
 <html lang="fr">
 <head>
   <meta charset="utf-8">
@@ -14,7 +14,18 @@
     <p class="version" id="version-appli">Version</p>
   </header>
 
-  <main class="contenu">
+  <main class="contenu" id="accueil">
+    <section class="carte" aria-labelledby="titre-seances">
+      <h2 class="carte-titre" id="titre-seances">Séances</h2>
+      <p class="texte" id="programme-actif">Aucun programme importé.</p>
+      <div class="liste-seances" id="liste-seances"></div>
+    </section>
+
+    <section class="carte" aria-labelledby="titre-materiel">
+      <h2 class="carte-titre" id="titre-materiel">Mon matériel</h2>
+      <div id="zone-materiel"></div>
+    </section>
+
     <section class="carte" aria-labelledby="titre-import">
       <h2 class="carte-titre" id="titre-import">Importer un programme</h2>
       <p class="texte">Colle ici le bloc copié chez Coach.</p>
@@ -41,6 +52,8 @@
       <div class="alertes" id="alertes" aria-live="polite"></div>
     </section>
   </main>
+
+  <main class="seance" id="ecran-seance" hidden></main>
 
   <script src="app.js"></script>
 </body>

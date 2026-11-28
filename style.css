@@ -10,7 +10,18 @@
              .refus .refus-lieu .refus-detail .refus-cause .refus-correction
              .info-copie .texte-coach .zone-import .bouton-secondaire
              .champ-fichier .resultat-import .question .question-texte
-   États : [disabled] sur .bouton (action en cours), [readonly] sur .texte-coach. */
+             .liste-seances .seance .seance-progression .seance-titre .encadre
+             .consigne .exercice-nom .exercice-note .exercice-detail .exercice-cible
+             .exercice-lpp .saisie .saisie-valeur .bouton-saisie .barre-actions .raisons
+             .chrono .chrono-fini .methode-consigne .saisie-erreur .choix .bouton-choix
+             .choisi .indicateur-ecran .indicateur-ok .indicateur-secours .indicateur-ko
+             .avertissement .video-secours .liste-charges .case .case-charge
+             .ligne-charge .resultat-materiel
+   Identifiants ajoutés (LOT 4, étape 8) : #titre-materiel, #zone-materiel, #resultat-materiel.
+   Bords d'écran : max(env(safe-area-inset-…), valeur fixe), jamais leur somme.
+   Identifiant ajouté (LOT 4, étape 7) : #indicateur-ecran.
+   États : [disabled] sur .bouton (action en cours), [readonly] sur .texte-coach,
+           [hidden] sur l'accueil ou l'écran de séance (un seul visible). */
 
 :root {
   --fond: #f4f4f2;
@@ -101,3 +112,58 @@
 .refus-correction { margin: 0 0 12px; }
 .info-copie { margin: 8px 0; color: var(--texte-doux); }
 .texte-coach { width: 100%; min-height: 160px; font: 14px/1.4 ui-monospace, monospace; }
+
+[hidden] { display: none !important; }
+.liste-seances .bouton { margin-top: 8px; }
+.seance { padding: calc(var(--espace) * 2) var(--espace) calc(var(--espace) * 3); }
+.seance-progression { margin: 0 0 8px; color: var(--texte-doux); font-size: 14px; }
+.seance-titre { margin: 0 0 12px; font-size: 26px; }
+.encadre { background: var(--surface); border-radius: var(--rayon); padding: var(--espace); margin: 12px 0; }
+.consigne { margin: 0 0 8px; }
+.exercice-nom { margin: 0 0 8px; font-size: 26px; }
+.exercice-note { margin: 0 0 8px; color: var(--accent); }
+.exercice-detail { margin: 0 0 6px; color: var(--texte-doux); }
+.exercice-cible { margin: 12px 0 4px; font-size: 40px; font-weight: 700; }
+.exercice-lpp { margin: 0 0 8px; color: var(--alerte); font-weight: 700; }
+.saisie { display: flex; align-items: center; justify-content: space-between; margin: 16px 0; }
+.saisie-valeur { margin: 0; width: 4ch; font: 700 56px var(--police); text-align: center; border: 0; border-bottom: 2px solid var(--texte-doux); background: transparent; color: var(--texte); }
+.saisie-erreur { margin: 0 0 8px; min-height: 1.4em; color: var(--ko); font-weight: 600; }
+.bouton-saisie { width: 96px; min-height: 96px; font-size: 40px; background: var(--surface); color: var(--texte); }
+.barre-actions .bouton { margin-top: 8px; }
+.raisons .bouton { margin-top: 8px; }
+.chrono { margin: 12px 0; font-size: 64px; font-weight: 700; text-align: center; color: var(--texte); }
+.chrono-fini { color: var(--ok); }
+.methode-consigne { margin: 8px 0; color: var(--accent); font-weight: 700; }
+.choix { display: flex; gap: 8px; flex-wrap: wrap; margin: 8px 0 16px; }
+.bouton-choix { flex: 1 1 0; min-width: 56px; min-height: 56px; background: var(--surface); color: var(--texte); }
+.choisi { background: var(--accent); color: #ffffff; }
+
+/* Maintien de l'écran (LOT 4, étape 7) */
+.indicateur-ecran { margin: 0 0 8px; font-size: 0.85rem; font-weight: 600; }
+.indicateur-ok { color: var(--ok); }
+.indicateur-secours { color: var(--texte-doux); }
+.indicateur-ko { color: #b3261e; }
+.avertissement { border: 2px solid #b3261e; border-radius: 12px; padding: 12px; margin: 0 0 12px; }
+.video-secours { position: fixed; bottom: 0; right: 0; width: 2px; height: 2px; opacity: 0.01; pointer-events: none; }
+
+/* Bords d'écran (LOT 4, étape 8) : la plus grande des deux valeurs, jamais leur somme.
+   Bande fixe en haut (heure, batterie), marge fixe en bas (barre d'accueil). */
+.appli {
+  padding-top: max(env(safe-area-inset-top), 20px);
+  padding-bottom: max(env(safe-area-inset-bottom), 24px);
+  padding-left: max(env(safe-area-inset-left), 0px);
+  padding-right: max(env(safe-area-inset-right), 0px);
+}
+.appli::before {
+  content: "";
+  position: fixed; top: 0; left: 0; right: 0; z-index: 10;
+  height: max(env(safe-area-inset-top), 20px);
+  background: var(--fond);
+}
+
+/* Mon matériel (LOT 4, étape 8) */
+.liste-charges { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 12px 0; }
+.case { display: flex; align-items: center; gap: 6px; min-height: 44px; font-size: 17px; }
+.case-charge { width: 24px; height: 24px; }
+.ligne-charge { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.resultat-materiel { margin-top: 8px; }
