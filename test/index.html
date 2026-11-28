@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<!-- ASCEND — page test du LOT 0 — version 1.0 — 28/11/2026 -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ASCEND test">
+<meta name="theme-color" content="#111418">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-180.png">
+<title>ASCEND test</title>
+<style>
+  :root { --fond:#111418; --carte:#1c2128; --texte:#f2f4f7; --doux:#9aa4b2; --vert:#2ecc71; --rouge:#e74c3c; --orange:#f39c12; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; background:var(--fond); color:var(--texte);
+    font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size:17px;
+    -webkit-text-size-adjust:100%; }
+  body { padding: calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 14px)
+                  calc(env(safe-area-inset-bottom) + 24px) calc(env(safe-area-inset-left) + 14px);
+         transition: background-color .3s; }
+  body.alerte { background:#0e5a2f; }
+  h1 { font-size:22px; margin:4px 0 10px; }
+  h2 { font-size:18px; margin:0 0 8px; }
+  .badges { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px; }
+  .badge { padding:6px 10px; border-radius:999px; font-size:14px; font-weight:600; background:var(--carte); }
+  .ok { background:var(--vert); color:#04210f; }
+  .ko { background:var(--rouge); color:#fff; }
+  .moyen { background:var(--orange); color:#2b1800; }
+  .carte { background:var(--carte); border-radius:14px; padding:14px; margin-bottom:12px; }
+  .aide { color:var(--doux); font-size:15px; margin:4px 0 10px; }
+  .gros { font-size:64px; font-weight:700; text-align:center; font-variant-numeric:tabular-nums; margin:6px 0; }
+  .moyen-txt { font-size:34px; font-weight:700; text-align:center; font-variant-numeric:tabular-nums; }
+  button { width:100%; min-height:54px; border:0; border-radius:12px; font-size:18px; font-weight:600;
+    background:#2f3742; color:var(--texte); margin-top:8px; -webkit-tap-highlight-color:transparent; }
+  button.principal { background:var(--vert); color:#04210f; }
+  button.danger { background:#5a2a25; }
+  button:active { opacity:.7; }
+  .ligne { display:flex; gap:8px; }
+  .ligne button { flex:1; }
+  .choix { display:flex; gap:8px; margin-top:4px; }
+  .choix label { flex:1; background:#2f3742; border-radius:12px; padding:12px; text-align:center; font-weight:600; }
+  .choix input { margin-right:6px; }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td { padding:5px 0; border-bottom:1px solid #2a313b; }
+  td:last-child { text-align:right; font-weight:600; }
+  #journal { font-size:14px; color:var(--doux); max-height:260px; overflow:auto; padding-left:18px; margin:6px 0 0; }
+  #mesure { position:fixed; top:0; left:0; width:0; height:0; visibility:hidden;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  #video { position:fixed; bottom:0; right:0; width:2px; height:2px; opacity:0.01; pointer-events:none; }
+</style>
+</head>
+<body>
+
+<h1>ASCEND — page test</h1>
+<div class="badges">
+  <span id="badgeMode" class="badge">Mode : …</span>
+  <span id="badgeEcran" class="badge ko">Écran : peut s'éteindre</span>
+</div>
+
+<div class="carte">
+  <h2>1. Chrono de 30 secondes</h2>
+  <p class="aide">Un bip et un fond vert à la fin.</p>
+  <div id="chrono" class="gros">30</div>
+  <button id="btnChrono" class="principal">Lancer le chrono</button>
+</div>
+
+<div class="carte">
+  <h2>2. Bip en mode silencieux</h2>
+  <p class="aide">Active le mode silencieux. Touche chaque bouton.</p>
+  <div class="ligne">
+    <button id="btnBip1">Bip 1</button>
+    <button id="btnBip2">Bip 2</button>
+  </div>
+</div>
+
+<div class="carte">
+  <h2>3. Écran allumé pendant 60 minutes</h2>
+  <p class="aide">Débranche le téléphone. Note la batterie au départ.</p>
+  <div class="choix">
+    <label><input type="radio" name="methode" value="normale" checked>Normale</label>
+    <label><input type="radio" name="methode" value="secours">Secours</label>
+  </div>
+  <div id="duree" class="moyen-txt">00:00</div>
+  <p id="coupures" class="aide" style="text-align:center">Coupures : 0</p>
+  <button id="btnTest" class="principal">Lancer le test</button>
+  <button id="btnStop" class="danger">Arrêter le test</button>
+</div>
+
+<div class="carte">
+  <h2>4. Infos pour Claude</h2>
+  <table>
+    <tr><td>Marge du haut</td><td id="iHaut">—</td></tr>
+    <tr><td>Marge du bas</td><td id="iBas">—</td></tr>
+    <tr><td>Taille de l'écran</td><td id="iTaille">—</td></tr>
+    <tr><td>Maintien de l'écran possible</td><td id="iWL">—</td></tr>
+    <tr><td>Réglage du son possible</td><td id="iSon">—</td></tr>
+    <tr><td>Ouvertures de cette page</td><td id="iVisites">—</td></tr>
+    <tr><td>Données vues depuis Safari</td><td id="iSafari">—</td></tr>
+    <tr><td>Données vues depuis l'appli</td><td id="iAppli">—</td></tr>
+  </table>
+</div>
+
+<div class="carte">
+  <h2>5. Journal</h2>
+  <ol id="journal"></ol>
+  <button id="btnEffacer" class="danger">Effacer le journal</button>
+</div>
+
+<div id="mesure"></div>
+<video id="video" muted playsinline loop preload="auto" src="data:video/mp4;base64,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"></video>
+
+<script>
+"use strict";
+// Toutes les données de cette page portent le préfixe « ascend-test: ».
+var PREFIXE = "ascend-test:";
+var DUREE_TEST_MS = 60 * 60 * 1000;
+var DUREE_CHRONO_MS = 30 * 1000;
+var SEUIL_COUPURE_MS = 4000;
+
+function $(id) { return document.getElementById(id); }
+function lire(cle, defaut) {
+  try { var v = localStorage.getItem(PREFIXE + cle); return v === null ? defaut : JSON.parse(v); }
+  catch (e) { return defaut; }
+}
+function ecrire(cle, valeur) {
+  try { localStorage.setItem(PREFIXE + cle, JSON.stringify(valeur)); }
+  catch (e) { noter("Stockage impossible : " + e.name); }
+}
+function heure() {
+  var d = new Date();
+  return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2) + ":" + ("0" + d.getSeconds()).slice(-2);
+}
+function mmss(ms) {
+  var s = Math.max(0, Math.floor(ms / 1000));
+  return ("0" + Math.floor(s / 60)).slice(-2) + ":" + ("0" + (s % 60)).slice(-2);
+}
+
+// ---------- Journal ----------
+function noter(texte) {
+  var j = lire("journal", []);
+  j.unshift(heure() + " — " + texte);
+  if (j.length > 200) j.length = 200;
+  ecrire("journal", j);
+  afficherJournal();
+}
+function afficherJournal() {
+  var j = lire("journal", []);
+  var ol = $("journal");
+  ol.innerHTML = "";
+  if (!j.length) { ol.innerHTML = "<li>Rien pour l'instant.</li>"; return; }
+  j.forEach(function (t) { var li = document.createElement("li"); li.textContent = t; ol.appendChild(li); });
+}
+
+// ---------- Mode d'ouverture ----------
+var installee = (window.navigator.standalone === true) ||
+  (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches);
+
+// ---------- Son ----------
+var ctx = null;
+var lecteur = null;
+
+function creerWav() {
+  // Bip de 0,25 s à 880 Hz, fabriqué en mémoire (aucun fichier son).
+  var freq = 880, duree = 0.25, taux = 44100, n = Math.floor(taux * duree);
+  var buf = new ArrayBuffer(44 + n * 2), v = new DataView(buf);
+  function txt(o, s) { for (var i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); }
+  txt(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); txt(8, "WAVE"); txt(12, "fmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, taux, true); v.setUint32(28, taux * 2, true); v.setUint16(32, 2, true);
+  v.setUint16(34, 16, true); txt(36, "data"); v.setUint32(40, n * 2, true);
+  for (var i = 0; i < n; i++) {
+    var env = Math.min(1, i / 400, (n - i) / 400);
+    v.setInt16(44 + i * 2, Math.sin(2 * Math.PI * freq * i / taux) * 0.8 * env * 32767, true);
+  }
+  return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+}
+
+function preparerSon() {
+  // À appeler pendant un toucher de l'utilisateur.
+  try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+  try {
+    if (!ctx) { var AC = window.AudioContext || window.webkitAudioContext; if (AC) ctx = new AC(); }
+    if (ctx && ctx.state !== "running") ctx.resume();
+  } catch (e) { noter("Bip 1 indisponible : " + e.name); }
+  try {
+    if (!lecteur) { lecteur = new Audio(creerWav()); lecteur.preload = "auto"; }
+    lecteur.muted = true;
+    var p = lecteur.play();
+    var remettre = function () { lecteur.pause(); lecteur.currentTime = 0; lecteur.muted = false; };
+    if (p && p.then) p.then(remettre).catch(function () { lecteur.muted = false; }); else remettre();
+  } catch (e) { noter("Bip 2 indisponible : " + e.name); }
+}
+
+function bip1() {
+  if (!ctx) return false;
+  try {
+    if (ctx.state !== "running") ctx.resume();
+    var o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime;
+    o.frequency.value = 880; o.connect(g); g.connect(ctx.destination);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.8, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.25);
+    o.start(t); o.stop(t + 0.27);
+    return true;
+  } catch (e) { noter("Bip 1 en panne : " + e.name); return false; }
+}
+function bip2() {
+  if (!lecteur) return false;
+  try {
+    lecteur.currentTime = 0;
+    var p = lecteur.play();
+    if (p && p.catch) p.catch(function (e) { noter("Bip 2 refusé : " + e.name); });
+    return true;
+  } catch (e) { noter("Bip 2 en panne : " + e.name); return false; }
+}
+function bipFin() { bip1(); setTimeout(bip2, 350); }
+
+$("btnBip1").addEventListener("click", function () { preparerSon(); setTimeout(bip1, 60); noter("Bip 1 touché"); });
+$("btnBip2").addEventListener("click", function () { preparerSon(); setTimeout(bip2, 120); noter("Bip 2 touché"); });
+
+// ---------- Maintien de l'écran ----------
+var verrou = null;
+var videoActive = false;
+var ecranVoulu = false;
+
+function majBadgeEcran() {
+  var b = $("badgeEcran");
+  if (verrou && !verrou.released) { b.className = "badge ok"; b.textContent = "Écran maintenu allumé"; }
+  else if (videoActive) { b.className = "badge moyen"; b.textContent = "Écran allumé (secours)"; }
+  else { b.className = "badge ko"; b.textContent = "Écran : peut s'éteindre"; }
+}
+
+function lancerVideo() {
+  var v = $("video");
+  var p = v.play();
+  videoActive = true;
+  if (p && p.then) {
+    p.then(function () { videoActive = true; majBadgeEcran(); noter("Secours actif : vidéo muette"); })
+     .catch(function (e) { videoActive = false; majBadgeEcran(); noter("Secours refusé : " + e.name); });
+  }
+  majBadgeEcran();
+}
+function couperVideo() { try { $("video").pause(); } catch (e) {} videoActive = false; }
+
+function methodeChoisie() {
+  var r = document.querySelector('input[name="methode"]:checked');
+  return r ? r.value : "normale";
+}
+
+function demanderEcran() {
+  ecranVoulu = true;
+  if (methodeChoisie() === "secours") { lancerVideo(); return; }
+  if (verrou && !verrou.released) { majBadgeEcran(); return; }
+  if (!("wakeLock" in navigator)) { noter("Maintien normal absent : secours"); lancerVideo(); return; }
+  navigator.wakeLock.request("screen").then(function (s) {
+    verrou = s;
+    couperVideo();
+    noter("Maintien normal accordé");
+    s.addEventListener("release", function () {
+      majBadgeEcran();
+      if (ecranVoulu) noter("Maintien relâché par l'iPhone");
+    });
+    majBadgeEcran();
+  }).catch(function (e) {
+    noter("Maintien normal refusé : " + e.name + ". Secours lancé");
+    lancerVideo();
+  });
+}
+function relacherEcran() {
+  ecranVoulu = false;
+  if (verrou && !verrou.released) { try { verrou.release(); } catch (e) {} }
+  verrou = null;
+  couperVideo();
+  majBadgeEcran();
+}
+
+// ---------- Chrono de 30 secondes ----------
+var finChrono = 0, minuteurChrono = null;
+$("btnChrono").addEventListener("click", function () {
+  preparerSon();
+  document.body.classList.remove("alerte");
+  finChrono = Date.now() + DUREE_CHRONO_MS;
+  if (!testActif) demanderEcran();
+  noter("Chrono lancé");
+  clearInterval(minuteurChrono);
+  minuteurChrono = setInterval(tourChrono, 200);
+  tourChrono();
+});
+function tourChrono() {
+  var reste = finChrono - Date.now();
+  if (reste <= 0) {
+    clearInterval(minuteurChrono); minuteurChrono = null;
+    $("chrono").textContent = "0";
+    document.body.classList.add("alerte");
+    bipFin();
+    noter("Chrono terminé");
+    if (!testActif) relacherEcran();
+    setTimeout(function () { document.body.classList.remove("alerte"); }, 4000);
+    return;
+  }
+  $("chrono").textContent = String(Math.ceil(reste / 1000));
+}
+
+// ---------- Test de 60 minutes ----------
+var testActif = false, debutTest = 0, dernierTic = 0, nbCoupures = 0, minuteurTest = null;
+
+$("btnTest").addEventListener("click", function () {
+  if (testActif) return;
+  preparerSon();
+  testActif = true; debutTest = Date.now(); dernierTic = debutTest; nbCoupures = 0;
+  ecrire("test", { actif: true, debut: debutTest, methode: methodeChoisie() });
+  $("coupures").textContent = "Coupures : 0";
+  noter("Test lancé, méthode " + methodeChoisie());
+  demanderEcran();
+  clearInterval(minuteurTest);
+  minuteurTest = setInterval(ticTest, 1000);
+});
+$("btnStop").addEventListener("click", function () { if (testActif) finirTest("arrêté à la main"); });
+
+function ticTest() {
+  var maintenant = Date.now();
+  if (maintenant - dernierTic > SEUIL_COUPURE_MS) {
+    nbCoupures++;
+    noter("Coupure de " + mmss(maintenant - dernierTic) + " détectée");
+    $("coupures").textContent = "Coupures : " + nbCoupures;
+  }
+  dernierTic = maintenant;
+  var ecoule = maintenant - debutTest;
+  $("duree").textContent = mmss(ecoule);
+  if (ecoule >= DUREE_TEST_MS) finirTest(nbCoupures === 0 ? "réussi sans coupure" : "fini avec " + nbCoupures + " coupure(s)");
+}
+function finirTest(raison) {
+  clearInterval(minuteurTest); minuteurTest = null;
+  testActif = false;
+  ecrire("test", { actif: false });
+  noter("Test " + raison + " après " + mmss(Date.now() - debutTest));
+  document.body.classList.add("alerte");
+  bipFin();
+  setTimeout(function () { document.body.classList.remove("alerte"); }, 4000);
+  if (!minuteurChrono) relacherEcran();
+}
+
+// ---------- Retour au premier plan ----------
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState === "visible") {
+    noter("Retour sur la page");
+    if (ecranVoulu) demanderEcran();
+    if (ctx) { setTimeout(function () { try { ctx.resume(); } catch (e) {} }, 300); }
+    if (minuteurChrono) tourChrono();
+  } else {
+    noter("Page quittée");
+  }
+});
+
+// ---------- Infos ----------
+function majInfos() {
+  var m = getComputedStyle($("mesure"));
+  $("iHaut").textContent = Math.round(parseFloat(m.paddingTop) || 0) + " points";
+  $("iBas").textContent = Math.round(parseFloat(m.paddingBottom) || 0) + " points";
+  $("iTaille").textContent = window.innerWidth + " × " + window.innerHeight + " points";
+  $("iWL").textContent = ("wakeLock" in navigator) ? "oui" : "non";
+  $("iSon").textContent = navigator.audioSession ? "oui" : "non";
+}
+
+function demarrer() {
+  $("badgeMode").textContent = installee ? "Mode : appli installée" : "Mode : Safari";
+  $("badgeMode").className = "badge " + (installee ? "ok" : "moyen");
+  var visites = lire("visites", 0) + 1;
+  ecrire("visites", visites);
+  if (installee) ecrire("vuAppli", true); else ecrire("vuSafari", true);
+  $("iVisites").textContent = String(visites);
+  $("iSafari").textContent = lire("vuSafari", false) ? "oui" : "non";
+  $("iAppli").textContent = lire("vuAppli", false) ? "oui" : "non";
+  majInfos();
+  window.addEventListener("resize", majInfos);
+  var ancien = lire("test", { actif: false });
+  if (ancien.actif) {
+    noter("Test interrompu : la page s'était fermée");
+    ecrire("test", { actif: false });
+  }
+  noter("Page ouverte en " + (installee ? "appli installée" : "Safari"));
+  majBadgeEcran();
+}
+
+$("btnEffacer").addEventListener("click", function () { ecrire("journal", []); afficherJournal(); });
+
+demarrer();
+</script>
+</body>
+</html>
