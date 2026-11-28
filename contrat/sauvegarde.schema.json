@@ -1,0 +1,1233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nbf88-atelier.github.io/ascend/contrat/sauvegarde.schema.json",
+  "title": "ASCEND — Sauvegarde complète",
+  "description": "Contrat 1.0 du 28/11/2026. Fichier exporté par l'appli, seule copie de tes données hors de l'iPhone (Safari et l'appli ne partagent rien). La restauration remplace toutes les données, après confirmation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contrat",
+    "type",
+    "version",
+    "exporte_le",
+    "version_appli",
+    "reglages",
+    "materiel",
+    "programmes",
+    "records",
+    "historique",
+    "suivi_quotidien",
+    "mesures",
+    "journal_ecran"
+  ],
+  "properties": {
+    "contrat": {
+      "const": "ascend"
+    },
+    "type": {
+      "const": "sauvegarde"
+    },
+    "version": {
+      "const": "1.0"
+    },
+    "exporte_le": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "version_appli": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+$",
+      "description": "Version de l'appli qui a exporté."
+    },
+    "reglages": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "profil_actif",
+        "programme_actif",
+        "braingain_confirme"
+      ],
+      "properties": {
+        "profil_actif": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "programme_actif": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-z0-9_]+$"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "null : aucun programme importé."
+        },
+        "braingain_confirme": {
+          "type": "boolean",
+          "description": "true : arrivée des BRAINGAIN confirmée dans l'appli."
+        }
+      }
+    },
+    "materiel": {
+      "$ref": "profils.schema.json",
+      "description": "Fichier de profils complet (contrat profils 1.0)."
+    },
+    "programmes": {
+      "type": "array",
+      "description": "Tous les programmes importés, le plus récent en dernier.",
+      "items": {
+        "$ref": "programme.schema.json"
+      }
+    },
+    "records": {
+      "type": "array",
+      "description": "Un record par exercice et par charge. actif : true pour la charge actuelle ; les autres restent consultables.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "charge_kg",
+          "actif"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "charge_kg": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "multipleOf": 0.5
+          },
+          "materiel_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "actif": {
+            "type": "boolean"
+          },
+          "meilleur_tour": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "valeur",
+              "origine"
+            ],
+            "properties": {
+              "valeur": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "date": {
+                "type": "string",
+                "format": "date",
+                "description": "Obligatoire si origine = appli. Pour l'historique : seulement si elle figure dans les sources."
+              },
+              "origine": {
+                "enum": [
+                  "appli",
+                  "historique"
+                ],
+                "description": "appli : fait dans l'appli. historique : record de départ importé."
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "origine": {
+                      "const": "appli"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "date"
+                  ]
+                }
+              }
+            ]
+          },
+          "meilleur_total": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "valeur",
+              "origine"
+            ],
+            "properties": {
+              "valeur": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "date": {
+                "type": "string",
+                "format": "date",
+                "description": "Obligatoire si origine = appli. Pour l'historique : seulement si elle figure dans les sources."
+              },
+              "origine": {
+                "enum": [
+                  "appli",
+                  "historique"
+                ],
+                "description": "appli : fait dans l'appli. historique : record de départ importé."
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "origine": {
+                      "const": "appli"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "date"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "historique": {
+      "type": "array",
+      "description": "Toutes les séances faites, dans l'ordre (même format que dans le bilan).",
+      "items": {
+        "$ref": "#/$defs/seance"
+      }
+    },
+    "suivi_quotidien": {
+      "type": "array",
+      "description": "Une ligne par jour renseigné.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "pesee_kg": {
+            "type": "number",
+            "minimum": 30,
+            "maximum": 250
+          },
+          "proteines_chaque_repas": {
+            "type": "boolean"
+          },
+          "sommeil": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 5
+          }
+        }
+      }
+    },
+    "mesures": {
+      "type": "array",
+      "description": "Mesures hebdomadaires.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "semaine",
+          "photo_faite"
+        ],
+        "properties": {
+          "semaine": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-W[0-9]{2}$"
+          },
+          "tour_taille_cm": {
+            "type": "number",
+            "minimum": 40,
+            "maximum": 200
+          },
+          "tour_bras_cm": {
+            "type": "number",
+            "minimum": 15,
+            "maximum": 70
+          },
+          "photo_faite": {
+            "type": "boolean",
+            "description": "La photo elle-même reste dans Photos, jamais dans la sauvegarde."
+          }
+        }
+      }
+    },
+    "journal_ecran": {
+      "type": "array",
+      "maxItems": 500,
+      "description": "Coupures du maintien de l'écran, les plus récentes.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date_heure",
+          "evenement"
+        ],
+        "properties": {
+          "date_heure": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "evenement": {
+            "enum": [
+              "maintien_accorde",
+              "maintien_refuse",
+              "maintien_relache",
+              "secours_active",
+              "coupure_detectee"
+            ]
+          },
+          "seance_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "seance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seance_id",
+        "date",
+        "profil",
+        "duree_prevue_min",
+        "duree_reelle_min",
+        "terminee",
+        "but_records",
+        "records_battus",
+        "nouveaux_records",
+        "difficulte",
+        "j_ai_aime",
+        "coupures_ecran",
+        "exercices"
+      ],
+      "properties": {
+        "seance_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "profil": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "duree_prevue_min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duree_reelle_min": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Calculé : du lancement à l'écran de fin."
+        },
+        "terminee": {
+          "type": "boolean",
+          "description": "false : séance arrêtée avant la fin."
+        },
+        "but_records": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "records_battus": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Calculé : un exercice compte pour 1 s'il bat au moins un de ses deux records (tour ou total)."
+        },
+        "nouveaux_records": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Calculé : exercices dont un record a été créé pour la première fois. Affiché « Nouveau record », à part du but."
+        },
+        "difficulte": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "j_ai_aime": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "coupures_ecran": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Calculé : coupures du maintien de l'écran notées par le journal."
+        },
+        "exercices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exercice_fait"
+          }
+        }
+      }
+    },
+    "exercice_fait": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "charge_kg",
+        "prevu",
+        "realise",
+        "le_plus_possible",
+        "record_avant",
+        "record_tour_battu",
+        "record_total_battu",
+        "retire",
+        "nouveau_record_tour",
+        "nouveau_record_total"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "charge_kg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "multipleOf": 0.5
+        },
+        "materiel_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "prevu": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": "Cible de chaque tour."
+        },
+        "realise": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Fois ou secondes faites à chaque tour. Avec 2 côtés : chiffre « chaque côté »."
+        },
+        "le_plus_possible": {
+          "enum": [
+            "aucun",
+            "dernier_tour",
+            "tous_les_tours"
+          ]
+        },
+        "methode": {
+          "enum": [
+            "charge_baissee",
+            "pause_courte",
+            "descente_lente",
+            "tenue_position"
+          ],
+          "description": "Facultatif. Méthode prévue et faite."
+        },
+        "fois_apres_methode": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Facultatif. Fois faites après la charge baissée ou la courte pause."
+        },
+        "il_en_restait": {
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "description": "Après le dernier tour, seulement sans « le plus possible ». 3 = 3 ou plus."
+        },
+        "record_avant": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "meilleur_tour": {
+              "type": "integer"
+            },
+            "meilleur_total": {
+              "type": "integer"
+            }
+          },
+          "description": "Records à battre, à cette charge. Vide si aucun."
+        },
+        "record_tour_battu": {
+          "type": "boolean"
+        },
+        "record_total_battu": {
+          "type": "boolean"
+        },
+        "nouveau_record_tour": {
+          "type": "boolean",
+          "description": "Calculé. true : aucun meilleur tour n'existait, la première performance le crée. Ne compte pas comme record battu."
+        },
+        "nouveau_record_total": {
+          "type": "boolean",
+          "description": "Calculé. true : aucun meilleur total n'existait, la première performance le crée. Ne compte pas comme record battu."
+        },
+        "retire": {
+          "type": "boolean",
+          "description": "true : retiré par le bouton « Douleur »."
+        },
+        "douleur_zone": {
+          "enum": [
+            "epaule",
+            "coude",
+            "poignet",
+            "dos",
+            "genou",
+            "autre"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "retire": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "douleur_zone"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "douleur_zone"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "le_plus_possible": {
+                "enum": [
+                  "dernier_tour",
+                  "tous_les_tours"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "il_en_restait"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "record_avant": {
+                "not": {
+                  "required": [
+                    "meilleur_tour"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "record_tour_battu": {
+                "const": false
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "nouveau_record_tour": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "record_avant": {
+                "not": {
+                  "required": [
+                    "meilleur_total"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "record_total_battu": {
+                "const": false
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "nouveau_record_total": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "x-regles-appli": [
+    "Export : bouton « Sauvegarder », fichier nommé ascend-sauvegarde-AAAA-MM-JJ.json.",
+    "Restauration : fichier vérifié en entier avant tout changement ; refus avec cause, endroit et correction.",
+    "Restauration : confirmation obligatoire, elle remplace toutes les données actuelles.",
+    "Un seul record actif par exercice ; les autres charges restent consultables.",
+    "Rappel de sauvegarde à chaque bilan hebdomadaire.",
+    "programme_actif existe dans « programmes » (code programme_actif_absent).",
+    "profil_actif existe dans « materiel » (code profil_actif_absent)."
+  ],
+  "examples": [
+    {
+      "contrat": "ascend",
+      "type": "sauvegarde",
+      "version": "1.0",
+      "exporte_le": "2026-11-29T18:00:00",
+      "version_appli": "1.0",
+      "reglages": {
+        "profil_actif": "maison_actuel",
+        "programme_actif": "programme_2026_w49",
+        "braingain_confirme": false
+      },
+      "materiel": {
+        "contrat": "ascend",
+        "type": "profils",
+        "version": "1.0",
+        "mise_a_jour": "2026-11-28",
+        "profil_par_defaut": "maison_actuel",
+        "profils": [
+          {
+            "id": "maison_actuel",
+            "nom": "Maison",
+            "lieu": "maison",
+            "paires": [
+              {
+                "id": "halteres_vis",
+                "nom": "Haltères à vis",
+                "charges_kg": [
+                  2.5,
+                  5,
+                  7.5,
+                  10
+                ],
+                "reglage_rapide": false
+              }
+            ],
+            "poids_seuls": [
+              {
+                "id": "haltere_assemble",
+                "nom": "Haltère assemblé",
+                "objet": "haltere",
+                "charge_kg": 12.5,
+                "utilise_paire": "halteres_vis",
+                "note": "Utilise les deux haltères à vis."
+              },
+              {
+                "id": "kettlebell_12",
+                "nom": "Kettlebell",
+                "objet": "kettlebell",
+                "charge_kg": 12
+              }
+            ],
+            "banc": [
+              "droit",
+              "incline_30",
+              "incline_45"
+            ],
+            "tapis": true,
+            "mur": true
+          },
+          {
+            "id": "maison_noel",
+            "nom": "Maison avec BRAINGAIN",
+            "lieu": "maison",
+            "disponible_a_partir_du": "2026-12-25",
+            "paires": [
+              {
+                "id": "braingain",
+                "nom": "Haltères BRAINGAIN",
+                "charges_kg": [
+                  2.5,
+                  3.5,
+                  4.5,
+                  5.5,
+                  6.5,
+                  8,
+                  9,
+                  10,
+                  11.5,
+                  13.5,
+                  16,
+                  18,
+                  20.5,
+                  22.5,
+                  24
+                ],
+                "reglage_rapide": true,
+                "a_confirmer": true
+              },
+              {
+                "id": "halteres_vis",
+                "nom": "Haltères à vis",
+                "charges_kg": [
+                  2.5,
+                  5,
+                  7.5,
+                  10
+                ],
+                "reglage_rapide": false
+              }
+            ],
+            "poids_seuls": [
+              {
+                "id": "haltere_assemble",
+                "nom": "Haltère assemblé",
+                "objet": "haltere",
+                "charge_kg": 12.5,
+                "utilise_paire": "halteres_vis",
+                "note": "Utilise les deux haltères à vis."
+              },
+              {
+                "id": "kettlebell_12",
+                "nom": "Kettlebell",
+                "objet": "kettlebell",
+                "charge_kg": 12
+              }
+            ],
+            "banc": [
+              "droit",
+              "incline_30",
+              "incline_45"
+            ],
+            "tapis": true,
+            "mur": true
+          },
+          {
+            "id": "parents",
+            "nom": "Chez mes parents",
+            "lieu": "parents",
+            "paires": [],
+            "poids_seuls": [],
+            "banc": [],
+            "tapis": true,
+            "mur": true
+          }
+        ]
+      },
+      "programmes": [
+        {
+          "contrat": "ascend",
+          "type": "programme",
+          "version": "1.0",
+          "id": "programme_2026_w49",
+          "nom": "Séance unique du 30 novembre",
+          "semaine": "2026-W49",
+          "cree_le": "2026-11-28",
+          "objectif": {
+            "texte": "Physique musclé et sec.",
+            "priorites": [
+              "epaules",
+              "bras",
+              "poitrine"
+            ]
+          },
+          "phase": {
+            "nom": "Programme 1",
+            "semaines_total": 10,
+            "semaine_numero": 8,
+            "decharge": false,
+            "but": "Battre des records à chaque séance."
+          },
+          "seances": [
+            {
+              "id": "seance_unique",
+              "nom": "Séance unique",
+              "intention": "Battre au moins 3 records.",
+              "jour_prevu": "lundi",
+              "profil": "maison_actuel",
+              "duree_estimee_min": 59,
+              "but_records": 3,
+              "ce_qui_change": [],
+              "rappels": [
+                "Au dernier tour, fais le plus possible.",
+                "Sauf au goblet squat.",
+                "Note le vrai nombre."
+              ],
+              "blocs": [
+                {
+                  "type": "echauffement",
+                  "intention": "Préparer les épaules et les bras.",
+                  "tours": 1,
+                  "repos_entre_exercices_s": 0,
+                  "repos_fin_tour_s": 0,
+                  "repos_avant_bloc_suivant_s": 90,
+                  "exercices": [
+                    {
+                      "id": "coups_de_poing_alternes",
+                      "mesure": "fois",
+                      "cible": 30,
+                      "le_plus_possible": "aucun",
+                      "charge_kg": 0,
+                      "change": false
+                    },
+                    {
+                      "id": "rotations_bras_avant",
+                      "mesure": "fois",
+                      "cible": 15,
+                      "le_plus_possible": "aucun",
+                      "charge_kg": 0,
+                      "change": false
+                    },
+                    {
+                      "id": "rotations_bras_arriere",
+                      "mesure": "fois",
+                      "cible": 15,
+                      "le_plus_possible": "aucun",
+                      "charge_kg": 0,
+                      "change": false
+                    },
+                    {
+                      "id": "echauffement_epaules",
+                      "mesure": "fois",
+                      "cible": 10,
+                      "le_plus_possible": "aucun",
+                      "charge_kg": 0,
+                      "change": false
+                    },
+                    {
+                      "id": "pompes_genoux",
+                      "mesure": "fois",
+                      "cible": 10,
+                      "le_plus_possible": "aucun",
+                      "charge_kg": 0,
+                      "change": false
+                    }
+                  ]
+                },
+                {
+                  "type": "enchainement",
+                  "intention": "Épaules et dos, en alternance.",
+                  "tours": 3,
+                  "reglage": [
+                    "Mets les deux haltères à 10 kg.",
+                    "Mets le banc droit.",
+                    "Prends la kettlebell."
+                  ],
+                  "repos_entre_exercices_s": 15,
+                  "repos_fin_tour_s": 90,
+                  "repos_avant_bloc_suivant_s": 90,
+                  "exercices": [
+                    {
+                      "id": "developpe_assis_halteres",
+                      "mesure": "fois",
+                      "cible": 8,
+                      "le_plus_possible": "dernier_tour",
+                      "charge_kg": 10,
+                      "materiel_id": "halteres_vis",
+                      "record_connu": {
+                        "meilleur_tour": 10
+                      },
+                      "change": false
+                    },
+                    {
+                      "id": "rowing_un_bras",
+                      "mesure": "fois",
+                      "cible": 15,
+                      "le_plus_possible": "dernier_tour",
+                      "charge_kg": 12,
+                      "materiel_id": "kettlebell_12",
+                      "record_connu": {
+                        "meilleur_tour": 18,
+                        "meilleur_total": 48
+                      },
+                      "change": false
+                    }
+                  ]
+                },
+                {
+                  "type": "enchainement",
+                  "intention": "Haut de la poitrine et dos.",
+                  "tours": 3,
+                  "reglage": [
+                    "Pose la kettlebell.",
+                    "Mets le banc à 30 degrés."
+                  ],
+                  "repos_entre_exercices_s": 15,
+                  "repos_fin_tour_s": 90,
+                  "repos_avant_bloc_suivant_s": 90,
+                  "exercices": [
+                    {
+                      "id": "developpe_incline_30",
+                      "mesure": "fois",
+                      "cible": 12,
+                      "le_plus_possible": "dernier_tour",
+                      "charge_kg": 10,
+                      "materiel_id": "halteres_vis",
+                      "record_connu": {
+                        "meilleur_tour": 12
+                      },
+                      "change": false
+                    },
+                    {
+                      "id": "rowing_incline_banc",
+                      "mesure": "fois",
+                      "cible": 10,
+                      "le_plus_possible": "dernier_tour",
+                      "charge_kg": 10,
+                      "materiel_id": "halteres_vis",
+                      "record_connu": {
+                        "meilleur_tour": 12,
+                        "meilleur_total": 32
+                      },
+                      "change": false
+                    }
+                  ]
+                },
+                {
+                  "type": "exercice_seul",
+                  "intention": "Arrière des épaules.",
+                  "tours": 3,
+                  "reglage": [
+                    "Mets les deux haltères à 2,5 kg.",
+                    "Garde le banc à 30 degrés."
+                  ],
+                  "repos_entre_exercices_s": 0,
+                  "repos_fin_tour_s": 60,
+                  "repos_avant_bloc_suivant_s": 90,
+                  "exercices": [
+                    {
+                      "id": "oiseau_banc_incline",
+                      "mesure": "fois",
+                      "cible": 16,
+                      "le_plus_possible": "dernier_tour",
+                      "charge_kg": 2.5,
+                      "materiel_id": "halteres_vis",
+                      "record_connu": {
+                        "meilleur_tour": 24
+                      },
+                      "change": false
+                    }
+                  ]
+                },
+                {
+                  "type": "exercice_seul",
+                  "intention": "Largeur des épaules.",
+                  "tours": 3,
+                  "reglage": [
+                    "Mets les deux haltères à 5 kg."
+                  ],
+                  "repos_entre_exercices_s": 0,
+                  "repos_fin_tour_s": 60,
+                  "repos_avant_bloc_suivant_s": 90,
+                  "exercices": [
+                    {
+                      "id": "elevation_laterale_debout",
+                      "mesure": "fois",
+                      "cible": 13,
+                      "le_plus_possible": "dernier_tour",
+                      "charge_kg": 5,
+                      "materiel_id": "halteres_vis",
+                      "record_connu": {
+                        "meilleur_tour": 15,
+                        "meilleur_total": 37
+                      },
+                      "change": false
+                    }
+                  ]
+                },
+                {
+                  "type": "enchainement",
+                  "intention": "Biceps puis triceps.",
+                  "tours": 3,
+                  "reglage": [
+                    "Mets les deux haltères à 10 kg."
+                  ],
+                  "repos_entre_exercices_s": 15,
+                  "repos_fin_tour_s": 60,
+                  "repos_avant_bloc_suivant_s": 90,
+                  "exercices": [
+                    {
+                      "id": "curls_debout",
+                      "mesure": "fois",
+                      "cible": 6,
+                      "le_plus_possible": "tous_les_tours",
+                      "charge_kg": 10,
+                      "materiel_id": "halteres_vis",
+                      "record_connu": {
+                        "meilleur_tour": 6,
+                        "meilleur_total": 17
+                      },
+                      "change": false
+                    },
+                    {
+                      "id": "pompes_prise_serree",
+                      "mesure": "fois",
+                      "cible": 12,
+                      "le_plus_possible": "dernier_tour",
+                      "charge_kg": 0,
+                      "record_connu": {
+                        "meilleur_tour": 17,
+                        "meilleur_total": 36
+                      },
+                      "change": false
+                    }
+                  ]
+                },
+                {
+                  "type": "exercice_seul",
+                  "intention": "Un exercice de jambes en fin.",
+                  "tours": 3,
+                  "reglage": [
+                    "Pose les haltères.",
+                    "Prends la kettlebell."
+                  ],
+                  "repos_entre_exercices_s": 0,
+                  "repos_fin_tour_s": 60,
+                  "repos_avant_bloc_suivant_s": 60,
+                  "exercices": [
+                    {
+                      "id": "goblet_squat",
+                      "mesure": "fois",
+                      "cible": 17,
+                      "le_plus_possible": "aucun",
+                      "charge_kg": 12,
+                      "materiel_id": "kettlebell_12",
+                      "record_connu": {
+                        "meilleur_tour": 17,
+                        "meilleur_total": 51
+                      },
+                      "change": false
+                    }
+                  ]
+                },
+                {
+                  "type": "etirements",
+                  "intention": "Détendre les muscles travaillés.",
+                  "tours": 1,
+                  "repos_entre_exercices_s": 0,
+                  "repos_fin_tour_s": 0,
+                  "repos_avant_bloc_suivant_s": 0,
+                  "exercices": [
+                    {
+                      "id": "etirement_poitrine_mur",
+                      "mesure": "duree",
+                      "cible": 30,
+                      "le_plus_possible": "aucun",
+                      "charge_kg": 0,
+                      "change": false
+                    },
+                    {
+                      "id": "etirement_epaules",
+                      "mesure": "duree",
+                      "cible": 30,
+                      "le_plus_possible": "aucun",
+                      "charge_kg": 0,
+                      "change": false
+                    },
+                    {
+                      "id": "etirement_triceps_nuque",
+                      "mesure": "duree",
+                      "cible": 30,
+                      "le_plus_possible": "aucun",
+                      "charge_kg": 0,
+                      "change": false
+                    },
+                    {
+                      "id": "etirement_obliques_grand_dorsal",
+                      "mesure": "duree",
+                      "cible": 30,
+                      "le_plus_possible": "aucun",
+                      "charge_kg": 0,
+                      "change": false
+                    },
+                    {
+                      "id": "etirement_quadriceps",
+                      "mesure": "duree",
+                      "cible": 30,
+                      "le_plus_possible": "aucun",
+                      "charge_kg": 0,
+                      "change": false
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "records": [
+        {
+          "id": "developpe_assis_halteres",
+          "charge_kg": 10,
+          "materiel_id": "halteres_vis",
+          "actif": true,
+          "meilleur_tour": {
+            "valeur": 10,
+            "origine": "historique"
+          }
+        },
+        {
+          "id": "rowing_un_bras",
+          "charge_kg": 12,
+          "materiel_id": "kettlebell_12",
+          "actif": true,
+          "meilleur_tour": {
+            "valeur": 18,
+            "date": "2026-11-26",
+            "origine": "historique"
+          },
+          "meilleur_total": {
+            "valeur": 48,
+            "date": "2026-11-26",
+            "origine": "historique"
+          }
+        },
+        {
+          "id": "developpe_incline_30",
+          "charge_kg": 10,
+          "materiel_id": "halteres_vis",
+          "actif": true,
+          "meilleur_tour": {
+            "valeur": 12,
+            "origine": "historique"
+          }
+        },
+        {
+          "id": "rowing_incline_banc",
+          "charge_kg": 10,
+          "materiel_id": "halteres_vis",
+          "actif": true,
+          "meilleur_tour": {
+            "valeur": 12,
+            "date": "2026-11-26",
+            "origine": "historique"
+          },
+          "meilleur_total": {
+            "valeur": 32,
+            "date": "2026-11-26",
+            "origine": "historique"
+          }
+        },
+        {
+          "id": "oiseau_banc_incline",
+          "charge_kg": 2.5,
+          "materiel_id": "halteres_vis",
+          "actif": true,
+          "meilleur_tour": {
+            "valeur": 24,
+            "origine": "historique"
+          }
+        },
+        {
+          "id": "elevation_laterale_debout",
+          "charge_kg": 5,
+          "materiel_id": "halteres_vis",
+          "actif": true,
+          "meilleur_tour": {
+            "valeur": 15,
+            "origine": "historique"
+          },
+          "meilleur_total": {
+            "valeur": 37,
+            "date": "2026-11-26",
+            "origine": "historique"
+          }
+        },
+        {
+          "id": "curls_debout",
+          "charge_kg": 10,
+          "materiel_id": "halteres_vis",
+          "actif": true,
+          "meilleur_tour": {
+            "valeur": 6,
+            "origine": "historique"
+          },
+          "meilleur_total": {
+            "valeur": 17,
+            "origine": "historique"
+          }
+        },
+        {
+          "id": "pompes_prise_serree",
+          "charge_kg": 0,
+          "actif": true,
+          "meilleur_tour": {
+            "valeur": 17,
+            "origine": "historique"
+          },
+          "meilleur_total": {
+            "valeur": 36,
+            "origine": "historique"
+          }
+        },
+        {
+          "id": "goblet_squat",
+          "charge_kg": 12,
+          "materiel_id": "kettlebell_12",
+          "actif": true,
+          "meilleur_tour": {
+            "valeur": 17,
+            "date": "2026-11-26",
+            "origine": "historique"
+          },
+          "meilleur_total": {
+            "valeur": 51,
+            "date": "2026-11-26",
+            "origine": "historique"
+          }
+        },
+        {
+          "id": "curl_marteau_debout",
+          "charge_kg": 10,
+          "materiel_id": "halteres_vis",
+          "actif": true,
+          "meilleur_tour": {
+            "valeur": 12,
+            "date": "2026-11-26",
+            "origine": "historique"
+          },
+          "meilleur_total": {
+            "valeur": 30,
+            "date": "2026-11-26",
+            "origine": "historique"
+          }
+        }
+      ],
+      "historique": [],
+      "suivi_quotidien": [],
+      "mesures": [],
+      "journal_ecran": []
+    }
+  ],
+  "x-exemples-note": "Exemple réel : état prévu juste après l'import de la séance du 30/11, avant toute séance. Une date n'est indiquée que si elle figure dans l'historique (séance du 26/11)."
+}

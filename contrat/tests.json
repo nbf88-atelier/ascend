@@ -1,0 +1,2892 @@
+{
+  "contrat": "ascend",
+  "type": "tests",
+  "version": "1.0",
+  "cree_le": "2026-11-28",
+  "description": "Cas de référence du contrat 1.0. Chaque test part d'un exemple d'un modèle et applique des opérations en JSON Patch strict (add, remove, replace) : un replace ou un remove sur un chemin absent est une erreur d'application du test, jamais un refus. Le résultat est ensuite comparé à l'attendu. Niveaux : « schema » (refus par le modèle), « appli » (règle de l'appli sur un seul fichier), « coherence » (programme vérifié avec une bibliothèque, des profils et une date du jour, éventuellement modifiés par operations_bibliotheque et operations_profils). Ordre de vérification : modèle, puis règles appli, puis cohérence ; le premier refus est le résultat. Ordre des règles de cohérence, séance par séance : profil, disponibilité, puis bloc par bloc : repos avant le bloc suivant, puis chaque exercice : inconnu, exclu, mesure, équipement, matériel, type de charge, objet, charge, méthode ; puis, en fin de bloc, conflit de réglage. La vérification codée dans l'appli (LOT 3) doit donner exactement ces résultats.",
+  "codes_regles": {
+    "phrase_trop_longue": "Phrase de plus de 10 mots.",
+    "mot_interdit": "Mot interdit (série, set, RPE, échec, max, tempo).",
+    "identifiant_double": "Identifiant présent deux fois.",
+    "principal_dans_secondaires": "Muscle principal répété en secondaire.",
+    "semaine_hors_phase": "Numéro de semaine supérieur au total de la phase.",
+    "cibles_tours": "Liste de cibles de longueur différente du nombre de tours.",
+    "proposition_double": "Deux propositions pour le même couple séance + exercice.",
+    "seance_absente": "Proposition ou douleur liée à une séance absente du bilan.",
+    "programme_actif_absent": "Programme actif absent des programmes sauvegardés.",
+    "profil_actif_absent": "Profil actif absent du matériel sauvegardé.",
+    "exercice_inconnu": "Exercice absent de la bibliothèque.",
+    "exercice_exclu": "Exercice exclu dans la bibliothèque.",
+    "mesure_differente": "Mesure différente de la bibliothèque.",
+    "profil_inconnu": "Profil absent des profils.",
+    "profil_pas_disponible": "Profil pas encore disponible à cette date.",
+    "materiel_absent_profil": "Matériel absent du profil de la séance.",
+    "charge_absente_profil": "Charge absente de ce matériel, ou charge sur un exercice sans charge.",
+    "repos_avant_reglage": "Moins de 90 s avant un bloc avec réglage.",
+    "charge_baissee_pas_plus_legere": "Charge baissée pas plus légère que la charge du tour.",
+    "meme_paire_sans_reglage_rapide": "Charge baissée sur la même paire sans réglage rapide.",
+    "methode_sur_duree": "Méthode sur un exercice en durée, sauf tenue de position.",
+    "equipement_absent_profil": "Banc, réglage de banc, tapis ou mur absent du profil de la séance.",
+    "type_charge_incompatible": "Exercice en paire avec un poids seul.",
+    "objet_incompatible": "Poids seul dont le type (haltère ou kettlebell) n'est pas dans le matériel de l'exercice.",
+    "conflit_reglage_bloc": "Dans un même bloc : paire sans réglage rapide à deux charges, poids seul avec la paire qu'il utilise, ou charge baissée vers une paire utilisée à une autre charge."
+  },
+  "contextes": {
+    "bibliotheque_provisoire": {
+      "contrat": "ascend",
+      "type": "bibliotheque",
+      "version": "1.0",
+      "mise_a_jour": "2026-11-28",
+      "exercices": [
+        {
+          "id": "coups_de_poing_alternes",
+          "nom": "Coups de poing alternés",
+          "categorie": "echauffement",
+          "muscle_principal": "epaules",
+          "muscles_secondaires": [
+            "corps_entier"
+          ],
+          "materiel": [],
+          "charge": "aucune",
+          "reglage_banc": "aucun",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "rotations_bras_avant",
+          "nom": "Rotations des bras vers l'avant",
+          "categorie": "echauffement",
+          "muscle_principal": "epaules",
+          "muscles_secondaires": [],
+          "materiel": [],
+          "charge": "aucune",
+          "reglage_banc": "aucun",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "rotations_bras_arriere",
+          "nom": "Rotations des bras vers l'arrière",
+          "categorie": "echauffement",
+          "muscle_principal": "epaules",
+          "muscles_secondaires": [],
+          "materiel": [],
+          "charge": "aucune",
+          "reglage_banc": "aucun",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "echauffement_epaules",
+          "nom": "Echauffement des épaules",
+          "categorie": "echauffement",
+          "muscle_principal": "epaules",
+          "muscles_secondaires": [],
+          "materiel": [],
+          "charge": "aucune",
+          "reglage_banc": "aucun",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "pompes_genoux",
+          "nom": "Pompes à genoux",
+          "categorie": "echauffement",
+          "muscle_principal": "poitrine",
+          "muscles_secondaires": [
+            "triceps"
+          ],
+          "materiel": [
+            "tapis"
+          ],
+          "charge": "aucune",
+          "reglage_banc": "aucun",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "developpe_assis_halteres",
+          "nom": "Développé assis aux haltères",
+          "categorie": "exercice",
+          "muscle_principal": "epaules",
+          "muscles_secondaires": [
+            "triceps"
+          ],
+          "materiel": [
+            "halteres",
+            "banc"
+          ],
+          "charge": "paire",
+          "reglage_banc": "droit",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "rowing_un_bras",
+          "nom": "Rowing un bras",
+          "categorie": "exercice",
+          "muscle_principal": "dos",
+          "muscles_secondaires": [
+            "biceps",
+            "arriere_epaules"
+          ],
+          "materiel": [
+            "halteres",
+            "kettlebell"
+          ],
+          "charge": "un_poids",
+          "reglage_banc": "aucun",
+          "mesure": "fois",
+          "cotes": 2,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "developpe_incline_30",
+          "nom": "Développé couché incliné à 30 degrés avec haltères",
+          "categorie": "exercice",
+          "muscle_principal": "poitrine",
+          "muscles_secondaires": [
+            "epaules",
+            "triceps"
+          ],
+          "materiel": [
+            "halteres",
+            "banc"
+          ],
+          "charge": "paire",
+          "reglage_banc": "incline_30",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "rowing_incline_banc",
+          "nom": "Rowing incliné avec deux haltères sur banc",
+          "categorie": "exercice",
+          "muscle_principal": "dos",
+          "muscles_secondaires": [
+            "biceps",
+            "arriere_epaules"
+          ],
+          "materiel": [
+            "halteres",
+            "banc"
+          ],
+          "charge": "paire",
+          "reglage_banc": "incline_30",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "oiseau_banc_incline",
+          "nom": "Oiseau haltères sur banc incliné",
+          "categorie": "exercice",
+          "muscle_principal": "arriere_epaules",
+          "muscles_secondaires": [
+            "dos"
+          ],
+          "materiel": [
+            "halteres",
+            "banc"
+          ],
+          "charge": "paire",
+          "reglage_banc": "incline_30",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "elevation_laterale_debout",
+          "nom": "Elévation latérale debout avec haltères",
+          "categorie": "exercice",
+          "muscle_principal": "epaules",
+          "muscles_secondaires": [],
+          "materiel": [
+            "halteres"
+          ],
+          "charge": "paire",
+          "reglage_banc": "aucun",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "curls_debout",
+          "nom": "Curls debout avec haltères",
+          "categorie": "exercice",
+          "muscle_principal": "biceps",
+          "muscles_secondaires": [
+            "avant_bras"
+          ],
+          "materiel": [
+            "halteres"
+          ],
+          "charge": "paire",
+          "reglage_banc": "aucun",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "curl_marteau_debout",
+          "nom": "Curl prise marteau debout avec haltères",
+          "categorie": "exercice",
+          "muscle_principal": "biceps",
+          "muscles_secondaires": [
+            "avant_bras"
+          ],
+          "materiel": [
+            "halteres"
+          ],
+          "charge": "paire",
+          "reglage_banc": "aucun",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "extension_nuque_un_haltere",
+          "nom": "Extension nuque assis avec une haltère",
+          "categorie": "exercice",
+          "muscle_principal": "triceps",
+          "muscles_secondaires": [],
+          "materiel": [
+            "halteres",
+            "banc"
+          ],
+          "charge": "un_poids",
+          "reglage_banc": "droit",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "pompes_prise_serree",
+          "nom": "Pompes prise serrée pour les triceps",
+          "categorie": "exercice",
+          "muscle_principal": "triceps",
+          "muscles_secondaires": [
+            "poitrine",
+            "epaules"
+          ],
+          "materiel": [
+            "tapis"
+          ],
+          "charge": "aucune",
+          "reglage_banc": "aucun",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "goblet_squat",
+          "nom": "Goblet squat",
+          "categorie": "exercice",
+          "muscle_principal": "cuisses",
+          "muscles_secondaires": [
+            "fessiers"
+          ],
+          "materiel": [
+            "halteres",
+            "kettlebell"
+          ],
+          "charge": "un_poids",
+          "reglage_banc": "aucun",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "etirement_poitrine_mur",
+          "nom": "Etirement de la poitrine contre un mur",
+          "categorie": "etirement",
+          "muscle_principal": "poitrine",
+          "muscles_secondaires": [],
+          "materiel": [
+            "mur"
+          ],
+          "charge": "aucune",
+          "reglage_banc": "aucun",
+          "mesure": "duree",
+          "cotes": 2,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "etirement_epaules",
+          "nom": "Etirement des épaules",
+          "categorie": "etirement",
+          "muscle_principal": "epaules",
+          "muscles_secondaires": [],
+          "materiel": [],
+          "charge": "aucune",
+          "reglage_banc": "aucun",
+          "mesure": "duree",
+          "cotes": 2,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "etirement_triceps_nuque",
+          "nom": "Etirement des triceps avec bras derrière la nuque",
+          "categorie": "etirement",
+          "muscle_principal": "triceps",
+          "muscles_secondaires": [],
+          "materiel": [],
+          "charge": "aucune",
+          "reglage_banc": "aucun",
+          "mesure": "duree",
+          "cotes": 2,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "etirement_obliques_grand_dorsal",
+          "nom": "Etirement des muscles obliques et du muscle grand dorsal",
+          "categorie": "etirement",
+          "muscle_principal": "obliques",
+          "muscles_secondaires": [
+            "dos"
+          ],
+          "materiel": [],
+          "charge": "aucune",
+          "reglage_banc": "aucun",
+          "mesure": "duree",
+          "cotes": 2,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "etirement_quadriceps",
+          "nom": "Etirement des quadriceps",
+          "categorie": "etirement",
+          "muscle_principal": "cuisses",
+          "muscles_secondaires": [],
+          "materiel": [],
+          "charge": "aucune",
+          "reglage_banc": "aucun",
+          "mesure": "duree",
+          "cotes": 2,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "triceps_kickback",
+          "nom": "Triceps kickback",
+          "categorie": "exercice",
+          "muscle_principal": "triceps",
+          "muscles_secondaires": [],
+          "materiel": [
+            "halteres"
+          ],
+          "charge": "paire",
+          "reglage_banc": "aucun",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Consigne provisoire, définie au LOT 2.",
+            "Reste maître du mouvement.",
+            "Respire calmement."
+          ],
+          "statut": "exclu",
+          "raison_exclusion": "Pas compris, triceps pas sentis."
+        }
+      ]
+    },
+    "profils_exemple": {
+      "contrat": "ascend",
+      "type": "profils",
+      "version": "1.0",
+      "mise_a_jour": "2026-11-28",
+      "profil_par_defaut": "maison_actuel",
+      "profils": [
+        {
+          "id": "maison_actuel",
+          "nom": "Maison",
+          "lieu": "maison",
+          "paires": [
+            {
+              "id": "halteres_vis",
+              "nom": "Haltères à vis",
+              "charges_kg": [
+                2.5,
+                5,
+                7.5,
+                10
+              ],
+              "reglage_rapide": false
+            }
+          ],
+          "poids_seuls": [
+            {
+              "id": "haltere_assemble",
+              "nom": "Haltère assemblé",
+              "objet": "haltere",
+              "charge_kg": 12.5,
+              "utilise_paire": "halteres_vis",
+              "note": "Utilise les deux haltères à vis."
+            },
+            {
+              "id": "kettlebell_12",
+              "nom": "Kettlebell",
+              "objet": "kettlebell",
+              "charge_kg": 12
+            }
+          ],
+          "banc": [
+            "droit",
+            "incline_30",
+            "incline_45"
+          ],
+          "tapis": true,
+          "mur": true
+        },
+        {
+          "id": "maison_noel",
+          "nom": "Maison avec BRAINGAIN",
+          "lieu": "maison",
+          "disponible_a_partir_du": "2026-12-25",
+          "paires": [
+            {
+              "id": "braingain",
+              "nom": "Haltères BRAINGAIN",
+              "charges_kg": [
+                2.5,
+                3.5,
+                4.5,
+                5.5,
+                6.5,
+                8,
+                9,
+                10,
+                11.5,
+                13.5,
+                16,
+                18,
+                20.5,
+                22.5,
+                24
+              ],
+              "reglage_rapide": true,
+              "a_confirmer": true
+            },
+            {
+              "id": "halteres_vis",
+              "nom": "Haltères à vis",
+              "charges_kg": [
+                2.5,
+                5,
+                7.5,
+                10
+              ],
+              "reglage_rapide": false
+            }
+          ],
+          "poids_seuls": [
+            {
+              "id": "haltere_assemble",
+              "nom": "Haltère assemblé",
+              "objet": "haltere",
+              "charge_kg": 12.5,
+              "utilise_paire": "halteres_vis",
+              "note": "Utilise les deux haltères à vis."
+            },
+            {
+              "id": "kettlebell_12",
+              "nom": "Kettlebell",
+              "objet": "kettlebell",
+              "charge_kg": 12
+            }
+          ],
+          "banc": [
+            "droit",
+            "incline_30",
+            "incline_45"
+          ],
+          "tapis": true,
+          "mur": true
+        },
+        {
+          "id": "parents",
+          "nom": "Chez mes parents",
+          "lieu": "parents",
+          "paires": [],
+          "poids_seuls": [],
+          "banc": [],
+          "tapis": true,
+          "mur": true
+        }
+      ]
+    }
+  },
+  "note_contextes": "bibliotheque_provisoire est PROVISOIRE : muscles et consignes à fixer au LOT 2. Elle sera remplacée par exercices.json et les tests seront rejoués.",
+  "tests": [
+    {
+      "id": "bibliotheque_ok_1",
+      "schema": "bibliotheque",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Exemple 1 du modèle, tel quel.",
+      "operations": [],
+      "attendu": "valide"
+    },
+    {
+      "id": "profils_ok_1",
+      "schema": "profils",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Exemple 1 du modèle, tel quel.",
+      "operations": [],
+      "attendu": "valide"
+    },
+    {
+      "id": "programme_ok_1",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Exemple 1 du modèle, tel quel.",
+      "operations": [],
+      "attendu": "valide"
+    },
+    {
+      "id": "programme_ok_2",
+      "schema": "programme",
+      "base_exemple": 2,
+      "niveau": "schema",
+      "description": "Exemple 2 du modèle, tel quel.",
+      "operations": [],
+      "attendu": "valide"
+    },
+    {
+      "id": "bilan_ok_1",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Exemple 1 du modèle, tel quel.",
+      "operations": [],
+      "attendu": "valide"
+    },
+    {
+      "id": "sauvegarde_ok_1",
+      "schema": "sauvegarde",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Exemple 1 du modèle, tel quel.",
+      "operations": [],
+      "attendu": "valide"
+    },
+    {
+      "id": "bib_01",
+      "schema": "bibliotheque",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Exercice exclu sans raison.",
+      "operations": [
+        {
+          "op": "remove",
+          "path": "/exercices/4/raison_exclusion"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bib_02",
+      "schema": "bibliotheque",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Raison d'exclusion sur un exercice actif.",
+      "operations": [
+        {
+          "op": "add",
+          "path": "/exercices/0/raison_exclusion",
+          "value": "x"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bib_03",
+      "schema": "bibliotheque",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Accent dans l'identifiant.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/exercices/0/id",
+          "value": "développé"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bib_04",
+      "schema": "bibliotheque",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Banc réglé sans banc dans le matériel.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/exercices/1/materiel",
+          "value": [
+            "halteres"
+          ]
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bib_05",
+      "schema": "bibliotheque",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Exercice en paire sans haltères.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/exercices/1/materiel",
+          "value": [
+            "banc"
+          ]
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bib_06",
+      "schema": "bibliotheque",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Deux consignes au lieu de trois.",
+      "operations": [
+        {
+          "op": "remove",
+          "path": "/exercices/0/consignes/2"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bib_07",
+      "schema": "bibliotheque",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Banc décliné.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/exercices/1/reglage_banc",
+          "value": "decline_15"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bib_08",
+      "schema": "bibliotheque",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Version 2.0.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/version",
+          "value": "2.0"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bib_09",
+      "schema": "bibliotheque",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Sans muscle principal.",
+      "operations": [
+        {
+          "op": "remove",
+          "path": "/exercices/1/muscle_principal"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bib_10",
+      "schema": "bibliotheque",
+      "base_exemple": 1,
+      "niveau": "appli",
+      "description": "Muscle principal répété en secondaire.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/exercices/1/muscles_secondaires",
+          "value": [
+            "poitrine"
+          ]
+        }
+      ],
+      "attendu": "refuse",
+      "regle": "principal_dans_secondaires"
+    },
+    {
+      "id": "bib_11",
+      "schema": "bibliotheque",
+      "base_exemple": 1,
+      "niveau": "appli",
+      "description": "Identifiant en double.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/exercices/2/id",
+          "value": "developpe_incline_30"
+        }
+      ],
+      "attendu": "refuse",
+      "regle": "identifiant_double"
+    },
+    {
+      "id": "bib_12",
+      "schema": "bibliotheque",
+      "base_exemple": 1,
+      "niveau": "appli",
+      "description": "Consigne de 11 mots.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/exercices/0/consignes/0",
+          "value": "Garde les genoux légèrement pliés et le dos bien droit toujours."
+        }
+      ],
+      "attendu": "refuse",
+      "regle": "phrase_trop_longue"
+    },
+    {
+      "id": "bib_13",
+      "schema": "bibliotheque",
+      "base_exemple": 1,
+      "niveau": "appli",
+      "description": "Mot interdit « max » dans une consigne.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/exercices/0/consignes/0",
+          "value": "Frappe au max."
+        }
+      ],
+      "attendu": "refuse",
+      "regle": "mot_interdit"
+    },
+    {
+      "id": "pro_01",
+      "schema": "profils",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Charge de 12,3 kg.",
+      "operations": [
+        {
+          "op": "add",
+          "path": "/profils/0/paires/0/charges_kg/-",
+          "value": 12.3
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "pro_02",
+      "schema": "profils",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Banc décliné.",
+      "operations": [
+        {
+          "op": "add",
+          "path": "/profils/0/banc/-",
+          "value": "decline_15"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "pro_03",
+      "schema": "profils",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Kettlebell à 0 kg.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/profils/0/poids_seuls/1/charge_kg",
+          "value": 0
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "pro_04",
+      "schema": "profils",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Profil sans case tapis.",
+      "operations": [
+        {
+          "op": "remove",
+          "path": "/profils/2/tapis"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "pro_05",
+      "schema": "profils",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Date mal écrite.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/profils/1/disponible_a_partir_du",
+          "value": "25/12/2026"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "pro_06",
+      "schema": "profils",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Paire sans case réglage rapide.",
+      "operations": [
+        {
+          "op": "remove",
+          "path": "/profils/0/paires/0/reglage_rapide"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "prg_01",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Charge sans materiel_id.",
+      "operations": [
+        {
+          "op": "remove",
+          "path": "/seances/0/blocs/1/exercices/0/materiel_id"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "prg_02",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "materiel_id sur un exercice au poids du corps.",
+      "operations": [
+        {
+          "op": "add",
+          "path": "/seances/0/blocs/5/exercices/1/materiel_id",
+          "value": "halteres_vis"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "prg_03",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "★ sans explication.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/1/exercices/0/change",
+          "value": true
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "prg_04",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Enchaînement d'un seul exercice.",
+      "operations": [
+        {
+          "op": "remove",
+          "path": "/seances/0/blocs/1/exercices/1"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "prg_05",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Exercice seul avec deux exercices.",
+      "operations": [
+        {
+          "op": "add",
+          "path": "/seances/0/blocs/3/exercices/-",
+          "value": {
+            "id": "elevation_laterale_debout",
+            "mesure": "fois",
+            "cible": 13,
+            "le_plus_possible": "dernier_tour",
+            "charge_kg": 5,
+            "materiel_id": "halteres_vis",
+            "change": false
+          }
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "prg_06",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Charge de 10,3 kg.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/1/exercices/0/charge_kg",
+          "value": 10.3
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "prg_07",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Repos écrit « 90 s ».",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/1/repos_fin_tour_s",
+          "value": "90 s"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "prg_08",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "« Le plus possible » inconnu.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/1/exercices/0/le_plus_possible",
+          "value": "max"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "prg_09",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Séance sans profil.",
+      "operations": [
+        {
+          "op": "remove",
+          "path": "/seances/0/profil"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "prg_10",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Semaine mal écrite.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/semaine",
+          "value": "S49"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "prg_11",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Programme sans phase.",
+      "operations": [
+        {
+          "op": "remove",
+          "path": "/phase"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "prg_12",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Bloc sans intention.",
+      "operations": [
+        {
+          "op": "remove",
+          "path": "/seances/0/blocs/0/intention"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "prg_13",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Priorité inconnue.",
+      "operations": [
+        {
+          "op": "add",
+          "path": "/objectif/priorites/-",
+          "value": "mollets"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "prg_14",
+      "schema": "programme",
+      "base_exemple": 2,
+      "niveau": "schema",
+      "description": "Descente lente de 10 s.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/2/exercices/0/methode/secondes_descente",
+          "value": 10
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "prg_15",
+      "schema": "programme",
+      "base_exemple": 2,
+      "niveau": "schema",
+      "description": "Courte pause de 60 s.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/1/exercices/0/methode/pause_s",
+          "value": 60
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "prg_16",
+      "schema": "programme",
+      "base_exemple": 2,
+      "niveau": "schema",
+      "description": "Méthode inconnue.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/0/exercices/0/methode",
+          "value": {
+            "type": "superset",
+            "tours": "dernier_tour"
+          }
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "prg_17",
+      "schema": "programme",
+      "base_exemple": 2,
+      "niveau": "schema",
+      "description": "Charge baissée sans matériel.",
+      "operations": [
+        {
+          "op": "remove",
+          "path": "/seances/0/blocs/0/exercices/0/methode/materiel_id_apres"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "prg_18",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "appli",
+      "description": "Semaine 11 sur 10.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/phase/semaine_numero",
+          "value": 11
+        }
+      ],
+      "attendu": "refuse",
+      "regle": "semaine_hors_phase"
+    },
+    {
+      "id": "prg_19",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "appli",
+      "description": "Liste de 2 cibles pour 3 tours.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/1/exercices/0/cible",
+          "value": [
+            8,
+            8
+          ]
+        }
+      ],
+      "attendu": "refuse",
+      "regle": "cibles_tours"
+    },
+    {
+      "id": "prg_20",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Liste de 3 cibles pour 3 tours.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/1/exercices/0/cible",
+          "value": [
+            8,
+            8,
+            10
+          ]
+        }
+      ],
+      "attendu": "valide"
+    },
+    {
+      "id": "prg_21",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "appli",
+      "description": "Mot interdit « série » dans un réglage.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/1/reglage/0",
+          "value": "Première série à 10 kg."
+        }
+      ],
+      "attendu": "refuse",
+      "regle": "mot_interdit"
+    },
+    {
+      "id": "bil_01",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Difficulté à 6.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/difficulte",
+          "value": 6
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bil_02",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Retiré pour douleur sans zone.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/exercices/0/retire",
+          "value": true
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bil_03",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "« Il t'en restait » sur un exercice en le plus possible.",
+      "operations": [
+        {
+          "op": "add",
+          "path": "/seances/0/exercices/0/il_en_restait",
+          "value": 1
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bil_04",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "« Il t'en restait » à 5.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/exercices/8/il_en_restait",
+          "value": 5
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bil_05",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Sans case photo.",
+      "operations": [
+        {
+          "op": "remove",
+          "path": "/mesures/photo_faite"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bil_06",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Proposition inconnue.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/propositions_suivi/0/proposition",
+          "value": "doubler"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bil_07",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Pesée de 500 kg.",
+      "operations": [
+        {
+          "op": "add",
+          "path": "/mesures/pesees/-",
+          "value": {
+            "date": "2026-12-06",
+            "kg": 500
+          }
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bil_08",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Sommeil noté 6.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/sommeil/jours/0/note",
+          "value": 6
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bil_09",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Proposition sans séance.",
+      "operations": [
+        {
+          "op": "remove",
+          "path": "/propositions_suivi/0/seance_id"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bil_10",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Record de total « battu » sans total existant.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/exercices/0/record_total_battu",
+          "value": true
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bil_11",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "« Nouveau record » de total alors qu'un total existait.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/exercices/1/nouveau_record_total",
+          "value": true
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bil_12",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Matériel copié abîmé (profil sans tapis).",
+      "operations": [
+        {
+          "op": "remove",
+          "path": "/materiel/profils/0/tapis"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bil_13",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Priorité de volume inconnue.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/volume_par_priorite/0/priorite",
+          "value": "mollets"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bil_14",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "appli",
+      "description": "Deux propositions pour le même couple séance + exercice.",
+      "operations": [
+        {
+          "op": "add",
+          "path": "/propositions_suivi/-",
+          "value": {
+            "seance_id": "seance_unique",
+            "id": "goblet_squat",
+            "proposition": "monter",
+            "raison": "Test."
+          }
+        }
+      ],
+      "attendu": "refuse",
+      "regle": "proposition_double"
+    },
+    {
+      "id": "bil_15",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Même exercice dans deux séances, une proposition chacune.",
+      "operations": [
+        {
+          "op": "add",
+          "path": "/seances/-",
+          "value": {
+            "seance_id": "seance_b",
+            "date": "2026-12-03",
+            "profil": "maison_actuel",
+            "duree_prevue_min": 59,
+            "duree_reelle_min": 62,
+            "terminee": true,
+            "but_records": 3,
+            "records_battus": 4,
+            "nouveaux_records": 3,
+            "difficulte": 4,
+            "j_ai_aime": 4,
+            "coupures_ecran": 0,
+            "exercices": [
+              {
+                "id": "developpe_assis_halteres",
+                "charge_kg": 10,
+                "materiel_id": "halteres_vis",
+                "prevu": [
+                  8,
+                  8,
+                  8
+                ],
+                "realise": [
+                  8,
+                  8,
+                  10
+                ],
+                "le_plus_possible": "dernier_tour",
+                "record_avant": {
+                  "meilleur_tour": 10
+                },
+                "record_tour_battu": false,
+                "record_total_battu": false,
+                "nouveau_record_tour": false,
+                "nouveau_record_total": true,
+                "retire": false
+              },
+              {
+                "id": "rowing_un_bras",
+                "charge_kg": 12,
+                "materiel_id": "kettlebell_12",
+                "prevu": [
+                  15,
+                  15,
+                  15
+                ],
+                "realise": [
+                  15,
+                  15,
+                  19
+                ],
+                "le_plus_possible": "dernier_tour",
+                "record_avant": {
+                  "meilleur_tour": 18,
+                  "meilleur_total": 48
+                },
+                "record_tour_battu": true,
+                "record_total_battu": true,
+                "nouveau_record_tour": false,
+                "nouveau_record_total": false,
+                "retire": false
+              },
+              {
+                "id": "developpe_incline_30",
+                "charge_kg": 10,
+                "materiel_id": "halteres_vis",
+                "prevu": [
+                  12,
+                  12,
+                  12
+                ],
+                "realise": [
+                  12,
+                  12,
+                  13
+                ],
+                "le_plus_possible": "dernier_tour",
+                "record_avant": {
+                  "meilleur_tour": 12
+                },
+                "record_tour_battu": true,
+                "record_total_battu": false,
+                "nouveau_record_tour": false,
+                "nouveau_record_total": true,
+                "retire": false
+              },
+              {
+                "id": "rowing_incline_banc",
+                "charge_kg": 10,
+                "materiel_id": "halteres_vis",
+                "prevu": [
+                  10,
+                  10,
+                  10
+                ],
+                "realise": [
+                  10,
+                  10,
+                  12
+                ],
+                "le_plus_possible": "dernier_tour",
+                "record_avant": {
+                  "meilleur_tour": 12,
+                  "meilleur_total": 32
+                },
+                "record_tour_battu": false,
+                "record_total_battu": false,
+                "nouveau_record_tour": false,
+                "nouveau_record_total": false,
+                "retire": false
+              },
+              {
+                "id": "oiseau_banc_incline",
+                "charge_kg": 2.5,
+                "materiel_id": "halteres_vis",
+                "prevu": [
+                  16,
+                  16,
+                  16
+                ],
+                "realise": [
+                  16,
+                  16,
+                  20
+                ],
+                "le_plus_possible": "dernier_tour",
+                "record_avant": {
+                  "meilleur_tour": 24
+                },
+                "record_tour_battu": false,
+                "record_total_battu": false,
+                "nouveau_record_tour": false,
+                "nouveau_record_total": true,
+                "retire": false
+              },
+              {
+                "id": "elevation_laterale_debout",
+                "charge_kg": 5,
+                "materiel_id": "halteres_vis",
+                "prevu": [
+                  13,
+                  13,
+                  13
+                ],
+                "realise": [
+                  13,
+                  13,
+                  14
+                ],
+                "le_plus_possible": "dernier_tour",
+                "record_avant": {
+                  "meilleur_tour": 15,
+                  "meilleur_total": 37
+                },
+                "record_tour_battu": false,
+                "record_total_battu": true,
+                "nouveau_record_tour": false,
+                "nouveau_record_total": false,
+                "retire": false
+              },
+              {
+                "id": "curls_debout",
+                "charge_kg": 10,
+                "materiel_id": "halteres_vis",
+                "prevu": [
+                  6,
+                  6,
+                  6
+                ],
+                "realise": [
+                  6,
+                  5,
+                  5
+                ],
+                "le_plus_possible": "tous_les_tours",
+                "record_avant": {
+                  "meilleur_tour": 6,
+                  "meilleur_total": 17
+                },
+                "record_tour_battu": false,
+                "record_total_battu": false,
+                "nouveau_record_tour": false,
+                "nouveau_record_total": false,
+                "retire": false
+              },
+              {
+                "id": "pompes_prise_serree",
+                "charge_kg": 0,
+                "prevu": [
+                  12,
+                  12,
+                  12
+                ],
+                "realise": [
+                  12,
+                  12,
+                  15
+                ],
+                "le_plus_possible": "dernier_tour",
+                "record_avant": {
+                  "meilleur_tour": 17,
+                  "meilleur_total": 36
+                },
+                "record_tour_battu": false,
+                "record_total_battu": true,
+                "nouveau_record_tour": false,
+                "nouveau_record_total": false,
+                "retire": false
+              },
+              {
+                "id": "goblet_squat",
+                "charge_kg": 12,
+                "materiel_id": "kettlebell_12",
+                "prevu": [
+                  17,
+                  17,
+                  17
+                ],
+                "realise": [
+                  17,
+                  17,
+                  17
+                ],
+                "le_plus_possible": "aucun",
+                "il_en_restait": 2,
+                "record_avant": {
+                  "meilleur_tour": 17,
+                  "meilleur_total": 51
+                },
+                "record_tour_battu": false,
+                "record_total_battu": false,
+                "nouveau_record_tour": false,
+                "nouveau_record_total": false,
+                "retire": false
+              }
+            ]
+          }
+        },
+        {
+          "op": "add",
+          "path": "/propositions_suivi/-",
+          "value": {
+            "seance_id": "seance_b",
+            "id": "goblet_squat",
+            "proposition": "monter",
+            "raison": "Test."
+          }
+        }
+      ],
+      "attendu": "valide"
+    },
+    {
+      "id": "bil_16",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "appli",
+      "description": "Proposition pour une séance absente du bilan.",
+      "operations": [
+        {
+          "op": "add",
+          "path": "/propositions_suivi/-",
+          "value": {
+            "seance_id": "seance_c",
+            "id": "goblet_squat",
+            "proposition": "monter",
+            "raison": "Test."
+          }
+        }
+      ],
+      "attendu": "refuse",
+      "regle": "seance_absente"
+    },
+    {
+      "id": "bil_17",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "appli",
+      "description": "Douleur dans une séance absente du bilan.",
+      "operations": [
+        {
+          "op": "add",
+          "path": "/douleurs/-",
+          "value": {
+            "date": "2026-12-04",
+            "seance_id": "seance_c",
+            "id": "goblet_squat",
+            "zone": "genou"
+          }
+        }
+      ],
+      "attendu": "refuse",
+      "regle": "seance_absente"
+    },
+    {
+      "id": "bil_18",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Douleur dans une séance présente.",
+      "operations": [
+        {
+          "op": "add",
+          "path": "/douleurs/-",
+          "value": {
+            "date": "2026-11-30",
+            "seance_id": "seance_unique",
+            "id": "goblet_squat",
+            "zone": "genou"
+          }
+        }
+      ],
+      "attendu": "valide"
+    },
+    {
+      "id": "sav_01",
+      "schema": "sauvegarde",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Programme abîmé à l'intérieur (sans phase).",
+      "operations": [
+        {
+          "op": "remove",
+          "path": "/programmes/0/phase"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "sav_02",
+      "schema": "sauvegarde",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Profil abîmé à l'intérieur (sans tapis).",
+      "operations": [
+        {
+          "op": "remove",
+          "path": "/materiel/profils/0/tapis"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "sav_03",
+      "schema": "sauvegarde",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Sommeil noté 0.",
+      "operations": [
+        {
+          "op": "add",
+          "path": "/suivi_quotidien/-",
+          "value": {
+            "date": "2026-12-01",
+            "sommeil": 0
+          }
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "sav_04",
+      "schema": "sauvegarde",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Record de l'appli sans date.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/records/0/meilleur_tour",
+          "value": {
+            "valeur": 11,
+            "origine": "appli"
+          }
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "sav_05",
+      "schema": "sauvegarde",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Événement d'écran inconnu.",
+      "operations": [
+        {
+          "op": "add",
+          "path": "/journal_ecran/-",
+          "value": {
+            "date_heure": "2026-12-01T10:00:00",
+            "evenement": "panne"
+          }
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "sav_06",
+      "schema": "sauvegarde",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Version 2.0.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/version",
+          "value": "2.0"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "sav_07",
+      "schema": "sauvegarde",
+      "base_exemple": 1,
+      "niveau": "appli",
+      "description": "Programme actif absent des programmes.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/reglages/programme_actif",
+          "value": "programme_inconnu"
+        }
+      ],
+      "attendu": "refuse",
+      "regle": "programme_actif_absent"
+    },
+    {
+      "id": "sav_08",
+      "schema": "sauvegarde",
+      "base_exemple": 1,
+      "niveau": "appli",
+      "description": "Profil actif absent du matériel.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/reglages/profil_actif",
+          "value": "salle_hotel"
+        }
+      ],
+      "attendu": "refuse",
+      "regle": "profil_actif_absent"
+    },
+    {
+      "id": "sav_09",
+      "schema": "sauvegarde",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Aucun programme actif (null).",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/reglages/programme_actif",
+          "value": null
+        }
+      ],
+      "attendu": "valide"
+    },
+    {
+      "id": "coh_01",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Séance du 30/11 avec la bibliothèque et les profils.",
+      "operations": [],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "valide"
+    },
+    {
+      "id": "coh_02",
+      "schema": "programme",
+      "base_exemple": 2,
+      "niveau": "coherence",
+      "description": "Exemple des méthodes, au 28/12/2026.",
+      "operations": [],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-12-28"
+      },
+      "attendu": "valide"
+    },
+    {
+      "id": "coh_03",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Exercice inconnu.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/4/exercices/0/id",
+          "value": "elevation_frontale"
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "refuse",
+      "regle": "exercice_inconnu"
+    },
+    {
+      "id": "coh_04",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Exercice exclu.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/4/exercices/0/id",
+          "value": "triceps_kickback"
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "refuse",
+      "regle": "exercice_exclu"
+    },
+    {
+      "id": "coh_05",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Mesure différente de la bibliothèque.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/4/exercices/0/mesure",
+          "value": "duree"
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "refuse",
+      "regle": "mesure_differente"
+    },
+    {
+      "id": "coh_06",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Charge absente du profil (12 kg en paire à vis).",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/1/exercices/0/charge_kg",
+          "value": 12
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "refuse",
+      "regle": "charge_absente_profil"
+    },
+    {
+      "id": "coh_07",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Charge sur un exercice sans charge.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/5/exercices/1/charge_kg",
+          "value": 5
+        },
+        {
+          "op": "add",
+          "path": "/seances/0/blocs/5/exercices/1/materiel_id",
+          "value": "halteres_vis"
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "refuse",
+      "regle": "charge_absente_profil"
+    },
+    {
+      "id": "coh_08",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "materiel_id absent du profil.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/1/exercices/0/materiel_id",
+          "value": "braingain"
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "refuse",
+      "regle": "materiel_absent_profil"
+    },
+    {
+      "id": "coh_09",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Profil inconnu.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/profil",
+          "value": "salle_hotel"
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "refuse",
+      "regle": "profil_inconnu"
+    },
+    {
+      "id": "coh_10",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "BRAINGAIN avant le 25/12.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/profil",
+          "value": "maison_noel"
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "refuse",
+      "regle": "profil_pas_disponible"
+    },
+    {
+      "id": "coh_11",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "BRAINGAIN à partir du 25/12.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/profil",
+          "value": "maison_noel"
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-12-25"
+      },
+      "attendu": "valide"
+    },
+    {
+      "id": "coh_12",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "60 s avant un bloc avec réglage.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/1/repos_avant_bloc_suivant_s",
+          "value": 60
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "refuse",
+      "regle": "repos_avant_reglage"
+    },
+    {
+      "id": "coh_13",
+      "schema": "programme",
+      "base_exemple": 2,
+      "niveau": "coherence",
+      "description": "Charge baissée pas plus légère.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/0/exercices/0/methode/charge_kg_apres",
+          "value": 5.5
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-12-28"
+      },
+      "attendu": "refuse",
+      "regle": "charge_baissee_pas_plus_legere"
+    },
+    {
+      "id": "coh_14",
+      "schema": "programme",
+      "base_exemple": 2,
+      "niveau": "coherence",
+      "description": "Charge baissée sur la même paire à vis.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/0/exercices/0/charge_kg",
+          "value": 5
+        },
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/0/exercices/0/materiel_id",
+          "value": "halteres_vis"
+        },
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/0/exercices/0/methode/materiel_id_apres",
+          "value": "halteres_vis"
+        },
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/0/exercices/0/methode/charge_kg_apres",
+          "value": 2.5
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-12-28"
+      },
+      "attendu": "refuse",
+      "regle": "meme_paire_sans_reglage_rapide"
+    },
+    {
+      "id": "coh_15",
+      "schema": "programme",
+      "base_exemple": 2,
+      "niveau": "coherence",
+      "description": "Charge baissée vers une autre paire déjà réglée (vis), sans réglage rapide.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/0/exercices/0/methode/materiel_id_apres",
+          "value": "halteres_vis"
+        },
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/0/exercices/0/methode/charge_kg_apres",
+          "value": 2.5
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-12-28"
+      },
+      "attendu": "valide"
+    },
+    {
+      "id": "coh_16",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Méthode sur un exercice en durée.",
+      "operations": [
+        {
+          "op": "add",
+          "path": "/seances/0/blocs/7/exercices/0/methode",
+          "value": {
+            "type": "pause_courte",
+            "tours": "dernier_tour",
+            "pause_s": 15,
+            "reprises": 1,
+            "cible_apres": 10
+          }
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "refuse",
+      "regle": "methode_sur_duree"
+    },
+    {
+      "id": "coh_17",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Tenue de position sur un exercice en durée.",
+      "operations": [
+        {
+          "op": "add",
+          "path": "/seances/0/blocs/7/exercices/0/methode",
+          "value": {
+            "type": "tenue_position",
+            "tours": "dernier_tour",
+            "secondes": 10,
+            "position": "Garde la position."
+          }
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "valide"
+    },
+    {
+      "id": "coh_18",
+      "schema": "programme",
+      "base_exemple": 2,
+      "niveau": "coherence",
+      "description": "materiel_id_apres absent du profil.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/0/exercices/0/methode/materiel_id_apres",
+          "value": "kettlebell_16"
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-12-28"
+      },
+      "attendu": "refuse",
+      "regle": "materiel_absent_profil"
+    },
+    {
+      "id": "coh_19",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Développé incliné dans le profil « parents ».",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/profil",
+          "value": "parents"
+        },
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs",
+          "value": [
+            {
+              "type": "enchainement",
+              "intention": "Haut de la poitrine et dos.",
+              "tours": 3,
+              "reglage": [
+                "Pose la kettlebell.",
+                "Mets le banc à 30 degrés."
+              ],
+              "repos_entre_exercices_s": 15,
+              "repos_fin_tour_s": 90,
+              "repos_avant_bloc_suivant_s": 0,
+              "exercices": [
+                {
+                  "id": "developpe_incline_30",
+                  "mesure": "fois",
+                  "cible": 12,
+                  "le_plus_possible": "dernier_tour",
+                  "charge_kg": 10,
+                  "materiel_id": "halteres_vis",
+                  "record_connu": {
+                    "meilleur_tour": 12
+                  },
+                  "change": false
+                },
+                {
+                  "id": "rowing_incline_banc",
+                  "mesure": "fois",
+                  "cible": 10,
+                  "le_plus_possible": "dernier_tour",
+                  "charge_kg": 10,
+                  "materiel_id": "halteres_vis",
+                  "record_connu": {
+                    "meilleur_tour": 12,
+                    "meilleur_total": 32
+                  },
+                  "change": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "refuse",
+      "regle": "equipement_absent_profil"
+    },
+    {
+      "id": "coh_20",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Pompes prise serrée dans le profil « parents ».",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/profil",
+          "value": "parents"
+        },
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs",
+          "value": [
+            {
+              "type": "exercice_seul",
+              "intention": "Triceps au poids du corps.",
+              "tours": 3,
+              "repos_entre_exercices_s": 0,
+              "repos_fin_tour_s": 60,
+              "repos_avant_bloc_suivant_s": 0,
+              "exercices": [
+                {
+                  "id": "pompes_prise_serree",
+                  "mesure": "fois",
+                  "cible": 12,
+                  "le_plus_possible": "dernier_tour",
+                  "charge_kg": 0,
+                  "record_connu": {
+                    "meilleur_tour": 17,
+                    "meilleur_total": 36
+                  },
+                  "change": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "valide"
+    },
+    {
+      "id": "coh_21",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Développé incliné à 12 kg avec la kettlebell.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/2/exercices/0/charge_kg",
+          "value": 12
+        },
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/2/exercices/0/materiel_id",
+          "value": "kettlebell_12"
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "refuse",
+      "regle": "type_charge_incompatible"
+    },
+    {
+      "id": "coh_22",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Rowing un bras à 10 kg avec un haltère à vis.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/1/exercices/1/charge_kg",
+          "value": 10
+        },
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/1/exercices/1/materiel_id",
+          "value": "halteres_vis"
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "valide"
+    },
+    {
+      "id": "coh_23",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Profil Maison dont le banc n'a plus la position 30°.",
+      "operations": [],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30",
+        "operations_profils": [
+          {
+            "op": "replace",
+            "path": "/profils/0/banc",
+            "value": [
+              "droit",
+              "incline_45"
+            ]
+          }
+        ]
+      },
+      "attendu": "refuse",
+      "regle": "equipement_absent_profil"
+    },
+    {
+      "id": "coh_24",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Développé incliné 10 kg + élévation 5 kg, haltères à vis, même enchaînement.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs",
+          "value": [
+            {
+              "type": "enchainement",
+              "intention": "Test de réglage.",
+              "tours": 3,
+              "reglage": [
+                "Prépare les haltères."
+              ],
+              "repos_entre_exercices_s": 15,
+              "repos_fin_tour_s": 90,
+              "repos_avant_bloc_suivant_s": 0,
+              "exercices": [
+                {
+                  "id": "developpe_incline_30",
+                  "mesure": "fois",
+                  "cible": 12,
+                  "le_plus_possible": "dernier_tour",
+                  "charge_kg": 10,
+                  "materiel_id": "halteres_vis",
+                  "change": false
+                },
+                {
+                  "id": "elevation_laterale_debout",
+                  "mesure": "fois",
+                  "cible": 13,
+                  "le_plus_possible": "dernier_tour",
+                  "charge_kg": 5,
+                  "materiel_id": "halteres_vis",
+                  "change": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "refuse",
+      "regle": "conflit_reglage_bloc"
+    },
+    {
+      "id": "coh_25",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Haltère assemblé + curls aux haltères à vis, même enchaînement.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs",
+          "value": [
+            {
+              "type": "enchainement",
+              "intention": "Test de réglage.",
+              "tours": 3,
+              "reglage": [
+                "Prépare les haltères."
+              ],
+              "repos_entre_exercices_s": 15,
+              "repos_fin_tour_s": 90,
+              "repos_avant_bloc_suivant_s": 0,
+              "exercices": [
+                {
+                  "id": "goblet_squat",
+                  "mesure": "fois",
+                  "cible": 17,
+                  "le_plus_possible": "aucun",
+                  "charge_kg": 12.5,
+                  "materiel_id": "haltere_assemble",
+                  "change": false
+                },
+                {
+                  "id": "curls_debout",
+                  "mesure": "fois",
+                  "cible": 6,
+                  "le_plus_possible": "tous_les_tours",
+                  "charge_kg": 10,
+                  "materiel_id": "halteres_vis",
+                  "change": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "refuse",
+      "regle": "conflit_reglage_bloc"
+    },
+    {
+      "id": "coh_26",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Même enchaînement avec les BRAINGAIN (réglage rapide).",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/profil",
+          "value": "maison_noel"
+        },
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs",
+          "value": [
+            {
+              "type": "enchainement",
+              "intention": "Test de réglage.",
+              "tours": 3,
+              "reglage": [
+                "Prépare les haltères."
+              ],
+              "repos_entre_exercices_s": 15,
+              "repos_fin_tour_s": 90,
+              "repos_avant_bloc_suivant_s": 0,
+              "exercices": [
+                {
+                  "id": "developpe_incline_30",
+                  "mesure": "fois",
+                  "cible": 12,
+                  "le_plus_possible": "dernier_tour",
+                  "charge_kg": 10,
+                  "materiel_id": "braingain",
+                  "change": false
+                },
+                {
+                  "id": "elevation_laterale_debout",
+                  "mesure": "fois",
+                  "cible": 13,
+                  "le_plus_possible": "dernier_tour",
+                  "charge_kg": 5.5,
+                  "materiel_id": "braingain",
+                  "change": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-12-28"
+      },
+      "attendu": "valide"
+    },
+    {
+      "id": "coh_27",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Exercice aux haltères seulement, avec la kettlebell.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs",
+          "value": [
+            {
+              "type": "exercice_seul",
+              "intention": "Test d'objet.",
+              "tours": 3,
+              "reglage": [
+                "Prends la kettlebell."
+              ],
+              "repos_entre_exercices_s": 0,
+              "repos_fin_tour_s": 60,
+              "repos_avant_bloc_suivant_s": 0,
+              "exercices": [
+                {
+                  "id": "extension_nuque_un_haltere",
+                  "mesure": "fois",
+                  "cible": 12,
+                  "le_plus_possible": "dernier_tour",
+                  "charge_kg": 12,
+                  "materiel_id": "kettlebell_12",
+                  "change": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "refuse",
+      "regle": "objet_incompatible"
+    },
+    {
+      "id": "coh_28",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Le même exercice avec un haltère à vis.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs",
+          "value": [
+            {
+              "type": "exercice_seul",
+              "intention": "Test d'objet.",
+              "tours": 3,
+              "reglage": [
+                "Prends un haltère à 10 kg."
+              ],
+              "repos_entre_exercices_s": 0,
+              "repos_fin_tour_s": 60,
+              "repos_avant_bloc_suivant_s": 0,
+              "exercices": [
+                {
+                  "id": "extension_nuque_un_haltere",
+                  "mesure": "fois",
+                  "cible": 12,
+                  "le_plus_possible": "dernier_tour",
+                  "charge_kg": 10,
+                  "materiel_id": "halteres_vis",
+                  "change": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "valide"
+    },
+    {
+      "id": "coh_29",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Charge baissée vers les BRAINGAIN utilisés à 10 kg par l'autre exercice.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/profil",
+          "value": "maison_noel"
+        },
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs",
+          "value": [
+            {
+              "type": "enchainement",
+              "intention": "Test de réglage.",
+              "tours": 3,
+              "reglage": [
+                "Prépare les haltères."
+              ],
+              "repos_entre_exercices_s": 15,
+              "repos_fin_tour_s": 90,
+              "repos_avant_bloc_suivant_s": 0,
+              "exercices": [
+                {
+                  "id": "elevation_laterale_debout",
+                  "mesure": "fois",
+                  "cible": 13,
+                  "le_plus_possible": "aucun",
+                  "charge_kg": 5,
+                  "materiel_id": "halteres_vis",
+                  "methode": {
+                    "type": "charge_baissee",
+                    "tours": "dernier_tour",
+                    "charge_kg_apres": 3.5,
+                    "materiel_id_apres": "braingain",
+                    "cible_apres": "le_plus_possible"
+                  },
+                  "change": false
+                },
+                {
+                  "id": "curls_debout",
+                  "mesure": "fois",
+                  "cible": 6,
+                  "le_plus_possible": "tous_les_tours",
+                  "charge_kg": 10,
+                  "materiel_id": "braingain",
+                  "change": false
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "bibliotheque_provisoire",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-12-28"
+      },
+      "attendu": "refuse",
+      "regle": "conflit_reglage_bloc"
+    }
+  ]
+}

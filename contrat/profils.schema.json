@@ -1,0 +1,343 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nbf88-atelier.github.io/ascend/contrat/profils.schema.json",
+  "title": "ASCEND — Profils matériel",
+  "description": "Contrat 1.0 du 28/11/2026. Décrit le matériel disponible dans chaque lieu, avec les charges exactes en kg. Chaque séance d'un programme indique son profil. L'appli refuse une charge absente de ce profil.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contrat",
+    "type",
+    "version",
+    "mise_a_jour",
+    "profil_par_defaut",
+    "profils"
+  ],
+  "properties": {
+    "contrat": {
+      "const": "ascend",
+      "description": "Toujours « ascend »."
+    },
+    "type": {
+      "const": "profils",
+      "description": "Type de fichier."
+    },
+    "version": {
+      "const": "1.0",
+      "description": "Version du contrat."
+    },
+    "mise_a_jour": {
+      "type": "string",
+      "format": "date",
+      "description": "Date de la dernière modification, AAAA-MM-JJ."
+    },
+    "profil_par_defaut": {
+      "$ref": "#/$defs/identifiant",
+      "description": "Profil utilisé quand une séance n'en indique pas. Doit exister dans la liste."
+    },
+    "profils": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Liste des profils. Chaque identifiant est unique (vérifié par l'appli).",
+      "items": {
+        "$ref": "#/$defs/profil"
+      }
+    }
+  },
+  "$defs": {
+    "identifiant": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Minuscules, chiffres, tiret bas. Ne change jamais."
+    },
+    "charge_kg": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "maximum": 100,
+      "multipleOf": 0.5,
+      "description": "Charge en kg, par pas de 0,5 kg."
+    },
+    "paire": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "nom",
+        "charges_kg",
+        "reglage_rapide"
+      ],
+      "description": "Une paire d'haltères. Chaque charge vaut pour un haltère. Un haltère de la paire peut aussi servir seul.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifiant"
+        },
+        "nom": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Nom affiché dans les consignes de réglage."
+        },
+        "charges_kg": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "description": "Toutes les charges réglables, par haltère, de la plus légère à la plus lourde.",
+          "items": {
+            "$ref": "#/$defs/charge_kg"
+          }
+        },
+        "reglage_rapide": {
+          "type": "boolean",
+          "description": "true : la charge se change en moins de 10 secondes. Autorise la charge baissée sur cette même paire."
+        },
+        "a_confirmer": {
+          "type": "boolean",
+          "description": "Facultatif. true : valeur à vérifier par Nicolas (exemple : réglage rapide des BRAINGAIN à la livraison)."
+        }
+      }
+    },
+    "poids_seul": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "nom",
+        "objet",
+        "charge_kg"
+      ],
+      "description": "Un poids utilisable seul et jamais en paire : kettlebell, haltère assemblé.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifiant"
+        },
+        "nom": {
+          "type": "string",
+          "minLength": 2
+        },
+        "objet": {
+          "enum": [
+            "kettlebell",
+            "haltere"
+          ]
+        },
+        "charge_kg": {
+          "$ref": "#/$defs/charge_kg"
+        },
+        "note": {
+          "type": "string",
+          "description": "Facultatif. Contrainte d'usage à afficher au réglage."
+        },
+        "utilise_paire": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$",
+          "description": "Facultatif. Paire démontée pour former ce poids (haltère assemblé). Interdit avec cette paire dans le même bloc."
+        }
+      }
+    },
+    "profil": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "nom",
+        "lieu",
+        "paires",
+        "poids_seuls",
+        "banc",
+        "tapis",
+        "mur"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifiant"
+        },
+        "nom": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Nom affiché."
+        },
+        "lieu": {
+          "enum": [
+            "maison",
+            "parents",
+            "autre"
+          ],
+          "description": "Lieu du profil."
+        },
+        "disponible_a_partir_du": {
+          "type": "string",
+          "format": "date",
+          "description": "Facultatif. Avant cette date, le profil est refusé. Après, l'appli demande à Nicolas de confirmer l'arrivée du matériel."
+        },
+        "paires": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/paire"
+          },
+          "description": "Paires d'haltères disponibles. Liste vide : aucune."
+        },
+        "poids_seuls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/poids_seul"
+          },
+          "description": "Poids utilisables seuls. Liste vide : aucun."
+        },
+        "banc": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Réglages de banc disponibles. Liste vide : pas de banc. Le décliné est exclu.",
+          "items": {
+            "enum": [
+              "droit",
+              "incline_30",
+              "incline_45"
+            ]
+          }
+        },
+        "tapis": {
+          "type": "boolean"
+        },
+        "mur": {
+          "type": "boolean",
+          "description": "Un mur libre pour les étirements."
+        }
+      }
+    }
+  },
+  "x-regles-appli": [
+    "Exercice « paire » : la charge doit figurer dans une paire du profil de la séance.",
+    "Exercice « un_poids » : la charge doit figurer dans une paire (un haltère seul) ou dans les poids seuls du profil.",
+    "Exercice « aucune » : charge_kg vaut 0.",
+    "Matériel demandé par l'exercice (banc et réglage, tapis, mur, kettlebell) : il doit exister dans le profil.",
+    "Profil avec disponible_a_partir_du dans le futur : séance refusée.",
+    "Charge baissée sur la même paire : autorisée seulement si reglage_rapide vaut true.",
+    "utilise_paire désigne une paire du même profil."
+  ],
+  "examples": [
+    {
+      "contrat": "ascend",
+      "type": "profils",
+      "version": "1.0",
+      "mise_a_jour": "2026-11-28",
+      "profil_par_defaut": "maison_actuel",
+      "profils": [
+        {
+          "id": "maison_actuel",
+          "nom": "Maison",
+          "lieu": "maison",
+          "paires": [
+            {
+              "id": "halteres_vis",
+              "nom": "Haltères à vis",
+              "charges_kg": [
+                2.5,
+                5,
+                7.5,
+                10
+              ],
+              "reglage_rapide": false
+            }
+          ],
+          "poids_seuls": [
+            {
+              "id": "haltere_assemble",
+              "nom": "Haltère assemblé",
+              "objet": "haltere",
+              "charge_kg": 12.5,
+              "utilise_paire": "halteres_vis",
+              "note": "Utilise les deux haltères à vis."
+            },
+            {
+              "id": "kettlebell_12",
+              "nom": "Kettlebell",
+              "objet": "kettlebell",
+              "charge_kg": 12
+            }
+          ],
+          "banc": [
+            "droit",
+            "incline_30",
+            "incline_45"
+          ],
+          "tapis": true,
+          "mur": true
+        },
+        {
+          "id": "maison_noel",
+          "nom": "Maison avec BRAINGAIN",
+          "lieu": "maison",
+          "disponible_a_partir_du": "2026-12-25",
+          "paires": [
+            {
+              "id": "braingain",
+              "nom": "Haltères BRAINGAIN",
+              "charges_kg": [
+                2.5,
+                3.5,
+                4.5,
+                5.5,
+                6.5,
+                8,
+                9,
+                10,
+                11.5,
+                13.5,
+                16,
+                18,
+                20.5,
+                22.5,
+                24
+              ],
+              "reglage_rapide": true,
+              "a_confirmer": true
+            },
+            {
+              "id": "halteres_vis",
+              "nom": "Haltères à vis",
+              "charges_kg": [
+                2.5,
+                5,
+                7.5,
+                10
+              ],
+              "reglage_rapide": false
+            }
+          ],
+          "poids_seuls": [
+            {
+              "id": "haltere_assemble",
+              "nom": "Haltère assemblé",
+              "objet": "haltere",
+              "charge_kg": 12.5,
+              "utilise_paire": "halteres_vis",
+              "note": "Utilise les deux haltères à vis."
+            },
+            {
+              "id": "kettlebell_12",
+              "nom": "Kettlebell",
+              "objet": "kettlebell",
+              "charge_kg": 12
+            }
+          ],
+          "banc": [
+            "droit",
+            "incline_30",
+            "incline_45"
+          ],
+          "tapis": true,
+          "mur": true
+        },
+        {
+          "id": "parents",
+          "nom": "Chez mes parents",
+          "lieu": "parents",
+          "paires": [],
+          "poids_seuls": [],
+          "banc": [],
+          "tapis": true,
+          "mur": true
+        }
+      ]
+    }
+  ]
+}

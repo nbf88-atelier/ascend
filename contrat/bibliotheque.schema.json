@@ -1,0 +1,473 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nbf88-atelier.github.io/ascend/contrat/bibliotheque.schema.json",
+  "title": "ASCEND — Bibliothèque d'exercices",
+  "description": "Contrat 1.0 du 28/11/2026. Décrit chaque exercice connu de l'appli. Le fichier réel s'appelle exercices.json (LOT 2). Coach n'utilise que les identifiants dont le statut est « actif ».",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contrat",
+    "type",
+    "version",
+    "mise_a_jour",
+    "exercices"
+  ],
+  "properties": {
+    "contrat": {
+      "const": "ascend",
+      "description": "Toujours « ascend »."
+    },
+    "type": {
+      "const": "bibliotheque",
+      "description": "Type de fichier."
+    },
+    "version": {
+      "const": "1.0",
+      "description": "Version du contrat."
+    },
+    "mise_a_jour": {
+      "type": "string",
+      "format": "date",
+      "description": "Date de la dernière modification, AAAA-MM-JJ."
+    },
+    "exercices": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Liste des exercices. Chaque identifiant est unique.",
+      "items": {
+        "$ref": "#/$defs/exercice"
+      }
+    }
+  },
+  "$defs": {
+    "identifiant": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Minuscules, chiffres, tiret bas. Ne change jamais."
+    },
+    "phrase_courte": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 80,
+      "description": "10 mots au plus. Mots interdits vérifiés par l'appli : série, set, RPE, échec, max, tempo."
+    },
+    "exercice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "nom",
+        "categorie",
+        "muscle_principal",
+        "muscles_secondaires",
+        "materiel",
+        "charge",
+        "reglage_banc",
+        "mesure",
+        "cotes",
+        "consignes",
+        "statut"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/identifiant"
+        },
+        "nom": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Nom affiché, copié mot pour mot de l'historique quand il y figure."
+        },
+        "categorie": {
+          "enum": [
+            "echauffement",
+            "exercice",
+            "etirement"
+          ],
+          "description": "Où l'exercice peut apparaître dans une séance."
+        },
+        "muscle_principal": {
+          "enum": [
+            "epaules",
+            "arriere_epaules",
+            "poitrine",
+            "dos",
+            "biceps",
+            "triceps",
+            "avant_bras",
+            "ventre",
+            "obliques",
+            "lombaires",
+            "fessiers",
+            "cuisses",
+            "ischios",
+            "mollets",
+            "corps_entier"
+          ],
+          "description": "Muscle principal. Compte 1 par tour dans le volume du bilan."
+        },
+        "muscles_secondaires": {
+          "type": "array",
+          "uniqueItems": true,
+          "maxItems": 3,
+          "items": {
+            "enum": [
+              "epaules",
+              "arriere_epaules",
+              "poitrine",
+              "dos",
+              "biceps",
+              "triceps",
+              "avant_bras",
+              "ventre",
+              "obliques",
+              "lombaires",
+              "fessiers",
+              "cuisses",
+              "ischios",
+              "mollets",
+              "corps_entier"
+            ]
+          },
+          "description": "Muscles secondaires, 0 à 3. Chacun compte 0,5 par tour. Ne contient pas le muscle principal (vérifié par l'appli)."
+        },
+        "materiel": {
+          "type": "array",
+          "uniqueItems": true,
+          "description": "Matériel nécessaire. Liste vide : rien. Les charges exactes sont dans les profils matériel.",
+          "items": {
+            "enum": [
+              "halteres",
+              "kettlebell",
+              "banc",
+              "tapis",
+              "mur"
+            ]
+          }
+        },
+        "charge": {
+          "enum": [
+            "paire",
+            "un_poids",
+            "aucune"
+          ],
+          "description": "paire : deux haltères à la même charge. un_poids : un seul haltère ou la kettlebell. aucune : poids du corps."
+        },
+        "reglage_banc": {
+          "enum": [
+            "aucun",
+            "droit",
+            "incline_30",
+            "incline_45"
+          ],
+          "description": "Réglage du banc. Le décliné n'existe pas : exclu par Nicolas (trop soif, impossible de boire)."
+        },
+        "mesure": {
+          "enum": [
+            "fois",
+            "duree"
+          ],
+          "description": "fois : nombre de fois. duree : secondes."
+        },
+        "cotes": {
+          "enum": [
+            1,
+            2
+          ],
+          "description": "1 : les deux côtés ensemble. 2 : un côté puis l'autre ; un seul chiffre saisi, valable pour chaque côté."
+        },
+        "consignes": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "Exactement 3 consignes courtes, affichées si aucune démonstration n'existe.",
+          "items": {
+            "$ref": "#/$defs/phrase_courte"
+          }
+        },
+        "demo": {
+          "description": "Démonstration facultative. Absente : l'appli affiche les 3 consignes.",
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "format",
+                "fichiers"
+              ],
+              "properties": {
+                "format": {
+                  "const": "images"
+                },
+                "fichiers": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 4,
+                  "description": "3 à 4 images clés jouées en boucle, dans le dossier demos/.",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^demos/[a-z0-9_]+-[1-4]\\.(webp|jpg)$"
+                  }
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "format",
+                "fichier"
+              ],
+              "properties": {
+                "format": {
+                  "const": "mp4"
+                },
+                "fichier": {
+                  "type": "string",
+                  "pattern": "^demos/[a-z0-9_]+\\.mp4$",
+                  "description": "Vidéo muette, jouée en boucle dans la page."
+                }
+              }
+            }
+          ]
+        },
+        "statut": {
+          "enum": [
+            "actif",
+            "exclu"
+          ],
+          "description": "exclu : Coach ne doit plus le proposer. L'appli refuse un programme qui le contient."
+        },
+        "raison_exclusion": {
+          "type": "string",
+          "minLength": 2,
+          "description": "Obligatoire si le statut est exclu. Tirée de l'historique, ou « non présent dans les sources fournies »."
+        },
+        "date_exclusion": {
+          "type": "string",
+          "format": "date",
+          "description": "Facultative. Date de l'exclusion, si connue."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "statut": {
+                "const": "exclu"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "raison_exclusion"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "raison_exclusion"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "charge": {
+                "const": "aucune"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "materiel": {
+                "not": {
+                  "contains": {
+                    "enum": [
+                      "halteres",
+                      "kettlebell"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "charge": {
+                "enum": [
+                  "paire",
+                  "un_poids"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "materiel": {
+                "contains": {
+                  "enum": [
+                    "halteres",
+                    "kettlebell"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "reglage_banc": {
+                "enum": [
+                  "droit",
+                  "incline_30",
+                  "incline_45"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "materiel": {
+                "contains": {
+                  "const": "banc"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "examples": [
+    {
+      "contrat": "ascend",
+      "type": "bibliotheque",
+      "version": "1.0",
+      "mise_a_jour": "2026-11-28",
+      "exercices": [
+        {
+          "id": "coups_de_poing_alternes",
+          "nom": "Coups de poing alternés",
+          "categorie": "echauffement",
+          "muscle_principal": "epaules",
+          "muscles_secondaires": [
+            "corps_entier"
+          ],
+          "materiel": [],
+          "charge": "aucune",
+          "reglage_banc": "aucun",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Garde les genoux légèrement pliés.",
+            "Frappe devant toi, bras par bras.",
+            "Reste détendu des épaules."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "developpe_incline_30",
+          "nom": "Développé couché incliné à 30 degrés avec haltères",
+          "categorie": "exercice",
+          "muscle_principal": "poitrine",
+          "muscles_secondaires": [
+            "epaules",
+            "triceps"
+          ],
+          "materiel": [
+            "halteres",
+            "banc"
+          ],
+          "charge": "paire",
+          "reglage_banc": "incline_30",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Pieds au sol, dos collé au banc.",
+            "Descends les haltères près de la poitrine.",
+            "Pousse vers le haut sans claquer."
+          ],
+          "demo": {
+            "format": "images",
+            "fichiers": [
+              "demos/developpe_incline_30-1.webp",
+              "demos/developpe_incline_30-2.webp",
+              "demos/developpe_incline_30-3.webp"
+            ]
+          },
+          "statut": "actif"
+        },
+        {
+          "id": "goblet_squat",
+          "nom": "Goblet squat",
+          "categorie": "exercice",
+          "muscle_principal": "cuisses",
+          "muscles_secondaires": [
+            "fessiers"
+          ],
+          "materiel": [
+            "kettlebell"
+          ],
+          "charge": "un_poids",
+          "reglage_banc": "aucun",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Tiens la kettlebell contre la poitrine.",
+            "Descends en gardant le dos droit.",
+            "Pousse dans les talons pour remonter."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "etirement_poitrine_mur",
+          "nom": "Etirement de la poitrine contre un mur",
+          "categorie": "etirement",
+          "muscle_principal": "poitrine",
+          "muscles_secondaires": [],
+          "materiel": [
+            "mur"
+          ],
+          "charge": "aucune",
+          "reglage_banc": "aucun",
+          "mesure": "duree",
+          "cotes": 2,
+          "consignes": [
+            "Avant-bras contre le mur, coude à hauteur d'épaule.",
+            "Tourne doucement le buste à l'opposé.",
+            "Respire calmement, sans forcer."
+          ],
+          "statut": "actif"
+        },
+        {
+          "id": "triceps_kickback",
+          "nom": "Triceps kickback",
+          "categorie": "exercice",
+          "muscle_principal": "triceps",
+          "muscles_secondaires": [],
+          "materiel": [
+            "halteres"
+          ],
+          "charge": "paire",
+          "reglage_banc": "aucun",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Buste penché, dos droit.",
+            "Coude fixe, contre le corps.",
+            "Tends le bras vers l'arrière."
+          ],
+          "statut": "exclu",
+          "raison_exclusion": "Pas compris, triceps pas sentis."
+        }
+      ]
+    }
+  ],
+  "x-regles-appli": [
+    "muscles_secondaires ne contient pas muscle_principal."
+  ]
+}

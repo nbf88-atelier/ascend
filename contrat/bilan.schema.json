@@ -1,0 +1,1407 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nbf88-atelier.github.io/ascend/contrat/bilan.schema.json",
+  "title": "ASCEND — Bilan hebdomadaire",
+  "description": "Contrat 1.0 du 28/11/2026. Produit par l'appli chaque semaine (lundi au dimanche), copié par Nicolas dans « ASCEND — Coach ». Les champs marqués « calculé » sont remplis par l'appli, jamais saisis.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contrat",
+    "type",
+    "version",
+    "semaine",
+    "du",
+    "au",
+    "genere_le",
+    "programme_id",
+    "phase",
+    "materiel",
+    "mesures",
+    "proteines",
+    "sommeil",
+    "seances",
+    "seances_manquees",
+    "volume_par_muscle",
+    "volume_par_priorite",
+    "propositions_suivi",
+    "douleurs"
+  ],
+  "properties": {
+    "contrat": {
+      "const": "ascend"
+    },
+    "type": {
+      "const": "bilan"
+    },
+    "version": {
+      "const": "1.0"
+    },
+    "semaine": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-W[0-9]{2}$"
+    },
+    "du": {
+      "type": "string",
+      "format": "date",
+      "description": "Lundi de la semaine."
+    },
+    "au": {
+      "type": "string",
+      "format": "date",
+      "description": "Dimanche de la semaine."
+    },
+    "genere_le": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "programme_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$",
+      "description": "Programme suivi cette semaine."
+    },
+    "phase": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nom",
+        "semaine_numero",
+        "semaines_total",
+        "decharge"
+      ],
+      "description": "Recopiée du programme.",
+      "properties": {
+        "nom": {
+          "type": "string"
+        },
+        "semaine_numero": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "semaines_total": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "decharge": {
+          "type": "boolean"
+        }
+      }
+    },
+    "materiel": {
+      "$ref": "profils.schema.json",
+      "description": "Copie du fichier de profils matériel actuel, vérifiée selon le contrat profils 1.0."
+    },
+    "mesures": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pesees",
+        "poids_moyen_kg",
+        "tour_taille_cm",
+        "tour_bras_cm",
+        "photo_faite"
+      ],
+      "properties": {
+        "pesees": {
+          "type": "array",
+          "maxItems": 14,
+          "description": "Pesées de la semaine, le matin à jeun, après les toilettes.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "kg"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "kg": {
+                "type": "number",
+                "minimum": 30,
+                "maximum": 250
+              }
+            }
+          }
+        },
+        "poids_moyen_kg": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 30,
+              "maximum": 250
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Calculé : moyenne des pesées. null si aucune pesée."
+        },
+        "evolution_poids_pct": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": -10,
+              "maximum": 10
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Calculé : écart avec la moyenne de la semaine précédente, en %. Repère de sèche : entre -0,5 et -1 % par semaine."
+        },
+        "tour_taille_cm": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 40,
+              "maximum": 200
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Au niveau du nombril, ventre relâché. null si non mesuré."
+        },
+        "tour_bras_cm": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 15,
+              "maximum": 70
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Bras droit, au plus large, relâché. null si non mesuré."
+        },
+        "photo_faite": {
+          "type": "boolean"
+        }
+      }
+    },
+    "proteines": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "jours"
+      ],
+      "properties": {
+        "jours": {
+          "type": "array",
+          "maxItems": 7,
+          "description": "Une case par jour renseigné : protéines à chaque repas, oui ou non.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "chaque_repas"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "chaque_repas": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "jours_oui": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7,
+          "description": "Calculé."
+        }
+      }
+    },
+    "sommeil": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "jours",
+        "moyenne"
+      ],
+      "properties": {
+        "jours": {
+          "type": "array",
+          "maxItems": 7,
+          "description": "Note de la nuit, de 1 (très mauvaise) à 5 (très bonne), une par jour renseigné.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "date",
+              "note"
+            ],
+            "properties": {
+              "date": {
+                "type": "string",
+                "format": "date"
+              },
+              "note": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 5
+              }
+            }
+          }
+        },
+        "moyenne": {
+          "oneOf": [
+            {
+              "type": "number",
+              "minimum": 1,
+              "maximum": 5
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Calculé, arrondi au dixième. null si aucune note."
+        }
+      }
+    },
+    "seances": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/seance"
+      },
+      "description": "Séances faites, dans l'ordre."
+    },
+    "seances_manquees": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "seance_id"
+        ],
+        "properties": {
+          "seance_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "raison": {
+            "type": "string",
+            "maxLength": 120,
+            "description": "Facultatif, texte libre."
+          }
+        }
+      }
+    },
+    "volume_par_muscle": {
+      "type": "array",
+      "description": "Calculé. Tours faits : 1 pour muscle_principal, 0,5 pour chacun des muscles_secondaires (bibliothèque). Échauffement et étirements non comptés. Repère : au moins 10 par semaine.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "muscle",
+          "tours",
+          "seances"
+        ],
+        "properties": {
+          "muscle": {
+            "enum": [
+              "epaules",
+              "arriere_epaules",
+              "poitrine",
+              "dos",
+              "biceps",
+              "triceps",
+              "avant_bras",
+              "ventre",
+              "obliques",
+              "lombaires",
+              "fessiers",
+              "cuisses",
+              "ischios",
+              "mollets",
+              "corps_entier"
+            ]
+          },
+          "tours": {
+            "type": "number",
+            "minimum": 0,
+            "multipleOf": 0.5
+          },
+          "seances": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Fréquence : nombre de séances où ce muscle a reçu au moins un tour. Repère : 2."
+          }
+        }
+      }
+    },
+    "volume_par_priorite": {
+      "type": "array",
+      "description": "Calculé : somme des tours des muscles rattachés à chaque priorité (x-correspondance-priorites). Fréquence : séances où la priorité a reçu au moins 1 tour.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "priorite",
+          "tours",
+          "seances"
+        ],
+        "properties": {
+          "priorite": {
+            "enum": [
+              "epaules",
+              "bras",
+              "poitrine",
+              "dos",
+              "jambes",
+              "ventre"
+            ]
+          },
+          "tours": {
+            "type": "number",
+            "minimum": 0,
+            "multipleOf": 0.5
+          },
+          "seances": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "propositions_suivi": {
+      "type": "array",
+      "description": "Calculé selon les règles de suivi, par couple séance + exercice. Simples propositions : Coach décide.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "seance_id",
+          "id",
+          "proposition",
+          "raison"
+        ],
+        "properties": {
+          "seance_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "proposition": {
+            "enum": [
+              "monter",
+              "garder",
+              "baisser",
+              "retirer"
+            ],
+            "description": "monter : d'abord les fois, puis les tours, puis la charge. retirer : douleur."
+          },
+          "raison": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 80
+          }
+        }
+      }
+    },
+    "douleurs": {
+      "type": "array",
+      "description": "Calculé : toutes les douleurs de la semaine.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "date",
+          "seance_id",
+          "id",
+          "zone"
+        ],
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "seance_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "zone": {
+            "enum": [
+              "epaule",
+              "coude",
+              "poignet",
+              "dos",
+              "genou",
+              "autre"
+            ]
+          }
+        }
+      }
+    },
+    "commentaire": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "Facultatif. Mot libre de Nicolas pour Coach."
+    }
+  },
+  "$defs": {
+    "exercice_fait": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "charge_kg",
+        "prevu",
+        "realise",
+        "le_plus_possible",
+        "record_avant",
+        "record_tour_battu",
+        "record_total_battu",
+        "retire",
+        "nouveau_record_tour",
+        "nouveau_record_total"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "charge_kg": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100,
+          "multipleOf": 0.5
+        },
+        "materiel_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "prevu": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": "Cible de chaque tour."
+        },
+        "realise": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Fois ou secondes faites à chaque tour. Avec 2 côtés : chiffre « chaque côté »."
+        },
+        "le_plus_possible": {
+          "enum": [
+            "aucun",
+            "dernier_tour",
+            "tous_les_tours"
+          ]
+        },
+        "methode": {
+          "enum": [
+            "charge_baissee",
+            "pause_courte",
+            "descente_lente",
+            "tenue_position"
+          ],
+          "description": "Facultatif. Méthode prévue et faite."
+        },
+        "fois_apres_methode": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Facultatif. Fois faites après la charge baissée ou la courte pause."
+        },
+        "il_en_restait": {
+          "enum": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "description": "Après le dernier tour, seulement sans « le plus possible ». 3 = 3 ou plus."
+        },
+        "record_avant": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "meilleur_tour": {
+              "type": "integer"
+            },
+            "meilleur_total": {
+              "type": "integer"
+            }
+          },
+          "description": "Records à battre, à cette charge. Vide si aucun."
+        },
+        "record_tour_battu": {
+          "type": "boolean"
+        },
+        "record_total_battu": {
+          "type": "boolean"
+        },
+        "nouveau_record_tour": {
+          "type": "boolean",
+          "description": "Calculé. true : aucun meilleur tour n'existait, la première performance le crée. Ne compte pas comme record battu."
+        },
+        "nouveau_record_total": {
+          "type": "boolean",
+          "description": "Calculé. true : aucun meilleur total n'existait, la première performance le crée. Ne compte pas comme record battu."
+        },
+        "retire": {
+          "type": "boolean",
+          "description": "true : retiré par le bouton « Douleur »."
+        },
+        "douleur_zone": {
+          "enum": [
+            "epaule",
+            "coude",
+            "poignet",
+            "dos",
+            "genou",
+            "autre"
+          ]
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "retire": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "douleur_zone"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "douleur_zone"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "le_plus_possible": {
+                "enum": [
+                  "dernier_tour",
+                  "tous_les_tours"
+                ]
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "il_en_restait"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "record_avant": {
+                "not": {
+                  "required": [
+                    "meilleur_tour"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "record_tour_battu": {
+                "const": false
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "nouveau_record_tour": {
+                "const": false
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "record_avant": {
+                "not": {
+                  "required": [
+                    "meilleur_total"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "record_total_battu": {
+                "const": false
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "nouveau_record_total": {
+                "const": false
+              }
+            }
+          }
+        }
+      ]
+    },
+    "seance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seance_id",
+        "date",
+        "profil",
+        "duree_prevue_min",
+        "duree_reelle_min",
+        "terminee",
+        "but_records",
+        "records_battus",
+        "nouveaux_records",
+        "difficulte",
+        "j_ai_aime",
+        "coupures_ecran",
+        "exercices"
+      ],
+      "properties": {
+        "seance_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "date": {
+          "type": "string",
+          "format": "date"
+        },
+        "profil": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "duree_prevue_min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duree_reelle_min": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Calculé : du lancement à l'écran de fin."
+        },
+        "terminee": {
+          "type": "boolean",
+          "description": "false : séance arrêtée avant la fin."
+        },
+        "but_records": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "records_battus": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Calculé : un exercice compte pour 1 s'il bat au moins un de ses deux records (tour ou total)."
+        },
+        "nouveaux_records": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Calculé : exercices dont un record a été créé pour la première fois. Affiché « Nouveau record », à part du but."
+        },
+        "difficulte": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "j_ai_aime": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "coupures_ecran": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Calculé : coupures du maintien de l'écran notées par le journal."
+        },
+        "exercices": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exercice_fait"
+          }
+        }
+      }
+    }
+  },
+  "x-regles-appli": [
+    "Monter : tous les tours faits et dernier tour au-dessus du prévu.",
+    "Garder : pile au prévu, ou raté une seule semaine.",
+    "Baisser : raté deux semaines de suite pour le même couple séance + exercice (l'appli lit le bilan précédent).",
+    "Retirer : douleur dans la semaine.",
+    "Propositions : une seule par couple séance + exercice.",
+    "Échauffement et étirements : aucune proposition, aucun record.",
+    "Record battu : meilleur tour dépassé par un tour, ou meilleur total dépassé par la somme des tours. 1 par exercice au plus.",
+    "Premier record : sans record existant, la première performance le crée. Ce n'est pas un record battu ; l'appli affiche « Nouveau record » à part.",
+    "Volume : 1 par tour pour muscle_principal, 0,5 pour chaque muscle secondaire ; par priorité selon x-correspondance-priorites.",
+    "Les champs « calculé » ne sont jamais saisis par Nicolas.",
+    "Chaque proposition et chaque douleur renvoie à une séance présente dans « seances » (code seance_absente)."
+  ],
+  "x-exemples-note": "L'exemple ci-dessous est FICTIF : la séance du 30/11 n'a pas encore eu lieu. Les tours réalisés, les mesures, les pesées et le sommeil sont inventés pour montrer le format. Les muscles des exercices sont provisoires (définis au LOT 2). Coach ne doit jamais s'en servir comme données de Nicolas.",
+  "examples": [
+    {
+      "contrat": "ascend",
+      "type": "bilan",
+      "version": "1.0",
+      "semaine": "2026-W49",
+      "du": "2026-11-30",
+      "au": "2026-12-06",
+      "genere_le": "2026-12-06T20:00:00",
+      "programme_id": "programme_2026_w49",
+      "phase": {
+        "nom": "Programme 1",
+        "semaine_numero": 8,
+        "semaines_total": 10,
+        "decharge": false
+      },
+      "materiel": {
+        "contrat": "ascend",
+        "type": "profils",
+        "version": "1.0",
+        "mise_a_jour": "2026-11-28",
+        "profil_par_defaut": "maison_actuel",
+        "profils": [
+          {
+            "id": "maison_actuel",
+            "nom": "Maison",
+            "lieu": "maison",
+            "paires": [
+              {
+                "id": "halteres_vis",
+                "nom": "Haltères à vis",
+                "charges_kg": [
+                  2.5,
+                  5,
+                  7.5,
+                  10
+                ],
+                "reglage_rapide": false
+              }
+            ],
+            "poids_seuls": [
+              {
+                "id": "haltere_assemble",
+                "nom": "Haltère assemblé",
+                "objet": "haltere",
+                "charge_kg": 12.5,
+                "utilise_paire": "halteres_vis",
+                "note": "Utilise les deux haltères à vis."
+              },
+              {
+                "id": "kettlebell_12",
+                "nom": "Kettlebell",
+                "objet": "kettlebell",
+                "charge_kg": 12
+              }
+            ],
+            "banc": [
+              "droit",
+              "incline_30",
+              "incline_45"
+            ],
+            "tapis": true,
+            "mur": true
+          },
+          {
+            "id": "maison_noel",
+            "nom": "Maison avec BRAINGAIN",
+            "lieu": "maison",
+            "disponible_a_partir_du": "2026-12-25",
+            "paires": [
+              {
+                "id": "braingain",
+                "nom": "Haltères BRAINGAIN",
+                "charges_kg": [
+                  2.5,
+                  3.5,
+                  4.5,
+                  5.5,
+                  6.5,
+                  8,
+                  9,
+                  10,
+                  11.5,
+                  13.5,
+                  16,
+                  18,
+                  20.5,
+                  22.5,
+                  24
+                ],
+                "reglage_rapide": true,
+                "a_confirmer": true
+              },
+              {
+                "id": "halteres_vis",
+                "nom": "Haltères à vis",
+                "charges_kg": [
+                  2.5,
+                  5,
+                  7.5,
+                  10
+                ],
+                "reglage_rapide": false
+              }
+            ],
+            "poids_seuls": [
+              {
+                "id": "haltere_assemble",
+                "nom": "Haltère assemblé",
+                "objet": "haltere",
+                "charge_kg": 12.5,
+                "utilise_paire": "halteres_vis",
+                "note": "Utilise les deux haltères à vis."
+              },
+              {
+                "id": "kettlebell_12",
+                "nom": "Kettlebell",
+                "objet": "kettlebell",
+                "charge_kg": 12
+              }
+            ],
+            "banc": [
+              "droit",
+              "incline_30",
+              "incline_45"
+            ],
+            "tapis": true,
+            "mur": true
+          },
+          {
+            "id": "parents",
+            "nom": "Chez mes parents",
+            "lieu": "parents",
+            "paires": [],
+            "poids_seuls": [],
+            "banc": [],
+            "tapis": true,
+            "mur": true
+          }
+        ]
+      },
+      "mesures": {
+        "pesees": [
+          {
+            "date": "2026-11-30",
+            "kg": 75.4
+          },
+          {
+            "date": "2026-12-02",
+            "kg": 75.1
+          },
+          {
+            "date": "2026-12-05",
+            "kg": 74.9
+          }
+        ],
+        "poids_moyen_kg": 75.1,
+        "evolution_poids_pct": -0.5,
+        "tour_taille_cm": 84.0,
+        "tour_bras_cm": 34.5,
+        "photo_faite": true
+      },
+      "proteines": {
+        "jours": [
+          {
+            "date": "2026-11-30",
+            "chaque_repas": true
+          },
+          {
+            "date": "2026-12-01",
+            "chaque_repas": true
+          },
+          {
+            "date": "2026-12-02",
+            "chaque_repas": false
+          },
+          {
+            "date": "2026-12-03",
+            "chaque_repas": true
+          },
+          {
+            "date": "2026-12-04",
+            "chaque_repas": true
+          },
+          {
+            "date": "2026-12-05",
+            "chaque_repas": false
+          },
+          {
+            "date": "2026-12-06",
+            "chaque_repas": true
+          }
+        ],
+        "jours_oui": 5
+      },
+      "sommeil": {
+        "jours": [
+          {
+            "date": "2026-11-30",
+            "note": 4
+          },
+          {
+            "date": "2026-12-01",
+            "note": 3
+          },
+          {
+            "date": "2026-12-02",
+            "note": 4
+          },
+          {
+            "date": "2026-12-03",
+            "note": 5
+          },
+          {
+            "date": "2026-12-04",
+            "note": 3
+          },
+          {
+            "date": "2026-12-05",
+            "note": 4
+          },
+          {
+            "date": "2026-12-06",
+            "note": 4
+          }
+        ],
+        "moyenne": 3.9
+      },
+      "seances": [
+        {
+          "seance_id": "seance_unique",
+          "date": "2026-11-30",
+          "profil": "maison_actuel",
+          "duree_prevue_min": 59,
+          "duree_reelle_min": 62,
+          "terminee": true,
+          "but_records": 3,
+          "records_battus": 4,
+          "nouveaux_records": 3,
+          "difficulte": 4,
+          "j_ai_aime": 4,
+          "coupures_ecran": 0,
+          "exercices": [
+            {
+              "id": "developpe_assis_halteres",
+              "charge_kg": 10,
+              "materiel_id": "halteres_vis",
+              "prevu": [
+                8,
+                8,
+                8
+              ],
+              "realise": [
+                8,
+                8,
+                10
+              ],
+              "le_plus_possible": "dernier_tour",
+              "record_avant": {
+                "meilleur_tour": 10
+              },
+              "record_tour_battu": false,
+              "record_total_battu": false,
+              "nouveau_record_tour": false,
+              "nouveau_record_total": true,
+              "retire": false
+            },
+            {
+              "id": "rowing_un_bras",
+              "charge_kg": 12,
+              "materiel_id": "kettlebell_12",
+              "prevu": [
+                15,
+                15,
+                15
+              ],
+              "realise": [
+                15,
+                15,
+                19
+              ],
+              "le_plus_possible": "dernier_tour",
+              "record_avant": {
+                "meilleur_tour": 18,
+                "meilleur_total": 48
+              },
+              "record_tour_battu": true,
+              "record_total_battu": true,
+              "nouveau_record_tour": false,
+              "nouveau_record_total": false,
+              "retire": false
+            },
+            {
+              "id": "developpe_incline_30",
+              "charge_kg": 10,
+              "materiel_id": "halteres_vis",
+              "prevu": [
+                12,
+                12,
+                12
+              ],
+              "realise": [
+                12,
+                12,
+                13
+              ],
+              "le_plus_possible": "dernier_tour",
+              "record_avant": {
+                "meilleur_tour": 12
+              },
+              "record_tour_battu": true,
+              "record_total_battu": false,
+              "nouveau_record_tour": false,
+              "nouveau_record_total": true,
+              "retire": false
+            },
+            {
+              "id": "rowing_incline_banc",
+              "charge_kg": 10,
+              "materiel_id": "halteres_vis",
+              "prevu": [
+                10,
+                10,
+                10
+              ],
+              "realise": [
+                10,
+                10,
+                12
+              ],
+              "le_plus_possible": "dernier_tour",
+              "record_avant": {
+                "meilleur_tour": 12,
+                "meilleur_total": 32
+              },
+              "record_tour_battu": false,
+              "record_total_battu": false,
+              "nouveau_record_tour": false,
+              "nouveau_record_total": false,
+              "retire": false
+            },
+            {
+              "id": "oiseau_banc_incline",
+              "charge_kg": 2.5,
+              "materiel_id": "halteres_vis",
+              "prevu": [
+                16,
+                16,
+                16
+              ],
+              "realise": [
+                16,
+                16,
+                20
+              ],
+              "le_plus_possible": "dernier_tour",
+              "record_avant": {
+                "meilleur_tour": 24
+              },
+              "record_tour_battu": false,
+              "record_total_battu": false,
+              "nouveau_record_tour": false,
+              "nouveau_record_total": true,
+              "retire": false
+            },
+            {
+              "id": "elevation_laterale_debout",
+              "charge_kg": 5,
+              "materiel_id": "halteres_vis",
+              "prevu": [
+                13,
+                13,
+                13
+              ],
+              "realise": [
+                13,
+                13,
+                14
+              ],
+              "le_plus_possible": "dernier_tour",
+              "record_avant": {
+                "meilleur_tour": 15,
+                "meilleur_total": 37
+              },
+              "record_tour_battu": false,
+              "record_total_battu": true,
+              "nouveau_record_tour": false,
+              "nouveau_record_total": false,
+              "retire": false
+            },
+            {
+              "id": "curls_debout",
+              "charge_kg": 10,
+              "materiel_id": "halteres_vis",
+              "prevu": [
+                6,
+                6,
+                6
+              ],
+              "realise": [
+                6,
+                5,
+                5
+              ],
+              "le_plus_possible": "tous_les_tours",
+              "record_avant": {
+                "meilleur_tour": 6,
+                "meilleur_total": 17
+              },
+              "record_tour_battu": false,
+              "record_total_battu": false,
+              "nouveau_record_tour": false,
+              "nouveau_record_total": false,
+              "retire": false
+            },
+            {
+              "id": "pompes_prise_serree",
+              "charge_kg": 0,
+              "prevu": [
+                12,
+                12,
+                12
+              ],
+              "realise": [
+                12,
+                12,
+                15
+              ],
+              "le_plus_possible": "dernier_tour",
+              "record_avant": {
+                "meilleur_tour": 17,
+                "meilleur_total": 36
+              },
+              "record_tour_battu": false,
+              "record_total_battu": true,
+              "nouveau_record_tour": false,
+              "nouveau_record_total": false,
+              "retire": false
+            },
+            {
+              "id": "goblet_squat",
+              "charge_kg": 12,
+              "materiel_id": "kettlebell_12",
+              "prevu": [
+                17,
+                17,
+                17
+              ],
+              "realise": [
+                17,
+                17,
+                17
+              ],
+              "le_plus_possible": "aucun",
+              "il_en_restait": 2,
+              "record_avant": {
+                "meilleur_tour": 17,
+                "meilleur_total": 51
+              },
+              "record_tour_battu": false,
+              "record_total_battu": false,
+              "nouveau_record_tour": false,
+              "nouveau_record_total": false,
+              "retire": false
+            }
+          ]
+        }
+      ],
+      "seances_manquees": [],
+      "volume_par_muscle": [
+        {
+          "muscle": "epaules",
+          "tours": 9.0,
+          "seances": 1
+        },
+        {
+          "muscle": "triceps",
+          "tours": 6.0,
+          "seances": 1
+        },
+        {
+          "muscle": "dos",
+          "tours": 7.5,
+          "seances": 1
+        },
+        {
+          "muscle": "biceps",
+          "tours": 6.0,
+          "seances": 1
+        },
+        {
+          "muscle": "arriere_epaules",
+          "tours": 6.0,
+          "seances": 1
+        },
+        {
+          "muscle": "poitrine",
+          "tours": 4.5,
+          "seances": 1
+        },
+        {
+          "muscle": "avant_bras",
+          "tours": 1.5,
+          "seances": 1
+        },
+        {
+          "muscle": "cuisses",
+          "tours": 3,
+          "seances": 1
+        },
+        {
+          "muscle": "fessiers",
+          "tours": 1.5,
+          "seances": 1
+        }
+      ],
+      "volume_par_priorite": [
+        {
+          "priorite": "epaules",
+          "tours": 15.0,
+          "seances": 1
+        },
+        {
+          "priorite": "bras",
+          "tours": 13.5,
+          "seances": 1
+        },
+        {
+          "priorite": "poitrine",
+          "tours": 4.5,
+          "seances": 1
+        },
+        {
+          "priorite": "dos",
+          "tours": 7.5,
+          "seances": 1
+        },
+        {
+          "priorite": "jambes",
+          "tours": 4.5,
+          "seances": 1
+        },
+        {
+          "priorite": "ventre",
+          "tours": 0,
+          "seances": 0
+        }
+      ],
+      "propositions_suivi": [
+        {
+          "seance_id": "seance_unique",
+          "id": "developpe_assis_halteres",
+          "proposition": "monter",
+          "raison": "Tout fait, dernier tour au-dessus du prévu."
+        },
+        {
+          "seance_id": "seance_unique",
+          "id": "rowing_un_bras",
+          "proposition": "monter",
+          "raison": "Tout fait, dernier tour au-dessus du prévu."
+        },
+        {
+          "seance_id": "seance_unique",
+          "id": "developpe_incline_30",
+          "proposition": "monter",
+          "raison": "Tout fait, dernier tour au-dessus du prévu."
+        },
+        {
+          "seance_id": "seance_unique",
+          "id": "rowing_incline_banc",
+          "proposition": "monter",
+          "raison": "Tout fait, dernier tour au-dessus du prévu."
+        },
+        {
+          "seance_id": "seance_unique",
+          "id": "oiseau_banc_incline",
+          "proposition": "monter",
+          "raison": "Tout fait, dernier tour au-dessus du prévu."
+        },
+        {
+          "seance_id": "seance_unique",
+          "id": "elevation_laterale_debout",
+          "proposition": "monter",
+          "raison": "Tout fait, dernier tour au-dessus du prévu."
+        },
+        {
+          "seance_id": "seance_unique",
+          "id": "curls_debout",
+          "proposition": "garder",
+          "raison": "Raté une semaine."
+        },
+        {
+          "seance_id": "seance_unique",
+          "id": "pompes_prise_serree",
+          "proposition": "monter",
+          "raison": "Tout fait, dernier tour au-dessus du prévu."
+        },
+        {
+          "seance_id": "seance_unique",
+          "id": "goblet_squat",
+          "proposition": "garder",
+          "raison": "Pile au prévu."
+        }
+      ],
+      "douleurs": [],
+      "commentaire": "Exemple fictif."
+    }
+  ],
+  "x-correspondance-priorites": {
+    "epaules": [
+      "epaules",
+      "arriere_epaules"
+    ],
+    "bras": [
+      "biceps",
+      "triceps",
+      "avant_bras"
+    ],
+    "poitrine": [
+      "poitrine"
+    ],
+    "dos": [
+      "dos",
+      "lombaires"
+    ],
+    "jambes": [
+      "cuisses",
+      "ischios",
+      "fessiers",
+      "mollets"
+    ],
+    "ventre": [
+      "ventre",
+      "obliques"
+    ]
+  },
+  "x-correspondance-note": "corps_entier n'est rattaché à aucune priorité."
+}
