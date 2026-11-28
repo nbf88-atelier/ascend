@@ -1,9 +1,9 @@
 {
   "contrat": "ascend",
   "type": "tests",
-  "version": "1.0",
+  "version": "1.1",
   "cree_le": "2026-11-28",
-  "description": "Cas de référence du contrat 1.0. Chaque test part d'un exemple d'un modèle et applique des opérations en JSON Patch strict (add, remove, replace) : un replace ou un remove sur un chemin absent est une erreur d'application du test, jamais un refus. Le résultat est ensuite comparé à l'attendu. Niveaux : « schema » (refus par le modèle), « appli » (règle de l'appli sur un seul fichier), « coherence » (programme vérifié avec une bibliothèque, des profils et une date du jour, éventuellement modifiés par operations_bibliotheque et operations_profils). Ordre de vérification : modèle, puis règles appli, puis cohérence ; le premier refus est le résultat. Ordre des règles de cohérence, séance par séance : profil, disponibilité, puis bloc par bloc : repos avant le bloc suivant, puis chaque exercice : inconnu, exclu, mesure, équipement, matériel, type de charge, objet, charge, méthode ; puis, en fin de bloc, conflit de réglage. La vérification codée dans l'appli (LOT 3) doit donner exactement ces résultats.",
+  "description": "Cas de référence du contrat 1.1. Chaque test part d'un exemple d'un modèle et applique des opérations en JSON Patch strict (add, remove, replace) : un replace ou un remove sur un chemin absent est une erreur d'application du test, jamais un refus. Le résultat est ensuite comparé à l'attendu. Niveaux : « schema » (refus par le modèle), « appli » (règle de l'appli sur un seul fichier), « coherence » (programme vérifié avec une bibliothèque, des profils et une date du jour, éventuellement modifiés par operations_bibliotheque et operations_profils). Ordre de vérification : modèle, puis règles appli, puis cohérence ; le premier refus est le résultat. Ordre des règles de cohérence, séance par séance : profil, disponibilité, puis bloc par bloc : repos avant le bloc suivant, puis chaque exercice : inconnu, exclu, mesure, équipement, matériel, type de charge, objet, charge, méthode ; puis, en fin de bloc, conflit de réglage. La vérification codée dans l'appli (LOT 3) doit donner exactement ces résultats.",
   "codes_regles": {
     "phrase_trop_longue": "Phrase de plus de 10 mots.",
     "mot_interdit": "Mot interdit (série, set, RPE, échec, max, tempo).",
@@ -32,478 +32,14 @@
     "conflit_reglage_bloc": "Dans un même bloc : paire sans réglage rapide à deux charges, poids seul avec la paire qu'il utilise, ou charge baissée vers une paire utilisée à une autre charge."
   },
   "contextes": {
-    "bibliotheque_provisoire": {
-      "contrat": "ascend",
-      "type": "bibliotheque",
-      "version": "1.0",
-      "mise_a_jour": "2026-11-28",
-      "exercices": [
-        {
-          "id": "coups_de_poing_alternes",
-          "nom": "Coups de poing alternés",
-          "categorie": "echauffement",
-          "muscle_principal": "epaules",
-          "muscles_secondaires": [
-            "corps_entier"
-          ],
-          "materiel": [],
-          "charge": "aucune",
-          "reglage_banc": "aucun",
-          "mesure": "fois",
-          "cotes": 1,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "rotations_bras_avant",
-          "nom": "Rotations des bras vers l'avant",
-          "categorie": "echauffement",
-          "muscle_principal": "epaules",
-          "muscles_secondaires": [],
-          "materiel": [],
-          "charge": "aucune",
-          "reglage_banc": "aucun",
-          "mesure": "fois",
-          "cotes": 1,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "rotations_bras_arriere",
-          "nom": "Rotations des bras vers l'arrière",
-          "categorie": "echauffement",
-          "muscle_principal": "epaules",
-          "muscles_secondaires": [],
-          "materiel": [],
-          "charge": "aucune",
-          "reglage_banc": "aucun",
-          "mesure": "fois",
-          "cotes": 1,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "echauffement_epaules",
-          "nom": "Echauffement des épaules",
-          "categorie": "echauffement",
-          "muscle_principal": "epaules",
-          "muscles_secondaires": [],
-          "materiel": [],
-          "charge": "aucune",
-          "reglage_banc": "aucun",
-          "mesure": "fois",
-          "cotes": 1,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "pompes_genoux",
-          "nom": "Pompes à genoux",
-          "categorie": "echauffement",
-          "muscle_principal": "poitrine",
-          "muscles_secondaires": [
-            "triceps"
-          ],
-          "materiel": [
-            "tapis"
-          ],
-          "charge": "aucune",
-          "reglage_banc": "aucun",
-          "mesure": "fois",
-          "cotes": 1,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "developpe_assis_halteres",
-          "nom": "Développé assis aux haltères",
-          "categorie": "exercice",
-          "muscle_principal": "epaules",
-          "muscles_secondaires": [
-            "triceps"
-          ],
-          "materiel": [
-            "halteres",
-            "banc"
-          ],
-          "charge": "paire",
-          "reglage_banc": "droit",
-          "mesure": "fois",
-          "cotes": 1,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "rowing_un_bras",
-          "nom": "Rowing un bras",
-          "categorie": "exercice",
-          "muscle_principal": "dos",
-          "muscles_secondaires": [
-            "biceps",
-            "arriere_epaules"
-          ],
-          "materiel": [
-            "halteres",
-            "kettlebell"
-          ],
-          "charge": "un_poids",
-          "reglage_banc": "aucun",
-          "mesure": "fois",
-          "cotes": 2,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "developpe_incline_30",
-          "nom": "Développé couché incliné à 30 degrés avec haltères",
-          "categorie": "exercice",
-          "muscle_principal": "poitrine",
-          "muscles_secondaires": [
-            "epaules",
-            "triceps"
-          ],
-          "materiel": [
-            "halteres",
-            "banc"
-          ],
-          "charge": "paire",
-          "reglage_banc": "incline_30",
-          "mesure": "fois",
-          "cotes": 1,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "rowing_incline_banc",
-          "nom": "Rowing incliné avec deux haltères sur banc",
-          "categorie": "exercice",
-          "muscle_principal": "dos",
-          "muscles_secondaires": [
-            "biceps",
-            "arriere_epaules"
-          ],
-          "materiel": [
-            "halteres",
-            "banc"
-          ],
-          "charge": "paire",
-          "reglage_banc": "incline_30",
-          "mesure": "fois",
-          "cotes": 1,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "oiseau_banc_incline",
-          "nom": "Oiseau haltères sur banc incliné",
-          "categorie": "exercice",
-          "muscle_principal": "arriere_epaules",
-          "muscles_secondaires": [
-            "dos"
-          ],
-          "materiel": [
-            "halteres",
-            "banc"
-          ],
-          "charge": "paire",
-          "reglage_banc": "incline_30",
-          "mesure": "fois",
-          "cotes": 1,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "elevation_laterale_debout",
-          "nom": "Elévation latérale debout avec haltères",
-          "categorie": "exercice",
-          "muscle_principal": "epaules",
-          "muscles_secondaires": [],
-          "materiel": [
-            "halteres"
-          ],
-          "charge": "paire",
-          "reglage_banc": "aucun",
-          "mesure": "fois",
-          "cotes": 1,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "curls_debout",
-          "nom": "Curls debout avec haltères",
-          "categorie": "exercice",
-          "muscle_principal": "biceps",
-          "muscles_secondaires": [
-            "avant_bras"
-          ],
-          "materiel": [
-            "halteres"
-          ],
-          "charge": "paire",
-          "reglage_banc": "aucun",
-          "mesure": "fois",
-          "cotes": 1,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "curl_marteau_debout",
-          "nom": "Curl prise marteau debout avec haltères",
-          "categorie": "exercice",
-          "muscle_principal": "biceps",
-          "muscles_secondaires": [
-            "avant_bras"
-          ],
-          "materiel": [
-            "halteres"
-          ],
-          "charge": "paire",
-          "reglage_banc": "aucun",
-          "mesure": "fois",
-          "cotes": 1,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "extension_nuque_un_haltere",
-          "nom": "Extension nuque assis avec une haltère",
-          "categorie": "exercice",
-          "muscle_principal": "triceps",
-          "muscles_secondaires": [],
-          "materiel": [
-            "halteres",
-            "banc"
-          ],
-          "charge": "un_poids",
-          "reglage_banc": "droit",
-          "mesure": "fois",
-          "cotes": 1,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "pompes_prise_serree",
-          "nom": "Pompes prise serrée pour les triceps",
-          "categorie": "exercice",
-          "muscle_principal": "triceps",
-          "muscles_secondaires": [
-            "poitrine",
-            "epaules"
-          ],
-          "materiel": [
-            "tapis"
-          ],
-          "charge": "aucune",
-          "reglage_banc": "aucun",
-          "mesure": "fois",
-          "cotes": 1,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "goblet_squat",
-          "nom": "Goblet squat",
-          "categorie": "exercice",
-          "muscle_principal": "cuisses",
-          "muscles_secondaires": [
-            "fessiers"
-          ],
-          "materiel": [
-            "halteres",
-            "kettlebell"
-          ],
-          "charge": "un_poids",
-          "reglage_banc": "aucun",
-          "mesure": "fois",
-          "cotes": 1,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "etirement_poitrine_mur",
-          "nom": "Etirement de la poitrine contre un mur",
-          "categorie": "etirement",
-          "muscle_principal": "poitrine",
-          "muscles_secondaires": [],
-          "materiel": [
-            "mur"
-          ],
-          "charge": "aucune",
-          "reglage_banc": "aucun",
-          "mesure": "duree",
-          "cotes": 2,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "etirement_epaules",
-          "nom": "Etirement des épaules",
-          "categorie": "etirement",
-          "muscle_principal": "epaules",
-          "muscles_secondaires": [],
-          "materiel": [],
-          "charge": "aucune",
-          "reglage_banc": "aucun",
-          "mesure": "duree",
-          "cotes": 2,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "etirement_triceps_nuque",
-          "nom": "Etirement des triceps avec bras derrière la nuque",
-          "categorie": "etirement",
-          "muscle_principal": "triceps",
-          "muscles_secondaires": [],
-          "materiel": [],
-          "charge": "aucune",
-          "reglage_banc": "aucun",
-          "mesure": "duree",
-          "cotes": 2,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "etirement_obliques_grand_dorsal",
-          "nom": "Etirement des muscles obliques et du muscle grand dorsal",
-          "categorie": "etirement",
-          "muscle_principal": "obliques",
-          "muscles_secondaires": [
-            "dos"
-          ],
-          "materiel": [],
-          "charge": "aucune",
-          "reglage_banc": "aucun",
-          "mesure": "duree",
-          "cotes": 2,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "etirement_quadriceps",
-          "nom": "Etirement des quadriceps",
-          "categorie": "etirement",
-          "muscle_principal": "cuisses",
-          "muscles_secondaires": [],
-          "materiel": [],
-          "charge": "aucune",
-          "reglage_banc": "aucun",
-          "mesure": "duree",
-          "cotes": 2,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "actif"
-        },
-        {
-          "id": "triceps_kickback",
-          "nom": "Triceps kickback",
-          "categorie": "exercice",
-          "muscle_principal": "triceps",
-          "muscles_secondaires": [],
-          "materiel": [
-            "halteres"
-          ],
-          "charge": "paire",
-          "reglage_banc": "aucun",
-          "mesure": "fois",
-          "cotes": 1,
-          "consignes": [
-            "Consigne provisoire, définie au LOT 2.",
-            "Reste maître du mouvement.",
-            "Respire calmement."
-          ],
-          "statut": "exclu",
-          "raison_exclusion": "Pas compris, triceps pas sentis."
-        }
-      ]
+    "exercices": {
+      "fichier": "exercices.json",
+      "note": "Bibliothèque réelle, à la racine du dépôt. Les chemins des operations_bibliotheque visent ce fichier."
     },
     "profils_exemple": {
       "contrat": "ascend",
       "type": "profils",
-      "version": "1.0",
+      "version": "1.1",
       "mise_a_jour": "2026-11-28",
       "profil_par_defaut": "maison_actuel",
       "profils": [
@@ -542,6 +78,7 @@
           ],
           "banc": [
             "droit",
+            "plat",
             "incline_30",
             "incline_45"
           ],
@@ -607,6 +144,7 @@
           ],
           "banc": [
             "droit",
+            "plat",
             "incline_30",
             "incline_45"
           ],
@@ -626,7 +164,7 @@
       ]
     }
   },
-  "note_contextes": "bibliotheque_provisoire est PROVISOIRE : muscles et consignes à fixer au LOT 2. Elle sera remplacée par exercices.json et les tests seront rejoués.",
+  "note_contextes": "Le contexte « exercices » est le fichier exercices.json. Toute modification de ce fichier impose de rejouer les tests.",
   "tests": [
     {
       "id": "bibliotheque_ok_1",
@@ -691,7 +229,7 @@
       "operations": [
         {
           "op": "remove",
-          "path": "/exercices/4/raison_exclusion"
+          "path": "/exercices/5/raison_exclusion"
         }
       ],
       "attendu": "refuse"
@@ -1994,7 +1532,7 @@
       "description": "Séance du 30/11 avec la bibliothèque et les profils.",
       "operations": [],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2008,7 +1546,7 @@
       "description": "Exemple des méthodes, au 28/12/2026.",
       "operations": [],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-12-28"
       },
@@ -2024,11 +1562,11 @@
         {
           "op": "replace",
           "path": "/seances/0/blocs/4/exercices/0/id",
-          "value": "elevation_frontale"
+          "value": "developpe_militaire_barre"
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2040,16 +1578,16 @@
       "schema": "programme",
       "base_exemple": 1,
       "niveau": "coherence",
-      "description": "Exercice exclu.",
+      "description": "Exercice exclu (curls poignet).",
       "operations": [
         {
           "op": "replace",
           "path": "/seances/0/blocs/4/exercices/0/id",
-          "value": "triceps_kickback"
+          "value": "curls_poignet"
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2070,7 +1608,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2091,7 +1629,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2117,7 +1655,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2138,7 +1676,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2159,7 +1697,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2180,7 +1718,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2201,7 +1739,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-12-25"
       },
@@ -2221,7 +1759,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2242,7 +1780,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-12-28"
       },
@@ -2278,7 +1816,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-12-28"
       },
@@ -2304,7 +1842,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-12-28"
       },
@@ -2330,7 +1868,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2356,7 +1894,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2376,7 +1914,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-12-28"
       },
@@ -2442,7 +1980,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2491,7 +2029,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2516,7 +2054,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2542,7 +2080,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2556,7 +2094,7 @@
       "description": "Profil Maison dont le banc n'a plus la position 30°.",
       "operations": [],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30",
         "operations_profils": [
@@ -2619,7 +2157,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2672,7 +2210,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2730,7 +2268,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-12-28"
       },
@@ -2773,7 +2311,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2817,7 +2355,7 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-11-30"
       },
@@ -2881,12 +2419,146 @@
         }
       ],
       "contexte": {
-        "bibliotheque": "bibliotheque_provisoire",
+        "bibliotheque": "exercices",
         "profils": "profils_exemple",
         "date_du_jour": "2026-12-28"
       },
       "attendu": "refuse",
       "regle": "conflit_reglage_bloc"
+    },
+    {
+      "id": "bib_14",
+      "schema": "bibliotheque",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Case retrait sur un exercice exclu.",
+      "operations": [
+        {
+          "op": "add",
+          "path": "/exercices/5/retrait",
+          "value": {
+            "raison": "x",
+            "justification_exigee": true
+          }
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bib_15",
+      "schema": "bibliotheque",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Case retrait sans raison.",
+      "operations": [
+        {
+          "op": "remove",
+          "path": "/exercices/4/retrait/raison"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bib_16",
+      "schema": "bibliotheque",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Sans case consignes relues.",
+      "operations": [
+        {
+          "op": "remove",
+          "path": "/exercices/0/consignes_relues"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bib_17",
+      "schema": "bibliotheque",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Banc à plat.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/exercices/1/reglage_banc",
+          "value": "plat"
+        }
+      ],
+      "attendu": "valide"
+    },
+    {
+      "id": "bib_18",
+      "schema": "bibliotheque",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Justification non exigée sur un retrait.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/exercices/4/retrait/justification_exigee",
+          "value": false
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "coh_30",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Exercice retiré mais actif (triceps kickback) dans un programme.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/4/exercices/0/id",
+          "value": "triceps_kickback"
+        },
+        {
+          "op": "replace",
+          "path": "/seances/0/blocs/4/exercices/0/le_plus_possible",
+          "value": "dernier_tour"
+        }
+      ],
+      "contexte": {
+        "bibliotheque": "exercices",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30"
+      },
+      "attendu": "valide"
+    },
+    {
+      "id": "coh_31",
+      "schema": "programme",
+      "base_exemple": 1,
+      "niveau": "coherence",
+      "description": "Banc à plat demandé, profil sans position plat.",
+      "operations": [],
+      "contexte": {
+        "bibliotheque": "exercices",
+        "profils": "profils_exemple",
+        "date_du_jour": "2026-11-30",
+        "operations_bibliotheque": [
+          {
+            "op": "replace",
+            "path": "/exercices/26/reglage_banc",
+            "value": "plat"
+          }
+        ],
+        "operations_profils": [
+          {
+            "op": "replace",
+            "path": "/profils/0/banc",
+            "value": [
+              "droit",
+              "incline_30",
+              "incline_45"
+            ]
+          }
+        ]
+      },
+      "attendu": "refuse",
+      "regle": "equipement_absent_profil"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://nbf88-atelier.github.io/ascend/contrat/programme.schema.json",
   "title": "ASCEND — Programme",
-  "description": "Contrat 1.0 du 28/11/2026. Écrit par « ASCEND — Coach », importé dans l'appli par copier-coller. L'appli refuse le fichier en entier à la moindre erreur, avec la cause, l'endroit et la correction.",
+  "description": "Contrat 1.1 du 28/11/2026. Écrit par « ASCEND — Coach », importé dans l'appli par copier-coller. L'appli refuse le fichier en entier à la moindre erreur, avec la cause, l'endroit et la correction.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -25,7 +25,8 @@
       "const": "programme"
     },
     "version": {
-      "const": "1.0"
+      "const": "1.1",
+      "description": "Version du contrat."
     },
     "id": {
       "type": "string",
@@ -676,7 +677,7 @@
     {
       "contrat": "ascend",
       "type": "programme",
-      "version": "1.0",
+      "version": "1.1",
       "id": "programme_2026_w49",
       "nom": "Séance unique du 30 novembre",
       "semaine": "2026-W49",
@@ -720,14 +721,6 @@
               "repos_fin_tour_s": 0,
               "repos_avant_bloc_suivant_s": 90,
               "exercices": [
-                {
-                  "id": "coups_de_poing_alternes",
-                  "mesure": "fois",
-                  "cible": 30,
-                  "le_plus_possible": "aucun",
-                  "charge_kg": 0,
-                  "change": false
-                },
                 {
                   "id": "rotations_bras_avant",
                   "mesure": "fois",
@@ -1015,7 +1008,7 @@
     {
       "contrat": "ascend",
       "type": "programme",
-      "version": "1.0",
+      "version": "1.1",
       "id": "exemple_methodes",
       "nom": "Exemple des quatre méthodes",
       "semaine": "2026-W53",

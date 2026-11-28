@@ -1,11 +1,11 @@
 # ASCEND — Contrat de données — Conventions communes
-Version du contrat : 1.0 — 28/11/2026 (révision de 13:55)
+Version du contrat : 1.1 — 28/11/2026 (révision de 14:45)
 
 ## 1. En-tête de chaque fichier
 Chaque fichier JSON commence par ces trois champs :
 - "contrat": toujours "ascend"
 - "type": "bibliotheque", "profils", "programme", "bilan", "sauvegarde" ou "tests"
-- "version": "1.0"
+- "version": "1.1"
 L'appli refuse un fichier sans ces champs ou d'une version inconnue.
 
 ## 2. Identifiants
@@ -19,8 +19,10 @@ L'appli refuse un fichier sans ces champs ou d'une version inconnue.
 - Poids du corps : "charge_kg": 0.
 - Durées : secondes, nombre entier (90, pas "1 min 30").
 - Dates : AAAA-MM-JJ. Heures : AAAA-MM-JJTHH:MM:SS, heure de Paris.
+- Les formats date et date-time sont toujours vérifiés.
 - Semaine : du lundi au dimanche, notée AAAA-Www (2026-W49).
-- Banc : "droit", "incline_30", "incline_45". Le décliné n'existe pas.
+- Banc : "droit" = dossier vertical à 90° (« Mets le banc droit ») ; "plat" = banc à plat, 0° (« Mets le banc à plat ») ;
+  "incline_30" (« Mets le banc à 30 degrés ») ; "incline_45" (« Mets le banc à 45 degrés »). Le décliné n'existe pas.
 
 ## 4. Matériel
 - Une paire indique ses charges et "reglage_rapide" (charge changée en moins de 10 s).
@@ -29,6 +31,29 @@ L'appli refuse un fichier sans ces champs ou d'une version inconnue.
   L'haltère assemblé utilise "halteres_vis" : les deux sont interdits dans un même bloc.
 - Exercice « paire » : une paire. Exercice « un_poids » : un poids seul
   ou un haltère d'une paire ; l'objet du poids seul doit figurer dans le matériel de l'exercice.
+
+## 4 bis. Statut des exercices
+- "exclu" : retiré pour douleur ou risque. Coach ne le propose jamais ; l'appli le refuse.
+  Exclus actuels : curls poignet (« Mal au poignet. »), kettlebell swing en échauffement
+  (« Trop dur à froid pour le dos. »).
+- "actif" avec une case "retrait" : retiré par le passé pour une autre raison.
+  La raison est notée mot pour mot, ou « non présent dans les sources fournies ».
+  Coach ne le repropose qu'avec une justification écrite.
+- "consignes_relues" : false par défaut. Passe à true quand Nicolas relit les consignes,
+  à l'entrée de l'exercice dans un programme, avec sa démonstration (LOT 8).
+- Un exercice qui demande un apprentissage de la technique le dit dans ses consignes :
+  « Apprends la technique avant de charger. »
+- Mouvements du poignet (extension du poignet, rotation de l'avant-bras) : actifs,
+  même famille que les curls poignet exclus. Coach justifie leur entrée dans un programme.
+
+## 4 ter. Bibliothèque réelle
+- Fichier exercices.json, à la racine du dépôt, conforme à bibliotheque.schema.json.
+- Elle contient tous les exercices faisables avec le matériel de Nicolas.
+- Un exercice distinct = un geste, un matériel ou une position du banc qui change le travail.
+  Aller lentement, faire une pause ou tenir la position sont des méthodes, pas des exercices.
+- Absents volontairement : sauts (refus de Nicolas), tractions et tirages verticaux
+  (ni barre ni élastique), flexion nordique (pas d'appui fixe pour les pieds), banc décliné.
+- Un exercice jugé non faisable n'est pas dans la bibliothèque.
 
 ## 5. Mesure d'un exercice
 - "mesure": "fois" ou "duree"
@@ -124,11 +149,12 @@ repos avant le bloc suivant ; puis chaque exercice : inconnu, exclu, mesure,
 conflit de réglage.
 
 ## 12. Tests
-- contrat/tests.json liste les cas de référence (102 tests, 25 codes).
+- contrat/tests.json liste les cas de référence (109 tests, 25 codes).
 - Les modifications s'appliquent en JSON Patch strict : un replace ou un remove
   sur un chemin absent est une erreur d'application du test, jamais un refus.
 - La vérification codée dans l'appli doit donner exactement les mêmes résultats.
-- La bibliothèque de contexte des tests est provisoire jusqu'au LOT 2.
+- Le contexte « exercices » des tests est le fichier exercices.json.
+  Toute modification de ce fichier impose de rejouer les tests.
 
 ## 13. Erreurs
 - Un fichier non conforme est refusé en entier, jamais à moitié.
@@ -137,3 +163,5 @@ conflit de réglage.
 ## 14. Exemples
 - Tout exemple inventé est marqué « fictif ».
 - La séance du 30/11/2026 est l'exemple de test permanent.
+  Elle n'a plus les coups de poing alternés, absents de la bibliothèque :
+  sur ce point, elle diffère de l'historique. Coach proposera un nouvel échauffement.

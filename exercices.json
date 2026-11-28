@@ -1,0 +1,6060 @@
+{
+  "contrat": "ascend",
+  "type": "bibliotheque",
+  "version": "1.1",
+  "mise_a_jour": "2026-11-28",
+  "exercices": [
+    {
+      "id": "rotations_bras_avant",
+      "nom": "Rotations des bras vers l'avant",
+      "categorie": "echauffement",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [],
+      "materiel": [],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Bras tendus sur les côtés.",
+        "Fais de grands cercles vers l'avant.",
+        "Agrandis les cercles petit à petit."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "rotations_bras_arriere",
+      "nom": "Rotations des bras vers l'arrière",
+      "categorie": "echauffement",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [],
+      "materiel": [],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Bras tendus sur les côtés.",
+        "Fais de grands cercles vers l'arrière.",
+        "Agrandis les cercles petit à petit."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "echauffement_epaules",
+      "nom": "Echauffement des épaules",
+      "categorie": "echauffement",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "arriere_epaules"
+      ],
+      "materiel": [],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Monte les épaules vers les oreilles.",
+        "Roule-les vers l'arrière, puis relâche.",
+        "Mouvement lent, sans forcer."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pompes_genoux",
+      "nom": "Pompes à genoux",
+      "categorie": "echauffement",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "triceps",
+        "epaules"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Genoux au sol, mains sous les épaules.",
+        "Corps droit des genoux à la tête.",
+        "Descends la poitrine près du sol."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "squat_poids_du_corps",
+      "nom": "Squat au poids du corps",
+      "categorie": "echauffement",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "fessiers"
+      ],
+      "materiel": [],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Pieds largeur d'épaules.",
+        "Descends en poussant les fesses en arrière.",
+        "Garde le dos droit et les talons au sol."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "kettlebell_swing_echauffement",
+      "nom": "Kettlebell swing en échauffement",
+      "categorie": "echauffement",
+      "muscle_principal": "fessiers",
+      "muscles_secondaires": [
+        "ischios",
+        "lombaires"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Exercice exclu en échauffement.",
+        "Trop exigeant pour le dos à froid.",
+        "Voir le kettlebell swing de travail."
+      ],
+      "consignes_relues": false,
+      "statut": "exclu",
+      "raison_exclusion": "Trop dur à froid pour le dos."
+    },
+    {
+      "id": "etirement_poitrine_mur",
+      "nom": "Etirement de la poitrine contre un mur",
+      "categorie": "etirement",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "epaules"
+      ],
+      "materiel": [
+        "mur"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 2,
+      "consignes": [
+        "Avant-bras contre le mur, coude à hauteur d'épaule.",
+        "Tourne doucement le buste à l'opposé.",
+        "Respire calmement, sans forcer."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "etirement_epaules",
+      "nom": "Etirement des épaules",
+      "categorie": "etirement",
+      "muscle_principal": "arriere_epaules",
+      "muscles_secondaires": [
+        "epaules"
+      ],
+      "materiel": [],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 2,
+      "consignes": [
+        "Passe un bras tendu devant toi.",
+        "Tire-le doucement avec l'autre main.",
+        "Garde l'épaule basse."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "etirement_triceps_nuque",
+      "nom": "Etirement des triceps avec bras derrière la nuque",
+      "categorie": "etirement",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [],
+      "materiel": [],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 2,
+      "consignes": [
+        "Main dans le dos, coude vers le plafond.",
+        "Pousse doucement le coude avec l'autre main.",
+        "Garde la tête droite."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "etirement_obliques_grand_dorsal",
+      "nom": "Etirement des muscles obliques et du muscle grand dorsal",
+      "categorie": "etirement",
+      "muscle_principal": "dos",
+      "muscles_secondaires": [
+        "obliques"
+      ],
+      "materiel": [],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 2,
+      "consignes": [
+        "Debout, bras tendu au-dessus de la tête.",
+        "Penche le buste sur le côté opposé.",
+        "Ne tourne pas le buste."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "etirement_quadriceps",
+      "nom": "Etirement des quadriceps",
+      "categorie": "etirement",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [],
+      "materiel": [],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 2,
+      "consignes": [
+        "Debout, attrape ton pied derrière toi.",
+        "Genoux serrés, bassin droit.",
+        "Tiens un mur si besoin d'équilibre."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "etirement_biceps_mur",
+      "nom": "Etirement des biceps contre un mur",
+      "categorie": "etirement",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [
+        "avant_bras"
+      ],
+      "materiel": [
+        "mur"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 2,
+      "consignes": [
+        "Main à plat sur le mur, bras tendu derrière.",
+        "Tourne doucement le buste à l'opposé.",
+        "Garde l'épaule basse."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "etirement_avant_bras",
+      "nom": "Etirement des avant-bras",
+      "categorie": "etirement",
+      "muscle_principal": "avant_bras",
+      "muscles_secondaires": [],
+      "materiel": [],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 2,
+      "consignes": [
+        "Bras tendu devant, paume vers l'avant.",
+        "Tire doucement les doigts vers toi.",
+        "Arrête si le poignet fait mal."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "etirement_ischios_assis",
+      "nom": "Etirement des ischios assis",
+      "categorie": "etirement",
+      "muscle_principal": "ischios",
+      "muscles_secondaires": [
+        "lombaires"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 2,
+      "consignes": [
+        "Assis, une jambe tendue devant toi.",
+        "Penche le buste vers le pied, dos droit.",
+        "Ne force pas sur le dos."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "etirement_fessiers_sol",
+      "nom": "Etirement des fessiers au sol",
+      "categorie": "etirement",
+      "muscle_principal": "fessiers",
+      "muscles_secondaires": [],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 2,
+      "consignes": [
+        "Sur le dos, cheville posée sur l'autre genou.",
+        "Tire la jambe du dessous vers toi.",
+        "Garde la tête au sol."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "etirement_mollets_mur",
+      "nom": "Etirement des mollets contre un mur",
+      "categorie": "etirement",
+      "muscle_principal": "mollets",
+      "muscles_secondaires": [],
+      "materiel": [
+        "mur"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 2,
+      "consignes": [
+        "Mains au mur, une jambe tendue derrière.",
+        "Talon arrière bien au sol.",
+        "Avance le bassin doucement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "posture_enfant",
+      "nom": "Posture de l'enfant",
+      "categorie": "etirement",
+      "muscle_principal": "dos",
+      "muscles_secondaires": [
+        "lombaires"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 1,
+      "consignes": [
+        "À genoux, fesses sur les talons.",
+        "Allonge les bras devant toi au sol.",
+        "Respire lentement dans le dos."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "etirement_ventre_cobra",
+      "nom": "Etirement du ventre en cobra",
+      "categorie": "etirement",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [
+        "lombaires"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 1,
+      "consignes": [
+        "Allongé sur le ventre, mains sous les épaules.",
+        "Pousse pour lever le buste, hanches au sol.",
+        "Monte seulement sans douleur au dos."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "etirement_hanche_genou_sol",
+      "nom": "Etirement de l'avant de la hanche, un genou au sol",
+      "categorie": "etirement",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "fessiers"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 2,
+      "consignes": [
+        "Un genou au sol, l'autre pied devant.",
+        "Avance le bassin, buste droit.",
+        "Serre la fesse de la jambe arrière."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "etirement_cou",
+      "nom": "Etirement du cou",
+      "categorie": "etirement",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [],
+      "materiel": [],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 2,
+      "consignes": [
+        "Penche doucement la tête sur le côté.",
+        "Garde l'épaule opposée basse.",
+        "Respire, sans tirer sur la tête."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pompes_mur",
+      "nom": "Pompes contre le mur",
+      "categorie": "echauffement",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "triceps",
+        "epaules"
+      ],
+      "materiel": [
+        "mur"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Mains au mur, largeur d'épaules.",
+        "Corps droit, plie les coudes.",
+        "Repousse le mur sans cambrer."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "rotations_buste_debout",
+      "nom": "Rotations du buste debout",
+      "categorie": "echauffement",
+      "muscle_principal": "obliques",
+      "muscles_secondaires": [
+        "dos"
+      ],
+      "materiel": [],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Pieds fixes, genoux souples.",
+        "Tourne le buste d'un côté puis de l'autre.",
+        "Bras relâchés, mouvement fluide."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "ouvertures_bras_croix",
+      "nom": "Ouvertures des bras en croix",
+      "categorie": "echauffement",
+      "muscle_principal": "arriere_epaules",
+      "muscles_secondaires": [
+        "dos"
+      ],
+      "materiel": [],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Bras tendus devant toi.",
+        "Ouvre-les en croix, omoplates serrées.",
+        "Reviens doucement, sans à-coup."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_assis_leger",
+      "nom": "Développé assis léger aux haltères",
+      "categorie": "echauffement",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "triceps"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "droit",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Haltères légers, dos contre le banc droit.",
+        "Pousse au-dessus de la tête, sans claquer.",
+        "Mouvement lent pour chauffer les épaules."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "rowing_penche_leger",
+      "nom": "Rowing penché léger aux haltères",
+      "categorie": "echauffement",
+      "muscle_principal": "dos",
+      "muscles_secondaires": [
+        "biceps",
+        "arriere_epaules"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Buste penché, dos droit.",
+        "Tire les coudes vers les hanches.",
+        "Haltères légers, mouvement lent."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "fentes_arriere_sans_poids",
+      "nom": "Fentes arrière sans poids",
+      "categorie": "echauffement",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "fessiers"
+      ],
+      "materiel": [],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Recule une jambe, genou vers le sol.",
+        "Buste droit, genou avant au-dessus du pied.",
+        "Reviens et change de jambe."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_assis_halteres",
+      "nom": "Développé assis aux haltères",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "triceps"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "droit",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos collé au banc droit, pieds au sol.",
+        "Pousse les haltères au-dessus de la tête.",
+        "Redescends jusqu'aux oreilles, sans claquer."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "elevation_laterale_debout",
+      "nom": "Elévation latérale debout avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Debout, coudes légèrement pliés.",
+        "Monte les bras sur les côtés, à hauteur d'épaule.",
+        "Redescends lentement, sans élan."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "elevation_laterale_assis",
+      "nom": "Elévation latérale assis avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "droit",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Assis, dos contre le banc droit.",
+        "Monte les bras sur les côtés, à hauteur d'épaule.",
+        "Redescends lentement, sans balancer."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "elevation_frontale",
+      "nom": "Elévation frontale avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Debout, haltères devant les cuisses.",
+        "Monte les bras devant toi, à hauteur d'épaule.",
+        "Redescends lentement, dos droit."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_un_bras_debout",
+      "nom": "Développé un bras debout avec haltère",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "triceps",
+        "ventre"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Debout, ventre serré, haltère à l'épaule.",
+        "Pousse au-dessus de la tête sans pencher.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_arnold",
+      "nom": "Développé Arnold",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "triceps"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "droit",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Haltères devant le visage, paumes vers toi.",
+        "Tourne les poignets en poussant vers le haut.",
+        "Arrête au moindre pincement dans l'épaule."
+      ],
+      "consignes_relues": false,
+      "statut": "actif",
+      "retrait": {
+        "raison": "Douleur à l'épaule mais c'est fini, peut être a réintégrer",
+        "justification_exigee": true,
+        "a_reintegrer": true
+      }
+    },
+    {
+      "id": "rowing_haut",
+      "nom": "Rowing haut avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "arriere_epaules"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Tire les haltères le long du corps.",
+        "Coudes pas plus haut que les épaules.",
+        "Amplitude limitée, sans douleur à l'épaule."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "elevation_laterale_un_bras_appui",
+      "nom": "Elévation latérale un bras en appui",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Une main tient un appui, buste penché légèrement.",
+        "Monte le bras libre sur le côté.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_kettlebell_un_bras",
+      "nom": "Développé un bras à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "triceps",
+        "ventre"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Kettlebell posée sur l'avant-bras, à l'épaule.",
+        "Pousse au-dessus de la tête, poignet droit.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "elevation_laterale_couche_cote",
+      "nom": "Elévation latérale couché sur le côté, banc à 45 degrés",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "incline_45",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Couché sur le côté contre le banc.",
+        "Monte le bras du dessus jusqu'à la verticale.",
+        "Change de côté à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "oiseau_banc_incline",
+      "nom": "Oiseau haltères sur banc incliné",
+      "categorie": "exercice",
+      "muscle_principal": "arriere_epaules",
+      "muscles_secondaires": [
+        "dos"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "incline_30",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché sur le ventre, banc à 30 degrés.",
+        "Ouvre les bras sur les côtés, coudes souples.",
+        "Serre les omoplates en haut, redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "oiseau_buste_penche",
+      "nom": "Oiseau buste penché avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "arriere_epaules",
+      "muscles_secondaires": [
+        "dos"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Buste penché, dos droit, genoux pliés.",
+        "Ouvre les bras sur les côtés.",
+        "Ne relève pas le buste."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "oiseau_assis_bout_banc",
+      "nom": "Oiseau assis au bout du banc",
+      "categorie": "exercice",
+      "muscle_principal": "arriere_epaules",
+      "muscles_secondaires": [
+        "dos"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Assis au bout du banc à plat.",
+        "Buste couché sur les cuisses.",
+        "Ouvre les bras sur les côtés, lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "oiseau_un_bras_appui",
+      "nom": "Oiseau un bras en appui sur le banc",
+      "categorie": "exercice",
+      "muscle_principal": "arriere_epaules",
+      "muscles_secondaires": [
+        "dos"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Une main et un genou sur le banc à plat.",
+        "Ouvre le bras libre sur le côté.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "tirage_coudes_hauts_banc_incline",
+      "nom": "Tirage coudes hauts sur banc incliné",
+      "categorie": "exercice",
+      "muscle_principal": "arriere_epaules",
+      "muscles_secondaires": [
+        "dos",
+        "biceps"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "incline_30",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché sur le ventre, banc à 30 degrés.",
+        "Tire les coudes vers l'extérieur, à hauteur d'épaule.",
+        "Serre les omoplates, redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "elevation_y_banc_incline",
+      "nom": "Elévation en Y sur banc incliné",
+      "categorie": "exercice",
+      "muscle_principal": "arriere_epaules",
+      "muscles_secondaires": [
+        "dos",
+        "epaules"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "incline_30",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché sur le ventre, banc à 30 degrés.",
+        "Monte les bras en forme de Y.",
+        "Pouces vers le haut, haltères très légers."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pompes_piquees",
+      "nom": "Pompes piquées",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "triceps",
+        "poitrine"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Fesses hautes, corps en V inversé.",
+        "Descends la tête entre les mains.",
+        "Repousse le sol, coudes vers l'arrière."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "halo_kettlebell",
+      "nom": "Halo à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "arriere_epaules",
+        "ventre"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Tiens la kettlebell par les cornes, tête en bas.",
+        "Fais le tour de la tête, près du crâne.",
+        "Ventre serré, change de sens chaque tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_debout_halteres",
+      "nom": "Développé debout avec deux haltères",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "triceps",
+        "ventre"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Debout, ventre serré, fesses serrées.",
+        "Pousse les haltères au-dessus de la tête.",
+        "Ne cambre pas le bas du dos."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_assis_prise_neutre",
+      "nom": "Développé assis prise neutre",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "triceps"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "droit",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos au banc droit, paumes face à face.",
+        "Pousse au-dessus de la tête.",
+        "Coudes devant le corps, sans claquer."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "elevation_frontale_kettlebell",
+      "nom": "Elévation frontale à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "ventre"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Tiens la kettlebell à deux mains par les côtés.",
+        "Monte-la devant toi à hauteur d'épaule.",
+        "Redescends lentement, dos droit."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "elevation_t_banc_incline",
+      "nom": "Elévation en T sur banc incliné",
+      "categorie": "exercice",
+      "muscle_principal": "arriere_epaules",
+      "muscles_secondaires": [
+        "dos"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "incline_30",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché sur le ventre, banc à 30 degrés.",
+        "Ouvre les bras en T, pouces vers le haut.",
+        "Haltères très légers, mouvement lent."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "rowing_haut_kettlebell",
+      "nom": "Rowing haut à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "arriere_epaules",
+        "biceps"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Kettlebell tenue à deux mains par la poignée.",
+        "Monte les coudes jusqu'aux épaules, pas plus.",
+        "Redescends lentement, dos droit."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_kettlebell_envers",
+      "nom": "Développé kettlebell à l'envers",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "triceps",
+        "avant_bras"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Kettlebell tenue base en haut, poignet droit.",
+        "Pousse lentement au-dessus de la tête.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_pousse_halteres",
+      "nom": "Développé poussé avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "triceps",
+        "cuisses"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Haltères aux épaules, plie un peu les genoux.",
+        "Pousse avec les jambes puis les bras.",
+        "Redescends les haltères aux épaules en contrôle."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_assis_sol",
+      "nom": "Développé assis au sol avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "triceps",
+        "ventre"
+      ],
+      "materiel": [
+        "halteres",
+        "tapis"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Assis au sol, jambes tendues, dos droit.",
+        "Pousse les haltères au-dessus de la tête.",
+        "Sans te pencher en arrière."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_alterne_debout",
+      "nom": "Développé alterné debout avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "triceps",
+        "obliques"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Un bras pousse pendant que l'autre descend.",
+        "Buste immobile, ventre serré.",
+        "Compte un bras puis l'autre comme une fois."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pompes_piquees_pieds_banc",
+      "nom": "Pompes piquées pieds sur le banc",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "triceps",
+        "poitrine"
+      ],
+      "materiel": [
+        "banc",
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Pieds sur le banc, fesses hautes.",
+        "Descends la tête entre les mains.",
+        "Plus dur que les pompes piquées au sol."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pompes_renversees_mur",
+      "nom": "Pompes en appui renversé contre le mur",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "triceps"
+      ],
+      "materiel": [
+        "mur",
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Pieds contre le mur, mains au sol.",
+        "Descends la tête doucement vers le tapis.",
+        "Seulement si les pompes piquées sont faciles."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "montee_au_mur",
+      "nom": "Montée au mur",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "ventre",
+        "triceps"
+      ],
+      "materiel": [
+        "mur",
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Position de pompe, pieds contre le mur.",
+        "Monte les pieds, recule les mains.",
+        "Redescends par le même chemin, sans sauter."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "elevation_scaption",
+      "nom": "Elévation en Y debout",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "arriere_epaules"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Pouces vers le haut, bras un peu devant.",
+        "Monte en Y jusqu'à hauteur d'épaule.",
+        "Redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "elevation_lu",
+      "nom": "Elévation latérale jusqu'au-dessus de la tête",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "arriere_epaules"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Haltères très légers, pouces vers le haut.",
+        "Monte bras tendus sur les côtés, jusqu'en haut.",
+        "Arrête si l'épaule pince."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "elevation_laterale_puis_frontale",
+      "nom": "Elévation latérale puis frontale",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Monte sur les côtés, redescends.",
+        "Monte devant toi, redescends.",
+        "Les deux comptent comme une fois."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "elevation_frontale_banc_incline",
+      "nom": "Elévation frontale couché sur banc incliné",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "arriere_epaules"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "incline_45",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Ventre contre le banc à 45 degrés.",
+        "Monte les bras tendus devant toi.",
+        "Haltères légers, sans élan."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "bateau_pirate_kettlebell",
+      "nom": "Balancier à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "obliques",
+        "ventre"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Kettlebell aux cornes, bras tendus devant.",
+        "Balance de gauche à droite en arc.",
+        "Hanches fixes, mouvement contrôlé."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "oiseau_couche_cote",
+      "nom": "Oiseau couché sur le côté",
+      "categorie": "exercice",
+      "muscle_principal": "arriere_epaules",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Couché sur le côté sur le banc.",
+        "Monte le bras du dessus vers le plafond.",
+        "Change de côté à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "oiseau_couche_banc_plat",
+      "nom": "Oiseau couché sur banc plat",
+      "categorie": "exercice",
+      "muscle_principal": "arriere_epaules",
+      "muscles_secondaires": [
+        "dos"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Ventre sur le banc à plat.",
+        "Ouvre les bras sur les côtés.",
+        "Haltères très légers, amplitude courte."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "elevation_w_banc_incline",
+      "nom": "Elévation en W sur banc incliné",
+      "categorie": "exercice",
+      "muscle_principal": "arriere_epaules",
+      "muscles_secondaires": [
+        "dos"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "incline_30",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Ventre contre le banc à 30 degrés.",
+        "Coudes pliés, tire-les vers l'arrière en W.",
+        "Serre les omoplates, redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "cuban_press",
+      "nom": "Cuban press",
+      "categorie": "exercice",
+      "muscle_principal": "arriere_epaules",
+      "muscles_secondaires": [
+        "epaules"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Haltères très légers, coudes à hauteur d'épaule.",
+        "Tourne les avant-bras vers le haut, puis pousse.",
+        "Redescends par le même chemin."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "rotation_externe_couche_cote",
+      "nom": "Rotation externe couché sur le côté",
+      "categorie": "exercice",
+      "muscle_principal": "arriere_epaules",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "tapis"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Couché sur le côté, coude collé à la taille.",
+        "Tourne l'avant-bras vers le plafond.",
+        "Haltère très léger, change de côté."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "oiseau_rotation_externe",
+      "nom": "Oiseau avec rotation externe",
+      "categorie": "exercice",
+      "muscle_principal": "arriere_epaules",
+      "muscles_secondaires": [
+        "dos"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Buste penché, dos droit.",
+        "Ouvre les bras en tournant les pouces vers l'extérieur.",
+        "Haltères très légers, mouvement lent."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_kettlebell_cote",
+      "nom": "Développé kettlebell en se penchant sur le côté",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "obliques",
+        "triceps"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Kettlebell à l'épaule, penche le buste à l'opposé.",
+        "Pousse au-dessus de la tête en te penchant.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "elevation_croix",
+      "nom": "Elévation frontale puis ouverture en croix",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [
+        "arriere_epaules"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Monte les bras devant toi.",
+        "Ouvre-les sur les côtés, à hauteur d'épaule.",
+        "Redescends lentement, haltères légers."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "elevation_frontale_au_dessus_tete",
+      "nom": "Elévation frontale jusqu'au-dessus de la tête",
+      "categorie": "exercice",
+      "muscle_principal": "epaules",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Haltères très légers, bras tendus devant.",
+        "Monte jusqu'au-dessus de la tête.",
+        "Arrête si l'épaule pince."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curls_debout",
+      "nom": "Curls debout avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [
+        "avant_bras"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Debout, coudes collés au corps.",
+        "Monte les haltères en tournant les paumes vers toi.",
+        "Redescends lentement, bras presque tendus."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_marteau_debout",
+      "nom": "Curl prise marteau debout avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [
+        "avant_bras"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Paumes face à face, coudes collés.",
+        "Monte les haltères sans balancer.",
+        "Redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_incline",
+      "nom": "Curl incliné avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "incline_45",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos sur le banc à 45 degrés, bras pendants.",
+        "Monte sans avancer les coudes.",
+        "Redescends jusqu'à bras presque tendus."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_concentre",
+      "nom": "Curl concentré",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Assis, coude posé contre l'intérieur de la cuisse.",
+        "Monte l'haltère vers l'épaule.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_alterne_debout",
+      "nom": "Curl alterné debout avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [
+        "avant_bras"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Un bras monte pendant que l'autre descend.",
+        "Coudes collés, buste immobile.",
+        "Compte un bras puis l'autre comme une fois."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_assis_banc_droit",
+      "nom": "Curl assis sur banc droit",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [
+        "avant_bras"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "droit",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos contre le banc droit.",
+        "Monte les deux haltères ensemble.",
+        "Sans décoller le dos du banc."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_araignee",
+      "nom": "Curl araignée sur banc incliné",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "incline_45",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Ventre contre le banc à 45 degrés.",
+        "Bras pendants, monte les haltères.",
+        "Serre en haut, redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_zottman",
+      "nom": "Curl Zottman",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [
+        "avant_bras"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Monte paumes vers le haut.",
+        "Tourne les paumes vers le bas en haut.",
+        "Redescends lentement paumes vers le bas."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_kettlebell_deux_mains",
+      "nom": "Curl à la kettlebell à deux mains",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [
+        "avant_bras"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Tiens la kettlebell par les cornes.",
+        "Coudes collés, monte vers la poitrine.",
+        "Redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_kettlebell_un_bras",
+      "nom": "Curl un bras à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [
+        "avant_bras"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Tiens la poignée, coude collé au corps.",
+        "Monte la kettlebell vers l'épaule.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_marteau_croise",
+      "nom": "Curl marteau croisé devant le corps",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [
+        "avant_bras"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Paume face au corps.",
+        "Monte l'haltère vers l'épaule opposée.",
+        "Alterne les bras."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_marteau_incline",
+      "nom": "Curl marteau incliné",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [
+        "avant_bras"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "incline_45",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos sur le banc à 45 degrés.",
+        "Paumes face à face, monte sans avancer les coudes.",
+        "Redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_colle_au_corps",
+      "nom": "Curl collé au corps avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Fais glisser les haltères le long du buste.",
+        "Coudes qui reculent en montant.",
+        "Redescends par le même chemin."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "extension_nuque_un_haltere",
+      "nom": "Extension nuque assis avec une haltère",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "droit",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Assis, dos contre le banc droit.",
+        "Haltère tenu à deux mains derrière la tête.",
+        "Tends les bras, coudes vers le plafond."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pompes_prise_serree",
+      "nom": "Pompes prise serrée pour les triceps",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [
+        "poitrine",
+        "epaules"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Mains sous les épaules, coudes collés.",
+        "Corps droit de la tête aux pieds.",
+        "Descends la poitrine entre les mains."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "triceps_kickback",
+      "nom": "Triceps kickback",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Buste penché, dos droit.",
+        "Coude fixe, collé au corps.",
+        "Tends le bras vers l'arrière, serre en haut."
+      ],
+      "consignes_relues": false,
+      "statut": "actif",
+      "retrait": {
+        "raison": "Pas compris, triceps pas sentis.",
+        "justification_exigee": true,
+        "a_reintegrer": true
+      }
+    },
+    {
+      "id": "extension_triceps_un_bras",
+      "nom": "Extension triceps à un bras",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Haltère au-dessus de la tête, coude vers le haut.",
+        "Descends derrière la tête sans bouger le coude.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif",
+      "retrait": {
+        "raison": "Je faisais mal l'exo et aucun ressenti",
+        "justification_exigee": true,
+        "a_reintegrer": true
+      }
+    },
+    {
+      "id": "barre_au_front_halteres",
+      "nom": "Barre au front avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché sur le banc à plat.",
+        "Coudes vers le plafond, descends vers le front.",
+        "Tends les bras sans écarter les coudes."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "extension_couche_croisee",
+      "nom": "Extension couché croisée un bras",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Couché, bras tendu au-dessus de la poitrine.",
+        "Descends l'haltère vers l'épaule opposée.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "dips_banc",
+      "nom": "Dips sur banc",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [
+        "poitrine",
+        "epaules"
+      ],
+      "materiel": [
+        "banc"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Mains au bord du banc, jambes devant.",
+        "Descends en pliant les coudes vers l'arrière.",
+        "Arrête si l'avant de l'épaule tire."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_couche_prise_serree",
+      "nom": "Développé couché prise serrée avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [
+        "poitrine"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché à plat, haltères collés l'un à l'autre.",
+        "Coudes près du corps.",
+        "Pousse en serrant les haltères."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "extension_nuque_kettlebell",
+      "nom": "Extension nuque à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "kettlebell",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "droit",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Assis, kettlebell tenue par les cornes.",
+        "Descends derrière la tête, coudes vers le haut.",
+        "Tends les bras sans cambrer."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "extension_triceps_banc_incline",
+      "nom": "Extension triceps sur banc incliné",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "incline_30",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos sur le banc à 30 degrés.",
+        "Descends les haltères derrière la tête.",
+        "Tends les bras, coudes fixes."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pompes_diamant",
+      "nom": "Pompes diamant",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [
+        "poitrine"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Mains jointes en losange sous la poitrine.",
+        "Corps droit, coudes près du corps.",
+        "Sur les genoux si besoin."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "tate_press",
+      "nom": "Tate press couché avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché à plat, haltères au-dessus de la poitrine.",
+        "Plie les coudes vers l'extérieur.",
+        "Haltères vers la poitrine, puis tends."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "extension_nuque_deux_halteres",
+      "nom": "Extension nuque assis avec deux haltères",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "droit",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Assis, dos contre le banc droit.",
+        "Un haltère dans chaque main derrière la tête.",
+        "Tends les bras, coudes vers le plafond."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_inverse",
+      "nom": "Curl inversé",
+      "categorie": "exercice",
+      "muscle_principal": "avant_bras",
+      "muscles_secondaires": [
+        "biceps"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Paumes vers le bas, coudes collés.",
+        "Monte les haltères sans plier les poignets.",
+        "Redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif",
+      "retrait": {
+        "raison": "Aucune raison, a réintégrer",
+        "justification_exigee": true,
+        "a_reintegrer": true
+      }
+    },
+    {
+      "id": "tenue_halteres_statique",
+      "nom": "Tenue d'haltères à bras tendus",
+      "categorie": "exercice",
+      "muscle_principal": "avant_bras",
+      "muscles_secondaires": [
+        "epaules"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 1,
+      "consignes": [
+        "Debout, haltères lourds le long du corps.",
+        "Serre fort les poignées.",
+        "Épaules basses, tiens le temps prévu."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "marche_fermier",
+      "nom": "Marche du fermier",
+      "categorie": "exercice",
+      "muscle_principal": "avant_bras",
+      "muscles_secondaires": [
+        "epaules",
+        "ventre"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 1,
+      "consignes": [
+        "Haltères lourds le long du corps.",
+        "Marche à petits pas, buste droit.",
+        "Serre fort les poignées."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "tenue_kettlebell_envers",
+      "nom": "Tenue de la kettlebell à l'envers",
+      "categorie": "exercice",
+      "muscle_principal": "avant_bras",
+      "muscles_secondaires": [
+        "epaules"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 2,
+      "consignes": [
+        "Kettlebell tenue la base en haut.",
+        "Poignet droit, coude à 90 degrés.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curls_poignet",
+      "nom": "Curls poignet",
+      "categorie": "exercice",
+      "muscle_principal": "avant_bras",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Avant-bras posés sur le banc.",
+        "Plie seulement les poignets.",
+        "Mouvement lent et contrôlé."
+      ],
+      "consignes_relues": false,
+      "statut": "exclu",
+      "raison_exclusion": "Mal au poignet."
+    },
+    {
+      "id": "curl_pupitre_dossier",
+      "nom": "Curl pupitre sur le dossier du banc",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "incline_45",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Bras posé sur le dossier à 45 degrés.",
+        "Monte l'haltère sans décoller le bras.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_pupitre_marteau",
+      "nom": "Curl pupitre prise marteau",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [
+        "avant_bras"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "incline_45",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Bras posé sur le dossier à 45 degrés.",
+        "Paume tournée vers l'intérieur.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_couche_banc_plat",
+      "nom": "Curl couché sur banc plat",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos sur le banc, bras pendants sur les côtés.",
+        "Monte sans bouger les coudes.",
+        "Haltères légers, descente contrôlée."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_serveur",
+      "nom": "Curl serveur",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [
+        "avant_bras"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Haltère tenu à deux mains sous le disque.",
+        "Coudes collés, monte vers la poitrine.",
+        "Redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_kettlebell_envers",
+      "nom": "Curl kettlebell à l'envers",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [
+        "avant_bras"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Kettlebell tenue base en haut.",
+        "Monte sans la laisser basculer.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_paumes_vers_exterieur",
+      "nom": "Curl paumes tournées vers l'extérieur",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Coudes collés, paumes vers l'avant et l'extérieur.",
+        "Monte les haltères en gardant cet angle.",
+        "Redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_concentre_debout",
+      "nom": "Curl concentré debout penché",
+      "categorie": "exercice",
+      "muscle_principal": "biceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Penché en avant, main libre sur le genou.",
+        "Bras pendant, monte vers l'épaule.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_sol_prise_serree",
+      "nom": "Développé au sol prise serrée",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [
+        "poitrine"
+      ],
+      "materiel": [
+        "halteres",
+        "tapis"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché au sol, genoux pliés.",
+        "Coudes près du corps, touche le sol.",
+        "Pousse en serrant les haltères."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "jm_press_halteres",
+      "nom": "Développé JM avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [
+        "poitrine"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché à plat, paumes face à face.",
+        "Descends les haltères vers les épaules.",
+        "Coudes vers les pieds, puis tends."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "kickback_appui_banc",
+      "nom": "Kickback un bras en appui sur le banc",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Main et genou sur le banc, dos plat.",
+        "Coude fixe, collé au corps.",
+        "Tends le bras vers l'arrière, serre en haut."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "extension_triceps_mur",
+      "nom": "Extension triceps au mur",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "mur"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Avant-bras contre le mur, corps penché.",
+        "Pousse le mur en tendant les bras.",
+        "Recule les pieds pour rendre plus dur."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pompes_inclinees_serrees_banc",
+      "nom": "Pompes serrées mains sur le banc",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [
+        "poitrine"
+      ],
+      "materiel": [
+        "banc"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Mains serrées au bord du banc.",
+        "Corps droit, coudes près du corps.",
+        "Plus facile que les pompes serrées au sol."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "extension_couche_kettlebell",
+      "nom": "Extension couché à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [],
+      "materiel": [
+        "kettlebell",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché à plat, kettlebell tenue par les cornes.",
+        "Descends vers le front, coudes fixes.",
+        "Tends les bras."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "extension_roulee",
+      "nom": "Extension roulée couché",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [
+        "poitrine"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché à plat, haltères au-dessus du front.",
+        "Descends en laissant les coudes reculer.",
+        "Ramène les coudes, puis tends les bras."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "extension_nuque_debout",
+      "nom": "Extension nuque debout avec une haltère",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [
+        "ventre"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Debout, haltère à deux mains derrière la tête.",
+        "Tends les bras, coudes vers le plafond.",
+        "Ventre serré, ne cambre pas."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "tenue_haltere_par_la_tete",
+      "nom": "Tenue d'haltère par le disque",
+      "categorie": "exercice",
+      "muscle_principal": "avant_bras",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 2,
+      "consignes": [
+        "Saisis l'haltère par le disque, bout des doigts.",
+        "Bras le long du corps.",
+        "Change de main à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "halo_extension_kettlebell",
+      "nom": "Halo à la kettlebell avec extension",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [
+        "epaules"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Fais un tour de tête avec la kettlebell.",
+        "Derrière la tête, tends les bras vers le haut.",
+        "Change de sens chaque tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "body_up",
+      "nom": "Passage avant-bras puis mains",
+      "categorie": "exercice",
+      "muscle_principal": "triceps",
+      "muscles_secondaires": [
+        "ventre",
+        "poitrine"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Planche sur les avant-bras.",
+        "Pousse sur les mains sans bouger les pieds.",
+        "Redescends sur les avant-bras, corps droit."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "extension_poignet_banc",
+      "nom": "Extension du poignet sur le banc",
+      "categorie": "exercice",
+      "muscle_principal": "avant_bras",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Avant-bras sur le banc, paumes vers le bas.",
+        "Monte le dos des mains, poignet seul.",
+        "Très léger, arrête à la moindre douleur."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "rotation_avant_bras_haltere",
+      "nom": "Rotation de l'avant-bras avec haltère",
+      "categorie": "exercice",
+      "muscle_principal": "avant_bras",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Avant-bras sur le banc, haltère tenu par un bout.",
+        "Tourne la main d'un côté puis de l'autre.",
+        "Très léger, arrête à la moindre douleur."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_couche_halteres",
+      "nom": "Développé couché avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "triceps",
+        "epaules"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché à plat, pieds au sol.",
+        "Descends les haltères au niveau de la poitrine.",
+        "Pousse vers le plafond sans claquer."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_incline_30",
+      "nom": "Développé incliné à 30 degrés",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "epaules",
+        "triceps"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "incline_30",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos sur le banc à 30 degrés.",
+        "Descends les haltères au haut de la poitrine.",
+        "Pousse vers le plafond."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_incline_45",
+      "nom": "Développé incliné à 45 degrés",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "epaules",
+        "triceps"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "incline_45",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos sur le banc à 45 degrés.",
+        "Descends les haltères au haut de la poitrine.",
+        "Pousse vers le plafond."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_couche_prise_neutre",
+      "nom": "Développé couché prise neutre",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "triceps"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché à plat, paumes face à face.",
+        "Coudes près du corps en descendant.",
+        "Pousse vers le plafond."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_incline_prise_neutre",
+      "nom": "Développé incliné prise neutre",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "epaules",
+        "triceps"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "incline_30",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Banc à 30 degrés, paumes face à face.",
+        "Descends au haut de la poitrine.",
+        "Pousse vers le plafond."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_couche_un_bras",
+      "nom": "Développé couché un bras",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "ventre",
+        "triceps"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Couché à plat, un seul haltère.",
+        "Ne te laisse pas tourner sur le côté.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_couche_alterne",
+      "nom": "Développé couché alterné",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "triceps"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Un bras pousse pendant que l'autre descend.",
+        "Dos collé au banc.",
+        "Compte un bras puis l'autre comme une fois."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_sol_halteres",
+      "nom": "Développé au sol avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "triceps"
+      ],
+      "materiel": [
+        "halteres",
+        "tapis"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché au sol, genoux pliés.",
+        "Descends jusqu'à poser les coudes.",
+        "Pousse vers le plafond."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_sol_alterne",
+      "nom": "Développé au sol alterné",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "triceps"
+      ],
+      "materiel": [
+        "halteres",
+        "tapis"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché au sol, genoux pliés.",
+        "Un bras pousse pendant que l'autre descend.",
+        "Compte un bras puis l'autre comme une fois."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_sol_un_bras",
+      "nom": "Développé au sol un bras",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "ventre",
+        "triceps"
+      ],
+      "materiel": [
+        "halteres",
+        "tapis"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Couché au sol, un seul haltère.",
+        "Coude posé au sol, puis pousse.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "developpe_sol_kettlebell",
+      "nom": "Développé au sol à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "triceps",
+        "ventre"
+      ],
+      "materiel": [
+        "kettlebell",
+        "tapis"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Couché au sol, kettlebell sur l'avant-bras.",
+        "Coude au sol, pousse vers le plafond.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "compression_halteres",
+      "nom": "Développé en serrant les haltères",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "triceps"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché à plat, haltères collés l'un à l'autre.",
+        "Serre-les fort pendant tout le mouvement.",
+        "Pousse vers le plafond."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "ecarte_couche",
+      "nom": "Écarté couché avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "epaules"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché à plat, coudes un peu pliés.",
+        "Ouvre les bras jusqu'à sentir la poitrine.",
+        "Referme comme pour serrer un arbre."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "ecarte_incline",
+      "nom": "Écarté incliné avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "epaules"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "incline_30",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Banc à 30 degrés, coudes un peu pliés.",
+        "Ouvre les bras sans descendre trop bas.",
+        "Referme au-dessus de la poitrine."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "ecarte_incline_rotation",
+      "nom": "Écarté incliné avec rotation",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "epaules"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "incline_30",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Banc à 30 degrés, paumes face à face.",
+        "Ouvre en tournant les pouces vers l'extérieur.",
+        "Referme en revenant paumes face à face."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "ecarte_un_bras",
+      "nom": "Écarté couché un bras",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "ventre"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Couché à plat, un seul haltère.",
+        "Ouvre le bras, coude un peu plié.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "ecarte_sol",
+      "nom": "Écarté au sol avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "tapis"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché au sol, coudes un peu pliés.",
+        "Ouvre jusqu'à toucher le sol avec les coudes.",
+        "Referme au-dessus de la poitrine."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pull_over_bras_plies",
+      "nom": "Pull-over bras pliés",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "dos",
+        "triceps"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché à plat, haltère tenu à deux mains.",
+        "Coudes pliés, descends derrière la tête.",
+        "Ramène au-dessus de la poitrine."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "tours_du_monde",
+      "nom": "Tours du monde couché",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "epaules"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché à plat, haltères légers sur les cuisses.",
+        "Fais un grand arc jusqu'au-dessus de la tête.",
+        "Reviens par le même chemin."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "tenue_compression_mains",
+      "nom": "Mains pressées l'une contre l'autre",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [],
+      "materiel": [],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 1,
+      "consignes": [
+        "Paumes collées devant la poitrine.",
+        "Presse les mains le plus fort possible.",
+        "Respire normalement pendant la tenue."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pompes",
+      "nom": "Pompes",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "triceps",
+        "epaules"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Mains un peu plus larges que les épaules.",
+        "Corps droit de la tête aux pieds.",
+        "Descends la poitrine près du sol."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pompes_larges",
+      "nom": "Pompes mains écartées",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "epaules"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Mains bien plus larges que les épaules.",
+        "Corps droit, ventre serré.",
+        "Descends la poitrine près du sol."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pompes_inclinees_banc",
+      "nom": "Pompes mains sur le banc",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "triceps",
+        "epaules"
+      ],
+      "materiel": [
+        "banc"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Mains au bord du banc.",
+        "Corps droit de la tête aux pieds.",
+        "Plus facile que les pompes au sol."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pompes_pieds_sureleves",
+      "nom": "Pompes pieds sur le banc",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "epaules",
+        "triceps"
+      ],
+      "materiel": [
+        "banc",
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Pieds sur le banc, mains au sol.",
+        "Corps droit, ventre serré.",
+        "Descends la poitrine près du sol."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pompes_horloge",
+      "nom": "Pompes en horloge",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "epaules",
+        "ventre"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Fais une pompe.",
+        "Déplace les mains d'un pas sur le côté.",
+        "Tourne autour des pieds comme une aiguille."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pompes_planche_cote",
+      "nom": "Pompe puis planche sur le côté",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "obliques",
+        "triceps"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Fais une pompe.",
+        "Tourne sur le côté, bras vers le plafond.",
+        "Alterne les côtés à chaque fois."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pompes_archer",
+      "nom": "Pompes archer",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "triceps",
+        "epaules"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Mains très écartées.",
+        "Descends vers une main, l'autre bras tendu.",
+        "Alterne les côtés à chaque fois."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pompes_un_bras",
+      "nom": "Pompes sur un bras",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "triceps",
+        "ventre"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Pieds écartés, une main au sol.",
+        "Commence avec la main sur le banc.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pompes_mains_halteres",
+      "nom": "Pompes mains sur les haltères",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "triceps"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Mains sur les haltères posés au sol.",
+        "Poignets droits, corps droit.",
+        "Descends plus bas qu'au sol."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pompes_essuie_glace",
+      "nom": "Pompes en essuie-glace",
+      "categorie": "exercice",
+      "muscle_principal": "poitrine",
+      "muscles_secondaires": [
+        "triceps",
+        "ventre"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Mains larges, descends vers une main.",
+        "Glisse vers l'autre main en restant bas.",
+        "Remonte, puis repars de l'autre côté."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "rowing_un_bras",
+      "nom": "Rowing un bras",
+      "categorie": "exercice",
+      "muscle_principal": "dos",
+      "muscles_secondaires": [
+        "biceps",
+        "arriere_epaules"
+      ],
+      "materiel": [
+        "halteres",
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Buste penché, main libre sur la cuisse.",
+        "Tire le poids vers la hanche.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "rowing_appui_banc_un_bras",
+      "nom": "Rowing un bras en appui sur le banc",
+      "categorie": "exercice",
+      "muscle_principal": "dos",
+      "muscles_secondaires": [
+        "biceps",
+        "arriere_epaules"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Main et genou sur le banc, dos plat.",
+        "Tire l'haltère vers la hanche.",
+        "Change de bras à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "rowing_incline_banc",
+      "nom": "Rowing sur banc incliné à 30 degrés",
+      "categorie": "exercice",
+      "muscle_principal": "dos",
+      "muscles_secondaires": [
+        "arriere_epaules",
+        "biceps"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "incline_30",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Ventre contre le banc à 30 degrés.",
+        "Tire les haltères vers les hanches.",
+        "Serre les omoplates en haut."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "rowing_incline_45",
+      "nom": "Rowing sur banc incliné à 45 degrés",
+      "categorie": "exercice",
+      "muscle_principal": "dos",
+      "muscles_secondaires": [
+        "arriere_epaules",
+        "biceps"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "incline_45",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Ventre contre le banc à 45 degrés.",
+        "Tire les haltères vers les côtes.",
+        "Serre les omoplates en haut."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "rowing_couche_banc_plat",
+      "nom": "Rowing couché sur banc plat",
+      "categorie": "exercice",
+      "muscle_principal": "dos",
+      "muscles_secondaires": [
+        "arriere_epaules",
+        "biceps"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Ventre sur le banc à plat.",
+        "Tire les haltères vers le banc.",
+        "Haltères qui ne touchent pas le sol."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "rowing_penche_deux_halteres",
+      "nom": "Rowing penché avec deux haltères",
+      "categorie": "exercice",
+      "muscle_principal": "dos",
+      "muscles_secondaires": [
+        "arriere_epaules",
+        "biceps",
+        "lombaires"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Buste penché, dos droit, genoux fléchis.",
+        "Tire les haltères vers les hanches.",
+        "Redescends sans arrondir le dos."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "rowing_penche_prise_neutre",
+      "nom": "Rowing penché prise neutre",
+      "categorie": "exercice",
+      "muscle_principal": "dos",
+      "muscles_secondaires": [
+        "biceps",
+        "lombaires"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Buste penché, paumes face à face.",
+        "Coudes près du corps, tire vers les hanches.",
+        "Dos droit pendant tout le mouvement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "rowing_penche_supination",
+      "nom": "Rowing penché paumes vers l'avant",
+      "categorie": "exercice",
+      "muscle_principal": "dos",
+      "muscles_secondaires": [
+        "biceps",
+        "lombaires"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Buste penché, paumes tournées vers l'avant.",
+        "Tire les coudes vers l'arrière.",
+        "Dos droit pendant tout le mouvement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "rowing_kettlebell_deux_mains",
+      "nom": "Rowing kettlebell à deux mains",
+      "categorie": "exercice",
+      "muscle_principal": "dos",
+      "muscles_secondaires": [
+        "biceps",
+        "lombaires"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Buste penché, kettlebell tenue par la poignée.",
+        "Tire vers le bas du ventre.",
+        "Dos droit, redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "rowing_renegat",
+      "nom": "Rowing en planche",
+      "categorie": "exercice",
+      "muscle_principal": "dos",
+      "muscles_secondaires": [
+        "ventre",
+        "obliques"
+      ],
+      "materiel": [
+        "halteres",
+        "tapis"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Planche sur les mains, sur les haltères.",
+        "Tire un haltère vers la hanche.",
+        "Hanches immobiles, alterne les bras."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pull_over_bras_tendus",
+      "nom": "Pull-over bras tendus",
+      "categorie": "exercice",
+      "muscle_principal": "dos",
+      "muscles_secondaires": [
+        "poitrine",
+        "triceps"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché à plat, haltère tenu à deux mains.",
+        "Bras presque tendus, descends derrière la tête.",
+        "Ramène au-dessus de la poitrine."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pull_over_kettlebell",
+      "nom": "Pull-over à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "dos",
+      "muscles_secondaires": [
+        "poitrine"
+      ],
+      "materiel": [
+        "kettlebell",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché à plat, kettlebell tenue par les cornes.",
+        "Descends derrière la tête, bras presque tendus.",
+        "Ramène au-dessus de la poitrine."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "haussement_epaules",
+      "nom": "Haussement d'épaules avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "dos",
+      "muscles_secondaires": [
+        "avant_bras"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Debout, haltères le long du corps.",
+        "Monte les épaules vers les oreilles.",
+        "Tiens une seconde, redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif",
+      "retrait": {
+        "raison": "J'aimais bien cet exo",
+        "justification_exigee": true,
+        "a_reintegrer": true
+      }
+    },
+    {
+      "id": "haussement_epaules_kettlebell",
+      "nom": "Haussement d'épaules à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "dos",
+      "muscles_secondaires": [
+        "avant_bras"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Kettlebell tenue à deux mains devant toi.",
+        "Monte les épaules vers les oreilles.",
+        "Redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "haussement_epaules_incline",
+      "nom": "Haussement d'épaules couché sur banc incliné",
+      "categorie": "exercice",
+      "muscle_principal": "dos",
+      "muscles_secondaires": [
+        "arriere_epaules"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "incline_45",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Ventre contre le banc à 45 degrés.",
+        "Monte les épaules vers les oreilles.",
+        "Bras tendus, redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "serrage_omoplates_incline",
+      "nom": "Serrage des omoplates sur banc incliné",
+      "categorie": "exercice",
+      "muscle_principal": "dos",
+      "muscles_secondaires": [
+        "arriere_epaules"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "incline_30",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Ventre contre le banc, bras tendus.",
+        "Rapproche les omoplates sans plier les coudes.",
+        "Petit mouvement, redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "superman",
+      "nom": "Superman",
+      "categorie": "exercice",
+      "muscle_principal": "lombaires",
+      "muscles_secondaires": [
+        "fessiers",
+        "arriere_epaules"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Allongé sur le ventre, bras devant.",
+        "Décolle bras et jambes ensemble.",
+        "Regarde le sol, redescends doucement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "superman_alterne",
+      "nom": "Superman alterné",
+      "categorie": "exercice",
+      "muscle_principal": "lombaires",
+      "muscles_secondaires": [
+        "fessiers"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Allongé sur le ventre, bras devant.",
+        "Décolle un bras et la jambe opposée.",
+        "Alterne les côtés à chaque fois."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "chien_arret",
+      "nom": "Bras et jambe opposés à quatre pattes",
+      "categorie": "exercice",
+      "muscle_principal": "lombaires",
+      "muscles_secondaires": [
+        "ventre",
+        "fessiers"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "À quatre pattes, dos plat.",
+        "Tends un bras et la jambe opposée.",
+        "Tiens une seconde, change de côté."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "nageur_sol",
+      "nom": "Nageur au sol",
+      "categorie": "exercice",
+      "muscle_principal": "lombaires",
+      "muscles_secondaires": [
+        "arriere_epaules",
+        "fessiers"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 1,
+      "consignes": [
+        "Allongé sur le ventre, bras et jambes décollés.",
+        "Bats des bras et des jambes en alternance.",
+        "Regarde le sol, ventre serré."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "goblet_squat",
+      "nom": "Goblet squat",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "fessiers",
+        "ventre"
+      ],
+      "materiel": [
+        "halteres",
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Poids tenu contre la poitrine, coudes en bas.",
+        "Descends entre les talons, dos droit.",
+        "Pousse dans les talons pour remonter."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "squat_au_poids_du_corps",
+      "nom": "Squat au poids du corps",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "fessiers"
+      ],
+      "materiel": [],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Pieds largeur d'épaules, bras devant.",
+        "Descends les fesses en arrière, dos droit.",
+        "Remonte en poussant dans les talons."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "squat_halteres",
+      "nom": "Squat avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "fessiers",
+        "lombaires"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Haltères le long du corps.",
+        "Descends les fesses en arrière, dos droit.",
+        "Remonte en poussant dans les talons."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "squat_jusqu_au_banc",
+      "nom": "Squat jusqu'au banc",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "fessiers"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos au banc, haltères le long du corps.",
+        "Descends jusqu'à effleurer le banc.",
+        "Remonte sans t'asseoir."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "squat_sumo_haltere",
+      "nom": "Squat sumo avec un haltère",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "fessiers"
+      ],
+      "materiel": [
+        "halteres",
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Pieds très écartés, pointes vers l'extérieur.",
+        "Poids tenu à deux mains entre les jambes.",
+        "Descends droit, genoux vers l'extérieur."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "squat_kettlebell_rack",
+      "nom": "Squat kettlebell tenue à l'épaule",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "ventre",
+        "obliques"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Kettlebell contre l'épaule, coude serré.",
+        "Descends droit, sans pencher sur le côté.",
+        "Change de côté à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "squat_kettlebell_bras_tendu",
+      "nom": "Squat kettlebell bras tendu au-dessus",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "epaules",
+        "ventre"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Kettlebell bras tendu au-dessus de la tête.",
+        "Descends en gardant le bras vertical.",
+        "Commence sans poids, change de bras."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "squat_bulgare",
+      "nom": "Squat bulgare",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "fessiers"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Pied arrière posé sur le banc.",
+        "Descends le genou arrière vers le sol.",
+        "Change de jambe à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "fentes_avant_halteres",
+      "nom": "Fentes avant avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "fessiers"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Grand pas en avant, buste droit.",
+        "Descends le genou arrière près du sol.",
+        "Repousse pour revenir, alterne les jambes."
+      ],
+      "consignes_relues": false,
+      "statut": "actif",
+      "retrait": {
+        "raison": "Aucune raison, a réintégrer",
+        "justification_exigee": true,
+        "a_reintegrer": true
+      }
+    },
+    {
+      "id": "fentes_arriere_halteres",
+      "nom": "Fentes arrière avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "fessiers"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Grand pas en arrière, buste droit.",
+        "Descends le genou arrière près du sol.",
+        "Reviens, alterne les jambes."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "fentes_poids_du_corps",
+      "nom": "Fentes au poids du corps",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "fessiers"
+      ],
+      "materiel": [],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Grand pas en arrière, mains sur les hanches.",
+        "Descends le genou arrière près du sol.",
+        "Reviens, alterne les jambes."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "fentes_marchees",
+      "nom": "Fentes marchées avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "fessiers"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Avance d'une fente à l'autre.",
+        "Genou arrière près du sol.",
+        "Buste droit, petits pas si la pièce est étroite."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "fentes_laterales",
+      "nom": "Fentes latérales",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "fessiers"
+      ],
+      "materiel": [
+        "halteres",
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Grand pas sur le côté, poids contre la poitrine.",
+        "Fléchis la jambe qui avance, l'autre tendue.",
+        "Reviens, alterne les côtés."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "fente_statique",
+      "nom": "Fente sur place avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "fessiers"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Pieds en fente, sans bouger les pieds.",
+        "Descends et remonte sur place.",
+        "Change de jambe à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "fente_croisee",
+      "nom": "Fente croisée arrière",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "fessiers"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Recule une jambe en croisant derrière l'autre.",
+        "Descends le genou arrière près du sol.",
+        "Reviens, alterne les jambes."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "montee_sur_banc",
+      "nom": "Montée sur le banc",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "fessiers"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "paire",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Pose un pied entier sur le banc.",
+        "Monte en poussant sur ce pied.",
+        "Redescends lentement, change de jambe."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "squat_une_jambe_banc",
+      "nom": "Squat sur une jambe jusqu'au banc",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "fessiers",
+        "ventre"
+      ],
+      "materiel": [
+        "banc"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Debout devant le banc, une jambe tendue devant.",
+        "Assieds-toi lentement sur une jambe.",
+        "Remonte sur la même jambe, change ensuite."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "chaise_mur",
+      "nom": "Chaise contre le mur",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [],
+      "materiel": [
+        "mur"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 1,
+      "consignes": [
+        "Dos au mur, cuisses parallèles au sol.",
+        "Genoux au-dessus des chevilles.",
+        "Tiens le temps prévu."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "squat_cosaque",
+      "nom": "Squat cosaque",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [
+        "fessiers"
+      ],
+      "materiel": [],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Pieds très écartés.",
+        "Descends sur une jambe, l'autre tendue.",
+        "Passe de l'autre côté en restant bas."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "squat_sissy_mur",
+      "nom": "Squat sissy avec appui au mur",
+      "categorie": "exercice",
+      "muscle_principal": "cuisses",
+      "muscles_secondaires": [],
+      "materiel": [
+        "mur"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Une main au mur, sur la pointe des pieds.",
+        "Recule le buste en avançant les genoux.",
+        "Petite amplitude, arrête si le genou tire."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "souleve_terre_jambes_tendues",
+      "nom": "Soulevé de terre jambes tendues avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "ischios",
+      "muscles_secondaires": [
+        "fessiers",
+        "lombaires"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Genoux à peine pliés, dos droit.",
+        "Descends les haltères le long des jambes.",
+        "Remonte en poussant les hanches vers l'avant."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "souleve_terre_roumain_kettlebell",
+      "nom": "Soulevé de terre roumain à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "ischios",
+      "muscles_secondaires": [
+        "fessiers",
+        "lombaires"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Kettlebell à deux mains, dos droit.",
+        "Recule les hanches, kettlebell près des jambes.",
+        "Remonte en serrant les fesses."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "souleve_terre_kettlebell",
+      "nom": "Soulevé de terre à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "ischios",
+      "muscles_secondaires": [
+        "fessiers",
+        "cuisses",
+        "lombaires"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Kettlebell au sol entre les pieds.",
+        "Dos droit, pousse le sol avec les jambes.",
+        "Redescends en reculant les hanches."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "souleve_terre_une_jambe_haltere",
+      "nom": "Soulevé de terre sur une jambe",
+      "categorie": "exercice",
+      "muscle_principal": "ischios",
+      "muscles_secondaires": [
+        "fessiers",
+        "lombaires"
+      ],
+      "materiel": [
+        "halteres",
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Poids dans la main opposée à la jambe d'appui.",
+        "Penche le buste, jambe libre vers l'arrière.",
+        "Change de jambe à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "bon_matin_haltere",
+      "nom": "Bon matin avec haltère",
+      "categorie": "exercice",
+      "muscle_principal": "ischios",
+      "muscles_secondaires": [
+        "lombaires",
+        "fessiers"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Haltère tenu contre la poitrine.",
+        "Penche le buste en reculant les hanches.",
+        "Dos droit, remonte lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pont_ischios_talons_banc",
+      "nom": "Pont talons sur le banc",
+      "categorie": "exercice",
+      "muscle_principal": "ischios",
+      "muscles_secondaires": [
+        "fessiers"
+      ],
+      "materiel": [
+        "banc",
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos au sol, talons sur le banc.",
+        "Monte les hanches en tirant les talons.",
+        "Redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pont_ischios_une_jambe_banc",
+      "nom": "Pont sur une jambe talon sur le banc",
+      "categorie": "exercice",
+      "muscle_principal": "ischios",
+      "muscles_secondaires": [
+        "fessiers"
+      ],
+      "materiel": [
+        "banc",
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Dos au sol, un talon sur le banc.",
+        "Monte les hanches, l'autre jambe levée.",
+        "Change de jambe à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "curl_jambe_haltere",
+      "nom": "Flexion de jambes couché avec haltère",
+      "categorie": "exercice",
+      "muscle_principal": "ischios",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Ventre sur le banc, haltère entre les pieds.",
+        "Plie les genoux vers les fesses.",
+        "Haltère léger, bien serré entre les pieds."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "passage_kettlebell_fente",
+      "nom": "Fente avec passage de kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "ischios",
+      "muscles_secondaires": [
+        "cuisses",
+        "fessiers"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Descends en fente arrière.",
+        "Passe la kettlebell sous la cuisse avant.",
+        "Alterne les jambes à chaque fois."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pont_fessier",
+      "nom": "Pont fessier",
+      "categorie": "exercice",
+      "muscle_principal": "fessiers",
+      "muscles_secondaires": [
+        "ischios"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos au sol, genoux pliés.",
+        "Monte les hanches en serrant les fesses.",
+        "Redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pont_fessier_haltere",
+      "nom": "Pont fessier avec haltère",
+      "categorie": "exercice",
+      "muscle_principal": "fessiers",
+      "muscles_secondaires": [
+        "ischios"
+      ],
+      "materiel": [
+        "halteres",
+        "tapis"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Haltère posé sur les hanches.",
+        "Monte les hanches en serrant les fesses.",
+        "Tiens une seconde en haut."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pont_fessier_une_jambe",
+      "nom": "Pont fessier sur une jambe",
+      "categorie": "exercice",
+      "muscle_principal": "fessiers",
+      "muscles_secondaires": [
+        "ischios"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Dos au sol, une jambe tendue en l'air.",
+        "Monte les hanches sur l'autre pied.",
+        "Change de jambe à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "hip_thrust_banc",
+      "nom": "Relevé de bassin dos au banc",
+      "categorie": "exercice",
+      "muscle_principal": "fessiers",
+      "muscles_secondaires": [
+        "ischios",
+        "cuisses"
+      ],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Haut du dos contre le banc, haltère sur les hanches.",
+        "Monte jusqu'à l'alignement épaules, hanches, genoux.",
+        "Serre les fesses en haut."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "hip_thrust_une_jambe_banc",
+      "nom": "Relevé de bassin une jambe dos au banc",
+      "categorie": "exercice",
+      "muscle_principal": "fessiers",
+      "muscles_secondaires": [
+        "ischios"
+      ],
+      "materiel": [
+        "banc"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Haut du dos contre le banc.",
+        "Monte les hanches sur un seul pied.",
+        "Change de jambe à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "kickback_fessier",
+      "nom": "Jambe tendue vers l'arrière à quatre pattes",
+      "categorie": "exercice",
+      "muscle_principal": "fessiers",
+      "muscles_secondaires": [
+        "ischios"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "À quatre pattes, dos plat.",
+        "Pousse un talon vers le plafond.",
+        "Change de jambe à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "ouverture_hanche_quatre_pattes",
+      "nom": "Ouverture de hanche à quatre pattes",
+      "categorie": "exercice",
+      "muscle_principal": "fessiers",
+      "muscles_secondaires": [],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "À quatre pattes, genou plié.",
+        "Lève le genou sur le côté.",
+        "Change de jambe à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "elevation_jambe_laterale",
+      "nom": "Elévation de jambe couché sur le côté",
+      "categorie": "exercice",
+      "muscle_principal": "fessiers",
+      "muscles_secondaires": [],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Couché sur le côté, jambes tendues.",
+        "Monte la jambe du dessus, pointe vers l'avant.",
+        "Change de côté à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "coquillage",
+      "nom": "Coquillage",
+      "categorie": "exercice",
+      "muscle_principal": "fessiers",
+      "muscles_secondaires": [],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Couché sur le côté, genoux pliés.",
+        "Ouvre le genou du dessus, pieds collés.",
+        "Change de côté à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "montee_banc_genou",
+      "nom": "Montée sur le banc avec genou levé",
+      "categorie": "exercice",
+      "muscle_principal": "fessiers",
+      "muscles_secondaires": [
+        "cuisses",
+        "ventre"
+      ],
+      "materiel": [
+        "banc"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Monte sur le banc avec une jambe.",
+        "Lève l'autre genou devant toi en haut.",
+        "Change de jambe à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "pont_grenouille",
+      "nom": "Pont plantes des pieds collées",
+      "categorie": "exercice",
+      "muscle_principal": "fessiers",
+      "muscles_secondaires": [],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos au sol, plantes des pieds collées.",
+        "Genoux ouverts, monte les hanches.",
+        "Serre les fesses en haut."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "mollets_debout_halteres",
+      "nom": "Mollets debout avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "mollets",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Debout, haltères le long du corps.",
+        "Monte sur la pointe des pieds.",
+        "Redescends lentement, talons au sol."
+      ],
+      "consignes_relues": false,
+      "statut": "actif",
+      "retrait": {
+        "raison": "Aucune raison, a réintégrer",
+        "justification_exigee": true,
+        "a_reintegrer": true
+      }
+    },
+    {
+      "id": "mollets_une_jambe",
+      "nom": "Mollets sur une jambe",
+      "categorie": "exercice",
+      "muscle_principal": "mollets",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "mur"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Une main au mur, haltère dans l'autre.",
+        "Monte sur la pointe d'un pied.",
+        "Change de jambe à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "mollets_assis_haltere",
+      "nom": "Mollets assis avec haltère",
+      "categorie": "exercice",
+      "muscle_principal": "mollets",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "banc"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Assis sur le banc, haltère sur le genou.",
+        "Monte le talon le plus haut possible.",
+        "Change de jambe à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "mollets_poids_du_corps",
+      "nom": "Mollets au poids du corps",
+      "categorie": "exercice",
+      "muscle_principal": "mollets",
+      "muscles_secondaires": [],
+      "materiel": [
+        "mur"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Mains au mur, pieds largeur de hanches.",
+        "Monte sur la pointe des pieds.",
+        "Tiens une seconde en haut."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "mollets_kettlebell",
+      "nom": "Mollets à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "mollets",
+      "muscles_secondaires": [],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Kettlebell tenue à deux mains devant toi.",
+        "Monte sur la pointe des pieds.",
+        "Redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "crunch",
+      "nom": "Crunch",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos au sol, genoux pliés.",
+        "Décolle les épaules en enroulant le dos.",
+        "Redescends lentement, nuque relâchée."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "crunch_bras_tendus",
+      "nom": "Crunch bras tendus au-dessus de la tête",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Bras tendus derrière la tête.",
+        "Décolle les épaules, bras alignés.",
+        "Redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "crunch_haltere",
+      "nom": "Crunch avec haltère",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "tapis"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Haltère tenu contre la poitrine.",
+        "Décolle les épaules en enroulant le dos.",
+        "Redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "crunch_genoux_ramenes",
+      "nom": "Crunch genoux ramenés",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Jambes levées, genoux pliés.",
+        "Rapproche épaules et genoux.",
+        "Redescends sans poser les pieds."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "releve_buste",
+      "nom": "Relevé de buste",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Pieds au sol, genoux pliés.",
+        "Monte le buste jusqu'aux genoux.",
+        "Redescends lentement, sans tirer la nuque."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "crunch_inverse",
+      "nom": "Crunch inversé",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos au sol, genoux pliés en l'air.",
+        "Décolle les hanches vers la poitrine.",
+        "Redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "releve_jambes_sol",
+      "nom": "Relevé de jambes au sol",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos au sol, mains sous les fesses.",
+        "Monte les jambes tendues à la verticale.",
+        "Redescends sans toucher le sol."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "releve_jambes_banc",
+      "nom": "Relevé de jambes sur le banc",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [],
+      "materiel": [
+        "banc"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Couché sur le banc, mains tenant le bord.",
+        "Monte les jambes à la verticale.",
+        "Redescends lentement, bas du dos collé."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "ramene_genoux_banc",
+      "nom": "Genoux ramenés assis sur le banc",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [],
+      "materiel": [
+        "banc"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "plat",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Assis au bout du banc, mains derrière.",
+        "Ramène les genoux vers la poitrine.",
+        "Tends les jambes sans toucher le sol."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "ramene_genoux_sol",
+      "nom": "Genoux ramenés assis au sol",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Assis, buste penché en arrière, mains au sol.",
+        "Ramène les genoux vers la poitrine.",
+        "Tends les jambes sans toucher le sol."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "couteau",
+      "nom": "Couteau",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Allongé, bras tendus derrière la tête.",
+        "Monte bras et jambes pour les toucher.",
+        "Redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "planche",
+      "nom": "Planche",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [
+        "epaules",
+        "lombaires"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 1,
+      "consignes": [
+        "Sur les avant-bras, corps droit.",
+        "Ventre et fesses serrés.",
+        "Tiens le temps prévu."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "planche_toucher_epaules",
+      "nom": "Planche avec toucher d'épaule",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [
+        "epaules",
+        "obliques"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Planche sur les mains, pieds écartés.",
+        "Touche une épaule avec la main opposée.",
+        "Hanches immobiles, alterne."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "dead_bug",
+      "nom": "Insecte sur le dos",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos au sol, bras et genoux en l'air.",
+        "Tends un bras et la jambe opposée.",
+        "Bas du dos collé, alterne."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "tenue_creuse",
+      "nom": "Tenue en creux",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 1,
+      "consignes": [
+        "Dos au sol, bras et jambes tendus décollés.",
+        "Bas du dos collé au sol.",
+        "Tiens le temps prévu."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "battements_jambes",
+      "nom": "Battements de jambes",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 1,
+      "consignes": [
+        "Dos au sol, jambes tendues décollées.",
+        "Fais de petits battements haut et bas.",
+        "Bas du dos collé au sol."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "ciseaux",
+      "nom": "Ciseaux",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 1,
+      "consignes": [
+        "Dos au sol, jambes tendues décollées.",
+        "Croise les jambes l'une sur l'autre.",
+        "Bas du dos collé au sol."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "grimpeur",
+      "nom": "Grimpeur",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [
+        "epaules",
+        "cuisses"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 1,
+      "consignes": [
+        "Planche sur les mains.",
+        "Ramène un genou vers la poitrine, puis l'autre.",
+        "Hanches basses, rythme régulier."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "elevation_bassin_couche",
+      "nom": "Bassin décollé jambes en l'air",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos au sol, jambes tendues vers le plafond.",
+        "Décolle les fesses en poussant les pieds.",
+        "Redescends lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "huit_kettlebell",
+      "nom": "Huit à la kettlebell entre les jambes",
+      "categorie": "exercice",
+      "muscle_principal": "ventre",
+      "muscles_secondaires": [
+        "avant_bras",
+        "fessiers"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Jambes écartées, buste penché, dos droit.",
+        "Passe la kettlebell autour des jambes en huit.",
+        "Change de main entre les jambes."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "planche_cote",
+      "nom": "Planche sur le côté",
+      "categorie": "exercice",
+      "muscle_principal": "obliques",
+      "muscles_secondaires": [
+        "ventre",
+        "epaules"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 2,
+      "consignes": [
+        "Sur un avant-bras, corps droit.",
+        "Hanches hautes, alignées.",
+        "Change de côté à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif",
+      "retrait": {
+        "raison": "non présent dans les sources fournies",
+        "justification_exigee": true,
+        "a_reintegrer": true
+      }
+    },
+    {
+      "id": "planche_cote_rotation",
+      "nom": "Planche sur le côté avec rotation",
+      "categorie": "exercice",
+      "muscle_principal": "obliques",
+      "muscles_secondaires": [
+        "ventre",
+        "epaules"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Planche sur le côté, bras en l'air.",
+        "Passe le bras sous le corps, puis remonte.",
+        "Change de côté à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "crunch_oblique",
+      "nom": "Crunch oblique",
+      "categorie": "exercice",
+      "muscle_principal": "obliques",
+      "muscles_secondaires": [
+        "ventre"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Dos au sol, genoux tombés d'un côté.",
+        "Décolle les épaules vers le plafond.",
+        "Change de côté à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "crunch_croise",
+      "nom": "Crunch coude au genou opposé",
+      "categorie": "exercice",
+      "muscle_principal": "obliques",
+      "muscles_secondaires": [
+        "ventre"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos au sol, mains près des tempes.",
+        "Amène un coude vers le genou opposé.",
+        "Alterne les côtés."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "velo",
+      "nom": "Vélo au sol",
+      "categorie": "exercice",
+      "muscle_principal": "obliques",
+      "muscles_secondaires": [
+        "ventre"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos au sol, jambes levées.",
+        "Coude vers le genou opposé, l'autre jambe tendue.",
+        "Alterne en pédalant lentement."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "touches_talons",
+      "nom": "Touches de talons",
+      "categorie": "exercice",
+      "muscle_principal": "obliques",
+      "muscles_secondaires": [
+        "ventre"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos au sol, genoux pliés, épaules décollées.",
+        "Touche un talon, puis l'autre.",
+        "Nuque relâchée."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "rotation_russe",
+      "nom": "Rotation russe",
+      "categorie": "exercice",
+      "muscle_principal": "obliques",
+      "muscles_secondaires": [
+        "ventre"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Assis, buste penché en arrière.",
+        "Tourne les épaules d'un côté à l'autre.",
+        "Dos droit, pieds au sol si besoin."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "rotation_russe_haltere",
+      "nom": "Rotation russe avec haltère",
+      "categorie": "exercice",
+      "muscle_principal": "obliques",
+      "muscles_secondaires": [
+        "ventre"
+      ],
+      "materiel": [
+        "halteres",
+        "tapis"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Assis, haltère tenu à deux mains.",
+        "Tourne les épaules d'un côté à l'autre.",
+        "Dos droit, sans arrondir."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "inclinaison_laterale_haltere",
+      "nom": "Inclinaison latérale avec haltère",
+      "categorie": "exercice",
+      "muscle_principal": "obliques",
+      "muscles_secondaires": [],
+      "materiel": [
+        "halteres",
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Debout, poids dans une main.",
+        "Penche-toi sur le côté du poids.",
+        "Remonte, change de côté à la fin."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "couteau_cote",
+      "nom": "Couteau sur le côté",
+      "categorie": "exercice",
+      "muscle_principal": "obliques",
+      "muscles_secondaires": [],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Couché sur le côté.",
+        "Monte le buste et les jambes ensemble.",
+        "Change de côté à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "essuie_glace_couche",
+      "nom": "Essuie-glace couché",
+      "categorie": "exercice",
+      "muscle_principal": "obliques",
+      "muscles_secondaires": [
+        "ventre"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Dos au sol, bras en croix, jambes en l'air.",
+        "Descends les jambes d'un côté, sans toucher.",
+        "Reviens au centre, alterne."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "marche_valise",
+      "nom": "Marche avec un seul poids",
+      "categorie": "exercice",
+      "muscle_principal": "obliques",
+      "muscles_secondaires": [
+        "avant_bras",
+        "epaules"
+      ],
+      "materiel": [
+        "halteres",
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 2,
+      "consignes": [
+        "Poids lourd dans une seule main.",
+        "Marche droit, sans pencher.",
+        "Change de main à la fin du tour."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "moulin_kettlebell",
+      "nom": "Moulin à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "obliques",
+      "muscles_secondaires": [
+        "epaules",
+        "ischios"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Kettlebell bras tendu au-dessus de la tête.",
+        "Penche-toi vers le pied opposé, regard en haut.",
+        "Apprends la technique avant de charger."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "kettlebell_swing",
+      "nom": "Kettlebell swing",
+      "categorie": "exercice",
+      "muscle_principal": "corps_entier",
+      "muscles_secondaires": [
+        "fessiers",
+        "ischios",
+        "lombaires"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Recule les hanches, kettlebell entre les jambes.",
+        "Pousse les hanches pour la lancer devant.",
+        "Apprends la technique avant de charger."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "swing_un_bras",
+      "nom": "Kettlebell swing un bras",
+      "categorie": "exercice",
+      "muscle_principal": "corps_entier",
+      "muscles_secondaires": [
+        "fessiers",
+        "ischios",
+        "obliques"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Même geste que le swing, une seule main.",
+        "Épaules face à l'avant, sans tourner.",
+        "Apprends la technique avant de charger."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "epaule_kettlebell",
+      "nom": "Épaulé à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "corps_entier",
+      "muscles_secondaires": [
+        "fessiers",
+        "epaules",
+        "avant_bras"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Lance la kettlebell des hanches vers l'épaule.",
+        "Coude serré, elle se pose sur l'avant-bras.",
+        "Apprends la technique avant de charger."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "epaule_halteres",
+      "nom": "Épaulé avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "corps_entier",
+      "muscles_secondaires": [
+        "fessiers",
+        "epaules"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Haltères aux genoux, dos droit.",
+        "Pousse les hanches, monte les haltères aux épaules.",
+        "Apprends la technique avant de charger."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "arrache_kettlebell",
+      "nom": "Arraché à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "corps_entier",
+      "muscles_secondaires": [
+        "epaules",
+        "fessiers"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Lance la kettlebell des hanches au-dessus.",
+        "Bras tendu en haut, sans choc au poignet.",
+        "Apprends la technique avant de charger."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "jete_kettlebell",
+      "nom": "Jeté à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "corps_entier",
+      "muscles_secondaires": [
+        "epaules",
+        "cuisses"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Kettlebell à l'épaule, plie un peu les genoux.",
+        "Pousse et passe sous le bras tendu.",
+        "Apprends la technique avant de charger."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "epaule_jete_kettlebell",
+      "nom": "Épaulé-jeté à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "corps_entier",
+      "muscles_secondaires": [
+        "epaules",
+        "fessiers",
+        "cuisses"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Épaulé puis jeté, sans pause.",
+        "Redescends à l'épaule, puis aux hanches.",
+        "Apprends la technique avant de charger."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "thruster_kettlebell",
+      "nom": "Squat poussé à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "corps_entier",
+      "muscles_secondaires": [
+        "cuisses",
+        "epaules"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Kettlebell contre la poitrine, descends en squat.",
+        "En remontant, pousse-la au-dessus de la tête.",
+        "Redescends-la à la poitrine en contrôle."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "thruster_halteres",
+      "nom": "Squat poussé avec haltères",
+      "categorie": "exercice",
+      "muscle_principal": "corps_entier",
+      "muscles_secondaires": [
+        "cuisses",
+        "epaules"
+      ],
+      "materiel": [
+        "halteres"
+      ],
+      "charge": "paire",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Haltères aux épaules, descends en squat.",
+        "En remontant, pousse au-dessus de la tête.",
+        "Redescends aux épaules en contrôle."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "releve_turc",
+      "nom": "Relevé turc",
+      "categorie": "exercice",
+      "muscle_principal": "corps_entier",
+      "muscles_secondaires": [
+        "epaules",
+        "ventre"
+      ],
+      "materiel": [
+        "kettlebell",
+        "tapis"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 2,
+      "consignes": [
+        "Couché, kettlebell bras tendu vers le plafond.",
+        "Lève-toi par étapes, regard sur la kettlebell.",
+        "Apprends la technique avant de charger."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "rowing_haut_sumo_kettlebell",
+      "nom": "Rowing haut sumo à la kettlebell",
+      "categorie": "exercice",
+      "muscle_principal": "corps_entier",
+      "muscles_secondaires": [
+        "epaules",
+        "fessiers"
+      ],
+      "materiel": [
+        "kettlebell"
+      ],
+      "charge": "un_poids",
+      "reglage_banc": "aucun",
+      "mesure": "fois",
+      "cotes": 1,
+      "consignes": [
+        "Pieds écartés, kettlebell entre les pieds.",
+        "Pousse les jambes, tire jusqu'au menton.",
+        "Coudes à hauteur d'épaule au plus."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    },
+    {
+      "id": "marche_ours",
+      "nom": "Marche de l'ours",
+      "categorie": "exercice",
+      "muscle_principal": "corps_entier",
+      "muscles_secondaires": [
+        "epaules",
+        "ventre"
+      ],
+      "materiel": [
+        "tapis"
+      ],
+      "charge": "aucune",
+      "reglage_banc": "aucun",
+      "mesure": "duree",
+      "cotes": 1,
+      "consignes": [
+        "À quatre pattes, genoux décollés.",
+        "Avance main et pied opposés.",
+        "Dos plat, petits pas."
+      ],
+      "consignes_relues": false,
+      "statut": "actif"
+    }
+  ]
+}

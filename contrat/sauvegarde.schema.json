@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://nbf88-atelier.github.io/ascend/contrat/sauvegarde.schema.json",
   "title": "ASCEND — Sauvegarde complète",
-  "description": "Contrat 1.0 du 28/11/2026. Fichier exporté par l'appli, seule copie de tes données hors de l'iPhone (Safari et l'appli ne partagent rien). La restauration remplace toutes les données, après confirmation.",
+  "description": "Contrat 1.1 du 28/11/2026. Fichier exporté par l'appli, seule copie de tes données hors de l'iPhone (Safari et l'appli ne partagent rien). La restauration remplace toutes les données, après confirmation.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -28,7 +28,8 @@
       "const": "sauvegarde"
     },
     "version": {
-      "const": "1.0"
+      "const": "1.1",
+      "description": "Version du contrat."
     },
     "exporte_le": {
       "type": "string",
@@ -611,7 +612,7 @@
     {
       "contrat": "ascend",
       "type": "sauvegarde",
-      "version": "1.0",
+      "version": "1.1",
       "exporte_le": "2026-11-29T18:00:00",
       "version_appli": "1.0",
       "reglages": {
@@ -622,7 +623,7 @@
       "materiel": {
         "contrat": "ascend",
         "type": "profils",
-        "version": "1.0",
+        "version": "1.1",
         "mise_a_jour": "2026-11-28",
         "profil_par_defaut": "maison_actuel",
         "profils": [
@@ -661,6 +662,7 @@
             ],
             "banc": [
               "droit",
+              "plat",
               "incline_30",
               "incline_45"
             ],
@@ -726,6 +728,7 @@
             ],
             "banc": [
               "droit",
+              "plat",
               "incline_30",
               "incline_45"
             ],
@@ -748,7 +751,7 @@
         {
           "contrat": "ascend",
           "type": "programme",
-          "version": "1.0",
+          "version": "1.1",
           "id": "programme_2026_w49",
           "nom": "Séance unique du 30 novembre",
           "semaine": "2026-W49",
@@ -792,14 +795,6 @@
                   "repos_fin_tour_s": 0,
                   "repos_avant_bloc_suivant_s": 90,
                   "exercices": [
-                    {
-                      "id": "coups_de_poing_alternes",
-                      "mesure": "fois",
-                      "cible": 30,
-                      "le_plus_possible": "aucun",
-                      "charge_kg": 0,
-                      "change": false
-                    },
                     {
                       "id": "rotations_bras_avant",
                       "mesure": "fois",

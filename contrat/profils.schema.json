@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://nbf88-atelier.github.io/ascend/contrat/profils.schema.json",
   "title": "ASCEND — Profils matériel",
-  "description": "Contrat 1.0 du 28/11/2026. Décrit le matériel disponible dans chaque lieu, avec les charges exactes en kg. Chaque séance d'un programme indique son profil. L'appli refuse une charge absente de ce profil.",
+  "description": "Contrat 1.1 du 28/11/2026. Décrit le matériel disponible dans chaque lieu, avec les charges exactes en kg. Chaque séance d'un programme indique son profil. L'appli refuse une charge absente de ce profil.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -23,7 +23,7 @@
       "description": "Type de fichier."
     },
     "version": {
-      "const": "1.0",
+      "const": "1.1",
       "description": "Version du contrat."
     },
     "mise_a_jour": {
@@ -185,10 +185,11 @@
         "banc": {
           "type": "array",
           "uniqueItems": true,
-          "description": "Réglages de banc disponibles. Liste vide : pas de banc. Le décliné est exclu.",
+          "description": "Positions disponibles : droit (dossier vertical 90°), plat (0°), incline_30, incline_45. Liste vide : pas de banc. Le décliné est exclu.",
           "items": {
             "enum": [
               "droit",
+              "plat",
               "incline_30",
               "incline_45"
             ]
@@ -217,7 +218,7 @@
     {
       "contrat": "ascend",
       "type": "profils",
-      "version": "1.0",
+      "version": "1.1",
       "mise_a_jour": "2026-11-28",
       "profil_par_defaut": "maison_actuel",
       "profils": [
@@ -256,6 +257,7 @@
           ],
           "banc": [
             "droit",
+            "plat",
             "incline_30",
             "incline_45"
           ],
@@ -321,6 +323,7 @@
           ],
           "banc": [
             "droit",
+            "plat",
             "incline_30",
             "incline_45"
           ],

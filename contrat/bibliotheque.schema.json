@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://nbf88-atelier.github.io/ascend/contrat/bibliotheque.schema.json",
   "title": "ASCEND — Bibliothèque d'exercices",
-  "description": "Contrat 1.0 du 28/11/2026. Décrit chaque exercice connu de l'appli. Le fichier réel s'appelle exercices.json (LOT 2). Coach n'utilise que les identifiants dont le statut est « actif ».",
+  "description": "Contrat 1.1 du 28/11/2026. Décrit chaque exercice connu de l'appli. Le fichier réel s'appelle exercices.json (LOT 2). Coach n'utilise que les identifiants dont le statut est « actif ».",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -22,7 +22,7 @@
       "description": "Type de fichier."
     },
     "version": {
-      "const": "1.0",
+      "const": "1.1",
       "description": "Version du contrat."
     },
     "mise_a_jour": {
@@ -66,6 +66,7 @@
         "mesure",
         "cotes",
         "consignes",
+        "consignes_relues",
         "statut"
       ],
       "properties": {
@@ -156,10 +157,11 @@
           "enum": [
             "aucun",
             "droit",
+            "plat",
             "incline_30",
             "incline_45"
           ],
-          "description": "Réglage du banc. Le décliné n'existe pas : exclu par Nicolas (trop soif, impossible de boire)."
+          "description": "droit : dossier vertical à 90° (« Mets le banc droit »). plat : banc à plat, 0° (« Mets le banc à plat »). incline_30, incline_45. Le décliné n'existe pas : exclu par Nicolas (trop soif, impossible de boire)."
         },
         "mesure": {
           "enum": [
@@ -183,6 +185,10 @@
           "items": {
             "$ref": "#/$defs/phrase_courte"
           }
+        },
+        "consignes_relues": {
+          "type": "boolean",
+          "description": "true : consignes relues par Nicolas (à l'entrée de l'exercice dans un programme, avec sa démonstration). false par défaut."
         },
         "demo": {
           "description": "Démonstration facultative. Absente : l'appli affiche les 3 consignes.",
@@ -246,6 +252,29 @@
           "type": "string",
           "format": "date",
           "description": "Facultative. Date de l'exclusion, si connue."
+        },
+        "retrait": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "raison",
+            "justification_exigee"
+          ],
+          "description": "Facultatif, seulement sur un exercice actif retiré par le passé. Coach ne le repropose qu'avec une justification.",
+          "properties": {
+            "raison": {
+              "type": "string",
+              "minLength": 2,
+              "description": "Raison tirée de l'historique ou donnée par Nicolas, mot pour mot, ou « non présent dans les sources fournies »."
+            },
+            "justification_exigee": {
+              "const": true
+            },
+            "a_reintegrer": {
+              "type": "boolean",
+              "description": "Facultatif. true : Nicolas souhaite le voir revenir."
+            }
+          }
         }
       },
       "allOf": [
@@ -338,6 +367,22 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "statut": {
+                "const": "exclu"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "retrait"
+              ]
+            }
+          }
         }
       ]
     }
@@ -346,32 +391,31 @@
     {
       "contrat": "ascend",
       "type": "bibliotheque",
-      "version": "1.0",
+      "version": "1.1",
       "mise_a_jour": "2026-11-28",
       "exercices": [
         {
-          "id": "coups_de_poing_alternes",
-          "nom": "Coups de poing alternés",
+          "id": "rotations_bras_avant",
+          "nom": "Rotations des bras vers l'avant",
           "categorie": "echauffement",
           "muscle_principal": "epaules",
-          "muscles_secondaires": [
-            "corps_entier"
-          ],
+          "muscles_secondaires": [],
           "materiel": [],
           "charge": "aucune",
           "reglage_banc": "aucun",
           "mesure": "fois",
           "cotes": 1,
           "consignes": [
-            "Garde les genoux légèrement pliés.",
-            "Frappe devant toi, bras par bras.",
-            "Reste détendu des épaules."
+            "Bras tendus sur les côtés.",
+            "Fais de grands cercles vers l'avant.",
+            "Agrandis les cercles petit à petit."
           ],
+          "consignes_relues": false,
           "statut": "actif"
         },
         {
           "id": "developpe_incline_30",
-          "nom": "Développé couché incliné à 30 degrés avec haltères",
+          "nom": "Développé incliné à 30 degrés",
           "categorie": "exercice",
           "muscle_principal": "poitrine",
           "muscles_secondaires": [
@@ -387,18 +431,11 @@
           "mesure": "fois",
           "cotes": 1,
           "consignes": [
-            "Pieds au sol, dos collé au banc.",
-            "Descends les haltères près de la poitrine.",
-            "Pousse vers le haut sans claquer."
+            "Dos sur le banc à 30 degrés.",
+            "Descends les haltères au haut de la poitrine.",
+            "Pousse vers le plafond."
           ],
-          "demo": {
-            "format": "images",
-            "fichiers": [
-              "demos/developpe_incline_30-1.webp",
-              "demos/developpe_incline_30-2.webp",
-              "demos/developpe_incline_30-3.webp"
-            ]
-          },
+          "consignes_relues": false,
           "statut": "actif"
         },
         {
@@ -407,9 +444,11 @@
           "categorie": "exercice",
           "muscle_principal": "cuisses",
           "muscles_secondaires": [
-            "fessiers"
+            "fessiers",
+            "ventre"
           ],
           "materiel": [
+            "halteres",
             "kettlebell"
           ],
           "charge": "un_poids",
@@ -417,10 +456,11 @@
           "mesure": "fois",
           "cotes": 1,
           "consignes": [
-            "Tiens la kettlebell contre la poitrine.",
-            "Descends en gardant le dos droit.",
+            "Poids tenu contre la poitrine, coudes en bas.",
+            "Descends entre les talons, dos droit.",
             "Pousse dans les talons pour remonter."
           ],
+          "consignes_relues": false,
           "statut": "actif"
         },
         {
@@ -428,7 +468,9 @@
           "nom": "Etirement de la poitrine contre un mur",
           "categorie": "etirement",
           "muscle_principal": "poitrine",
-          "muscles_secondaires": [],
+          "muscles_secondaires": [
+            "epaules"
+          ],
           "materiel": [
             "mur"
           ],
@@ -441,6 +483,7 @@
             "Tourne doucement le buste à l'opposé.",
             "Respire calmement, sans forcer."
           ],
+          "consignes_relues": false,
           "statut": "actif"
         },
         {
@@ -458,16 +501,46 @@
           "cotes": 1,
           "consignes": [
             "Buste penché, dos droit.",
-            "Coude fixe, contre le corps.",
-            "Tends le bras vers l'arrière."
+            "Coude fixe, collé au corps.",
+            "Tends le bras vers l'arrière, serre en haut."
           ],
+          "consignes_relues": false,
+          "statut": "actif",
+          "retrait": {
+            "raison": "Pas compris, triceps pas sentis.",
+            "justification_exigee": true,
+            "a_reintegrer": true
+          }
+        },
+        {
+          "id": "curls_poignet",
+          "nom": "Curls poignet",
+          "categorie": "exercice",
+          "muscle_principal": "avant_bras",
+          "muscles_secondaires": [],
+          "materiel": [
+            "halteres",
+            "banc"
+          ],
+          "charge": "paire",
+          "reglage_banc": "plat",
+          "mesure": "fois",
+          "cotes": 1,
+          "consignes": [
+            "Avant-bras posés sur le banc.",
+            "Plie seulement les poignets.",
+            "Mouvement lent et contrôlé."
+          ],
+          "consignes_relues": false,
           "statut": "exclu",
-          "raison_exclusion": "Pas compris, triceps pas sentis."
+          "raison_exclusion": "Mal au poignet."
         }
       ]
     }
   ],
   "x-regles-appli": [
-    "muscles_secondaires ne contient pas muscle_principal."
+    "muscles_secondaires ne contient pas muscle_principal.",
+    "Un exercice exclu ne porte jamais de case retrait.",
+    "Une consigne d'exercice dangereux à apprendre l'indique (« Apprends la technique avant de charger. »)."
   ]
 }
