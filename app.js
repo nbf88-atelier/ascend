@@ -1,5 +1,5 @@
 /* app.js — ASCEND, moteur.
-   Version de l'appli : 2.2 (LOT 4, étape 9 : écran d'exercice en durée, effacer toutes les données).
+   Version de l'appli : 2.3 (LOT 4, étape 9 : durée faite d'un seul côté pré-remplie).
    JavaScript pur, sans bibliothèque.
    Base IndexedDB « ascend » : l'adresse nbf88-atelier.github.io est partagée
    avec d'éventuels autres projets, qui utilisent d'autres noms de base. */
@@ -7,7 +7,7 @@
 var ASCEND = (function () {
   "use strict";
 
-  var VERSION_APPLI = "2.2";
+  var VERSION_APPLI = "2.3";
   var VERSION_STOCKAGE = 1;
   var NOM_BASE = "ascend";
   var VERSION_BASE = 1;
@@ -1774,14 +1774,15 @@ var ASCEND = (function () {
 
 
   /* Durée faite quand on arrête le chrono : secondes d'effort tenues, par côté.
-     Deux côtés : le plus petit des deux (un côté pas commencé compte 0). */
+     Deux côtés (décision de Nicolas, 18:15) : côté 2 pas commencé → le temps du côté 1 ;
+     côté 2 commencé → le plus petit des deux. */
   function dureeFaite(etape, debutMs, arretMs) {
     var phases = phasesDuree(etape), ecoule = Math.max(0, (arretMs - debutMs) / 1000), cumul = 0, efforts = [];
     phases.forEach(function (ph) {
-      if (!ph.preparation) efforts.push(Math.floor(Math.min(ph.s, Math.max(0, ecoule - cumul))));
+      if (!ph.preparation && ecoule > cumul) efforts.push(Math.floor(Math.min(ph.s, ecoule - cumul)));
       cumul += ph.s;
     });
-    return Math.min.apply(null, efforts);
+    return efforts.length ? Math.min.apply(null, efforts) : 0;
   }
   function dureeTotaleMs(etape) {
     return phasesDuree(etape).reduce(function (t, ph) { return t + ph.s; }, 0) * 1000;
