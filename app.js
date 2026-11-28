@@ -1,5 +1,5 @@
 /* app.js — ASCEND, moteur.
-   Version de l'appli : 3.5 (LOT 6 : écran de démarrage retiré, décision du 28/11, 20:10).
+   Version de l'appli : 3.6 (LOT 6 bis : cases sans zoom, rappel lundi-mercredi-vendredi, « Mon matériel » par objet).
    JavaScript pur, sans bibliothèque.
    Base IndexedDB « ascend » : l'adresse nbf88-atelier.github.io est partagée
    avec d'éventuels autres projets, qui utilisent d'autres noms de base. */
@@ -7,7 +7,7 @@
 var ASCEND = (function () {
   "use strict";
 
-  var VERSION_APPLI = "3.5";
+  var VERSION_APPLI = "3.6";
   var VERSION_STOCKAGE = 1;
   var NOM_BASE = "ascend";
   var VERSION_BASE = 1;
@@ -1302,7 +1302,10 @@ var ASCEND = (function () {
 
   /* Rappel discret : vrai si rien n'est noté aujourd'hui (ni poids, ni sommeil). */
   var TEXTE_RAPPEL = "Rien noté aujourd'hui.";
+  /* Pesée et sommeil : lundi, mercredi, vendredi (décision du 28/11, 21:39). Saisie possible les autres jours, sans rappel. */
+  var JOURS_RAPPEL = [1, 3, 5];
   function rappelSuivi(etat, maintenant) {
+    if (!contient(JOURS_RAPPEL, maintenant.getDay())) return false;
     var l = ligneDuJour(etat, jourLocal(maintenant));
     return !l || (l.pesee_kg === undefined && l.sommeil === undefined);
   }
@@ -1452,6 +1455,143 @@ var ASCEND = (function () {
     return p.nom + " : disponible.";
   }
   function texteKg(c) { return String(c).replace(".", ",") + " kg"; }
+
+
+  /* ==========================================================
+     INVENTAIRE (LOT 6 bis) — « Mon matériel » par objet et par lieu.
+     L'appli reconstruit les profils du contrat (maison_actuel, maison_noel, parents)
+     à partir des coches. Contrat et profils inchangés pour Coach.
+     ========================================================== */
+  var POSITIONS_BANC = [["droit", "Droit 90°"], ["plat", "Plat"], ["incline_30", "Incliné 30°"], ["incline_45", "Incliné 45°"]];
+  var LIEUX_MATERIEL = [["maison", "Maison", "maison_actuel"], ["parents", "Chez mes parents", "parents"]];
+  function objetsDepart() {
+    var m = PROFILS_DEPART.profils.filter(function (p) { return p.id === "maison_noel"; })[0];
+    var o = {};
+    m.paires.forEach(function (x) { o[x.id] = x; });
+    m.poids_seuls.forEach(function (x) { o[x.id] = x; });
+    return o;
+  }
+  var OBJETS_MATERIEL = [ // ordre d'affichage
+    { id: "halteres_vis", nom: "Haltères à vis", genre: "paire" },
+    { id: "banc", nom: "Banc", genre: "banc" },
+    { id: ID_BRAINGAIN, nom: "Haltères BRAINGAIN", genre: "paire", lieux: ["maison"] },
+    { id: "haltere_assemble", nom: "Haltère assemblé 12,5 kg", genre: "seul", requiert: "halteres_vis" },
+    { id: "kettlebell_12", nom: "Kettlebell 12 kg", genre: "seul" },
+    { id: "tapis", nom: "Tapis", genre: "drapeau" },
+    { id: "mur", nom: "Mur libre", genre: "drapeau" }
+  ];
+  function profilDuLieu(etat, lieu) {
+    var id = lieu === "maison" ? "maison_actuel" : "parents";
+    return etat.materiel.profils.filter(function (p) { return p.id === id; })[0];
+  }
+  function profilNoel(etat) { return etat.materiel.profils.filter(function (p) { return p.id === "maison_noel"; })[0]; }
+
+  /* Ce que l'écran affiche : { objet: { a, charges?, positions?, braingain? } } pour un lieu. */
+  function inventaire(etat, lieu) {
+    var p = profilDuLieu(etat, lieu), inv = {};
+    var paire = function (id) { return (p.paires || []).filter(function (x) { return x.id === id; })[0]; };
+    var seul = function (id) { return (p.poids_seuls || []).filter(function (x) { return x.id === id; })[0]; };
+    inv.halteres_vis = paire("halteres_vis") ? { a: true, charges: paire("halteres_vis").charges_kg.slice() } : { a: false };
+    inv.haltere_assemble = { a: !!seul("haltere_assemble") };
+    inv.kettlebell_12 = { a: !!seul("kettlebell_12") };
+    if (lieu === "maison") {
+      var n = profilNoel(etat), bg = n ? (n.paires || []).filter(function (x) { return x.id === ID_BRAINGAIN; })[0] : null;
+      inv[ID_BRAINGAIN] = !bg ? { a: false, etat: "absent" }
+        : bg.a_confirmer ? { a: false, etat: "a_confirmer" }
+        : { a: true, etat: "confirme", charges: bg.charges_kg.slice() };
+    }
+    inv.banc = { a: (p.banc || []).length > 0, positions: (p.banc || []).slice() };
+    inv.tapis = { a: p.tapis === true };
+    inv.mur = { a: p.mur === true };
+    return inv;
+  }
+
+  /* Reconstruit un profil à partir de l'inventaire d'un lieu (objets connus seulement). */
+  function construireProfil(base, inv, avecBraingain) {
+    var D = objetsDepart(), p = copie(base);
+    p.paires = []; p.poids_seuls = [];
+    if (avecBraingain) p.paires.push(avecBraingain);
+    if (inv.halteres_vis.a) { var v = copie(D.halteres_vis); v.charges_kg = inv.halteres_vis.charges.slice().sort(function (a, b) { return a - b; }); p.paires.push(v); }
+    if (inv.haltere_assemble.a && inv.halteres_vis.a) p.poids_seuls.push(copie(D.haltere_assemble));
+    if (inv.kettlebell_12.a) p.poids_seuls.push(copie(D.kettlebell_12));
+    p.banc = inv.banc.a ? POSITIONS_BANC.map(function (x) { return x[0]; }).filter(function (x) { return contient(inv.banc.positions, x); }) : [];
+    p.tapis = !!inv.tapis.a; p.mur = !!inv.mur.a;
+    return p;
+  }
+
+  var MESSAGES_INVENTAIRE = {
+    braingain_date: "Possible à partir du 25/12.",
+    une_charge: "Garde au moins une charge, ou décoche l'objet.",
+    une_position: "Garde au moins une position, ou décoche le banc.",
+    assemble: "Il faut les haltères à vis pour l'assembler."
+  };
+
+  /* Applique un changement : { lieu, objet, action: "objet"|"charge"|"position", valeur }.
+     Renvoie { ok } ou { ok:false, message }. jour : AAAA-MM-JJ. */
+  function changerMateriel(etat, ch, jour) {
+    var inv = inventaire(etat, ch.lieu), D = objetsDepart(), o = inv[ch.objet];
+    if (!o) return { ok: false, message: "Objet inconnu." };
+    var bg = null; // paire BRAINGAIN de maison_noel après changement
+    if (ch.lieu === "maison") {
+      var n0 = profilNoel(etat);
+      bg = n0 ? copie((n0.paires || []).filter(function (x) { return x.id === ID_BRAINGAIN; })[0] || null) : null;
+    }
+    if (ch.action === "objet") {
+      if (ch.objet === ID_BRAINGAIN) {
+        if (jour < DATE_BRAINGAIN) return { ok: false, message: MESSAGES_INVENTAIRE.braingain_date };
+        if (o.a) { bg = null; etat.reglages.braingain_confirme = false; } // décoché : retiré
+        else { bg = copie(D[ID_BRAINGAIN]); bg.a_confirmer = true; etat.reglages.braingain_confirme = false; } // à tester
+      } else {
+        if (ch.objet === "haltere_assemble" && !o.a && !inv.halteres_vis.a) return { ok: false, message: MESSAGES_INVENTAIRE.assemble };
+        o.a = !o.a;
+        if (ch.objet === "halteres_vis") { if (o.a) o.charges = D.halteres_vis.charges_kg.slice(); else inv.haltere_assemble.a = false; }
+        if (ch.objet === "banc" && o.a) o.positions = POSITIONS_BANC.map(function (x) { return x[0]; });
+      }
+    } else if (ch.action === "charge") {
+      var c = Number(ch.valeur);
+      if (ch.objet === ID_BRAINGAIN) {
+        if (!bg || bg.a_confirmer) return { ok: false, message: "Confirme d'abord les BRAINGAIN." };
+        if (contient(bg.charges_kg, c)) { if (bg.charges_kg.length === 1) return { ok: false, message: MESSAGES_INVENTAIRE.une_charge }; bg.charges_kg = bg.charges_kg.filter(function (x) { return x !== c; }); }
+        else bg.charges_kg = CHARGES_BRAINGAIN.filter(function (x) { return x === c || contient(bg.charges_kg, x); });
+      } else {
+        if (!o.a) return { ok: false, message: "Coche d'abord l'objet." };
+        if (contient(o.charges, c)) { if (o.charges.length === 1) return { ok: false, message: MESSAGES_INVENTAIRE.une_charge }; o.charges = o.charges.filter(function (x) { return x !== c; }); }
+        else o.charges.push(c);
+      }
+    } else if (ch.action === "position") {
+      if (!inv.banc.a) return { ok: false, message: "Coche d'abord le banc." };
+      if (contient(inv.banc.positions, ch.valeur)) { if (inv.banc.positions.length === 1) return { ok: false, message: MESSAGES_INVENTAIRE.une_position }; inv.banc.positions = inv.banc.positions.filter(function (x) { return x !== ch.valeur; }); }
+      else inv.banc.positions.push(ch.valeur);
+    } else return { ok: false, message: "Changement inconnu." };
+    // reconstruit les profils du lieu
+    etat.materiel.profils = etat.materiel.profils.map(function (p) {
+      if (ch.lieu === "maison" && p.id === "maison_actuel") return construireProfil(p, inv, null);
+      if (ch.lieu === "maison" && p.id === "maison_noel") return construireProfil(p, inv, bg);
+      if (ch.lieu === "parents" && p.id === "parents") return construireProfil(p, inv, null);
+      return p;
+    });
+    return { ok: true };
+  }
+
+  /* Texte « Copier pour Coach » : la liste à jour, puis les profils du contrat. */
+  function texteMateriel(etat, jour) {
+    function kg(l) { return l.map(function (x) { return String(x).replace(".", ","); }).join(" / ") + " kg"; }
+    var d = jour.split("-"), lignes = ["Matériel changé le " + d[2] + "/" + d[1] + ". Liste à jour :"];
+    LIEUX_MATERIEL.forEach(function (L) {
+      var inv = inventaire(etat, L[0]), l = [];
+      OBJETS_MATERIEL.forEach(function (o) {
+        var x = inv[o.id]; if (!x) return;
+        if (o.id === ID_BRAINGAIN) { l.push(x.etat === "confirme" ? o.nom + " (" + kg(x.charges) + ")" : x.etat === "a_confirmer" ? o.nom + " : à confirmer (dès le 25/12)" : null); return; }
+        if (!x.a) return;
+        if (o.id === "halteres_vis") l.push(o.nom + " (" + kg(x.charges) + ")");
+        else if (o.id === "banc") l.push("Banc : " + POSITIONS_BANC.filter(function (b) { return contient(x.positions, b[0]); }).map(function (b) { return b[1].toLowerCase(); }).join(", "));
+        else l.push(o.nom);
+      });
+      lignes.push("- " + L[1] + " : " + (l.filter(Boolean).join(" ; ") || "rien") + ".");
+    });
+    lignes.push("", "Profils (contrat ascend, type profils) :", JSON.stringify(etat.materiel, null, 2));
+    return lignes.join("\n");
+  }
 
   /* Lignes à afficher dans « Mon matériel » pour les charges retirées. */
   function chargesRetirees(etat) {
@@ -3092,60 +3232,126 @@ var ASCEND = (function () {
     }
 
     /* ---------- Mon matériel ---------- */
+    var lieuMateriel = "maison";
+    function jourMateriel() { return jourLocal(deps.horloge ? deps.horloge() : new Date()); }
+    /* Enregistre un changement de matériel : profils vérifiés par le contrat, puis « Préviens Coach ». */
+    function appliquerChangement(ch) {
+      function refus(message, r) { // l'écran est redessiné (coche remise), puis le message
+        return afficherMateriel().then(function () { var z = $("resultat-materiel"); if (z) { z.textContent = message; z.className = "resultat resultat-ko"; } return r; });
+      }
+      return chargerContrat().then(function (c) {
+        var e = stockage.lire(), r = changerMateriel(e, ch, jourMateriel());
+        if (!r.ok) return refus(r.message, r);
+        var vf = verifierFichier(c.validateur, "profils", e.materiel, { bibliotheque: c.bibliotheque });
+        if (!vf.ok) return refus(vf.cause, vf);
+        return stockage.modifier(function (x) { x.materiel = e.materiel; x.reglages.braingain_confirme = e.reglages.braingain_confirme; })
+          .then(function (m) {
+            if (!m.ok) return refus(m.cause, m);
+            return stockage.ecrireCle("materiel_a_signaler", true).then(function () { return afficherMateriel(); }).then(function () { return m; });
+          });
+      });
+    }
+
     function afficherMateriel() {
       var zone = $("zone-materiel"), etat = stockage.lire();
+      if (!zone || !etat) return Promise.resolve();
+      var jour = jourMateriel();
+      return stockage.lireCle("materiel_a_signaler").then(function (signaler) {
+        vider(zone);
+        var cl = el(doc, "div", "choix choix-jour");
+        LIEUX_MATERIEL.forEach(function (L) {
+          cl.appendChild(bouton(L[1], L[0] === lieuMateriel ? "bouton-choix choisi" : "bouton-choix", function () { lieuMateriel = L[0]; afficherMateriel(); }));
+        });
+        zone.appendChild(cl);
+        var inv = inventaire(etat, lieuMateriel);
+        OBJETS_MATERIEL.forEach(function (o) {
+          if (o.lieux && !contient(o.lieux, lieuMateriel)) return;
+          var simple = o.genre === "seul" || o.genre === "drapeau"; // sans réglage : deux par ligne
+          var x = inv[o.id], ligne = el(doc, "div", "ligne-objet");
+          if (simple) ligne.className = "ligne-objet ligne-simple";
+          var lab = el(doc, "label", "case", ""), cb = el(doc, "input", "case-objet", "");
+          cb.type = "checkbox"; cb.checked = !!x.a; cb.value = o.id;
+          lab.appendChild(cb); lab.appendChild(doc.createTextNode(" " + o.nom));
+          ligne.appendChild(lab);
+          if (o.id === ID_BRAINGAIN) {
+            var avant = jour < DATE_BRAINGAIN;
+            cb.disabled = avant;
+            if (avant) ligne.appendChild(el(doc, "p", "consigne", MESSAGES_INVENTAIRE.braingain_date));
+            cb.addEventListener("change", function () {
+              if (x.etat === "confirme") return appliquerChangement({ lieu: "maison", objet: ID_BRAINGAIN, action: "objet" });
+              var suite = x.etat === "absent" ? appliquerChangement({ lieu: "maison", objet: ID_BRAINGAIN, action: "objet" }) : Promise.resolve({ ok: true });
+              return suite.then(function (r) { if (r && r.ok !== false) afficherBraingain(); });
+            });
+            if (x.etat === "confirme") ligne.appendChild(bouton("Charges : " + x.charges.length + " sur " + CHARGES_BRAINGAIN.length, "bouton-choix", function () { afficherBraingain(); }));
+          } else {
+            cb.addEventListener("change", function () { return appliquerChangement({ lieu: lieuMateriel, objet: o.id, action: "objet" }); });
+            var reglages = null;
+            if (x.a && o.id === "halteres_vis") reglages = objetsDepart().halteres_vis.charges_kg.map(function (c) { return [c, texteKg(c), contient(x.charges, c), "charge"]; });
+            if (x.a && o.id === "banc") reglages = POSITIONS_BANC.map(function (b) { return [b[0], b[1], contient(x.positions, b[0]), "position"]; });
+            if (reglages) {
+              var ch = el(doc, "div", "choix choix-reglage");
+              reglages.forEach(function (rg) {
+                ch.appendChild(bouton(rg[1], rg[2] ? "bouton-choix choisi" : "bouton-choix", function () { return appliquerChangement({ lieu: lieuMateriel, objet: o.id, action: rg[3], valeur: rg[0] }); }));
+              });
+              ligne.appendChild(ch);
+            }
+          }
+          zone.appendChild(ligne);
+        });
+        var res = el(doc, "p", "resultat", ""); res.id = "resultat-materiel";
+        zone.appendChild(res);
+        if (signaler) {
+          var sg = el(doc, "div", "ligne-charge");
+          sg.appendChild(el(doc, "p", "alerte", "Matériel changé. Préviens Coach."));
+          sg.appendChild(bouton("Copier pour Coach", "bouton-secondaire", function () {
+            return copierTexte(texteMateriel(stockage.lire(), jourMateriel()), presse).then(function (cp) {
+              if (!cp.ok) { res.textContent = cp.message; res.className = "resultat resultat-ko"; return cp; }
+              return stockage.ecrireCle("materiel_a_signaler", false).then(function () {
+                return afficherMateriel().then(function () { var r2 = $("resultat-materiel"); if (r2) { r2.textContent = "Copié. Colle-le chez Coach."; r2.className = "resultat resultat-ok"; } return cp; });
+              });
+            });
+          }));
+          zone.appendChild(sg);
+        }
+      });
+    }
+
+    /* BRAINGAIN : à confirmer (15 cases, puis « Confirmer ») ou confirmés (15 charges à cocher). */
+    function afficherBraingain() {
+      var zone = $("zone-materiel"), etat = stockage.lire();
       if (!zone || !etat) return;
+      var inv = inventaire(etat, "maison"), x = inv[ID_BRAINGAIN];
       vider(zone);
-      var jour = jourLocal(deps.horloge ? deps.horloge() : new Date());
-      etat.materiel.profils.forEach(function (p) { zone.appendChild(el(doc, "p", "texte", texteProfil(p, etat, jour))); });
-      var res = el(doc, "div", "resultat-materiel");
-      res.id = "resultat-materiel";
-      if (!etat.reglages.braingain_confirme) {
+      zone.appendChild(el(doc, "p", "exercice-nom", "Haltères BRAINGAIN"));
+      var res = el(doc, "p", "resultat", ""); res.id = "resultat-materiel";
+      var liste = el(doc, "div", "liste-charges");
+      if (x.etat !== "confirme") {
         zone.appendChild(el(doc, "p", "consigne", "Teste chaque charge des BRAINGAIN."));
         zone.appendChild(el(doc, "p", "consigne", "Coche celles qui se règlent bien."));
-        var liste = el(doc, "div", "liste-charges");
-        var cases = CHARGES_BRAINGAIN.map(function (ch) {
-          var l = el(doc, "label", "case", "");
-          var cb = el(doc, "input", "case-charge", "");
-          cb.type = "checkbox"; cb.value = String(ch);
-          l.appendChild(cb);
-          l.appendChild(doc.createTextNode(" " + texteKg(ch)));
-          liste.appendChild(l);
-          return cb;
+        var cases = CHARGES_BRAINGAIN.map(function (c) {
+          var l = el(doc, "label", "case", ""), cb = el(doc, "input", "case-charge", "");
+          cb.type = "checkbox"; cb.value = String(c);
+          l.appendChild(cb); l.appendChild(doc.createTextNode(" " + texteKg(c)));
+          liste.appendChild(l); return cb;
         });
         zone.appendChild(liste);
-        zone.appendChild(bouton("Confirmer les charges cochées", "bouton-principal", function (ev) {
-          var b = ev && ev.target; if (b) b.disabled = true;
-          var cochees = cases.filter(function (x) { return x.checked; }).map(function (x) { return Number(x.value); });
-          return confirmerBraingain(stockage, cochees, jour).then(function (r) {
-            if (b) b.disabled = false;
-            if (!r.ok) { vider(res); afficherRefus(doc, res, r, null, presse); return r; }
-            afficherMateriel();
-            var r2 = $("resultat-materiel");
-            if (r2) r2.appendChild(el(doc, "p", "resultat resultat-ok", "BRAINGAIN confirmés : " + (CHARGES_BRAINGAIN.length - r.retirees.length) + " charges."));
-            return r;
+        zone.appendChild(bouton("Confirmer les charges cochées", "bouton-principal", function () {
+          var cochees = cases.filter(function (c) { return c.checked; }).map(function (c) { return Number(c.value); });
+          return confirmerBraingain(stockage, cochees, jourMateriel()).then(function (r) {
+            if (!r.ok) { res.textContent = r.cause + " " + r.correction; res.className = "resultat resultat-ko"; return r; }
+            return stockage.ecrireCle("materiel_a_signaler", true).then(function () { afficherMateriel(); return r; });
           });
         }));
       } else {
-        zone.appendChild(el(doc, "p", "texte", "BRAINGAIN confirmés."));
-        var ret = chargesRetirees(etat);
-        if (!ret.length) zone.appendChild(el(doc, "p", "texte", "Toutes les charges sont là."));
-        ret.forEach(function (x) {
-          var ligne = el(doc, "div", "ligne-charge");
-          ligne.appendChild(el(doc, "p", "texte", x.texte));
-          ligne.appendChild(bouton("Remettre cette charge", "bouton-secondaire", function () {
-            return remettreCharge(stockage, x.charge_kg).then(function (r) {
-              if (!r.ok) { vider(res); afficherRefus(doc, res, r, null, presse); return r; }
-              afficherMateriel();
-              var r2 = $("resultat-materiel");
-              if (r2) r2.appendChild(el(doc, "p", "resultat resultat-ok", "Charge remise : " + texteKg(r.remise) + "."));
-              return r;
-            });
+        CHARGES_BRAINGAIN.forEach(function (c) {
+          liste.appendChild(bouton(texteKg(c), contient(x.charges, c) ? "bouton-choix choisi" : "bouton-choix", function () {
+            return appliquerChangement({ lieu: "maison", objet: ID_BRAINGAIN, action: "charge", valeur: c }).then(function (r) { if (r && r.ok !== false) afficherBraingain(); });
           }));
-          zone.appendChild(ligne);
         });
+        zone.appendChild(liste);
       }
       zone.appendChild(res);
+      zone.appendChild(bouton(x.etat === "confirme" ? "Terminé" : "Annuler", "bouton-secondaire", function () { afficherMateriel(); }));
     }
 
     function commencer(seanceId) {
@@ -3615,6 +3821,10 @@ var ASCEND = (function () {
     texteCharge: texteCharge,
     texteCible: texteCible,
     texteProfil: texteProfil,
+    inventaire: inventaire,
+    changerMateriel: changerMateriel,
+    texteMateriel: texteMateriel,
+    MESSAGES_INVENTAIRE: MESSAGES_INVENTAIRE,
     joursCorrigeables: joursCorrigeables,
     lirePoids: lirePoids,
     rappelSuivi: rappelSuivi,

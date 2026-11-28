@@ -20,6 +20,7 @@
              .lien-discret .zone-effacer .bouton-danger .champ-suivi .choix-jour .rappel
    Classe ajoutée (2.8) : .zone-mot. Identifiants ajoutés (2.8) : #ouvrir-bilan, #page-bilan, #titre-bilan,
    #zone-bilan, #mot-libre, #compte-mot, #resultat-bilan.
+   Classes ajoutées (3.6) : .ligne-objet, .ligne-simple, .case-objet, .choix-reglage (Mon matériel par objet).
    Identifiants ajoutés (3.1) : #ouvrir-restaurer, #zone-restaurer ([hidden]), #titre-restaurer,
    #fichier-restauration, #detail-restauration, #annuler-restaurer, #saisie-remplacer, #refus-remplacer.
    Identifiants ajoutés (3.0) : #titre-sauvegarde, #derniere-sauvegarde, #bouton-sauvegarde, #resultat-sauvegarde.
@@ -269,3 +270,23 @@
 #page-reglages .carte-titre { font-size: 18px; margin: 0 0 4px; }
 #page-reglages .ecart { font-size: 14px; margin-bottom: 2px; }
 #page-reglages .texte { margin-bottom: 8px; }
+
+/* 3.6 : pas de zoom d'iOS quand on touche une case (texte de 16 px au moins) */
+input, textarea, select { font-size: max(16px, 1em); }
+.zone-import, .texte-coach { font-size: 16px; }
+
+/* 3.6 : « Mon matériel » par objet (tient sans défiler) */
+#zone-materiel { display: flex; flex-wrap: wrap; }
+#zone-materiel > * { width: 100%; }
+#zone-materiel > .ligne-simple { width: 50%; }
+.ligne-objet { padding: 0; border-bottom: 1px solid #e4e4e0; display: flex; flex-wrap: wrap; align-items: center; box-sizing: border-box; }
+.ligne-objet .case { min-height: 38px; font-weight: 600; font-size: 16px; flex: 1 1 auto; }
+.case-objet { width: 22px; height: 22px; }
+.ligne-objet .consigne { width: 100%; margin: -6px 0 4px 28px; font-size: 14px; color: var(--texte-doux); }
+.choix-reglage { width: 100%; margin: 0 0 6px 28px; gap: 4px; flex-wrap: nowrap; }
+.choix-reglage .bouton-choix { min-height: 34px; min-width: 0; padding: 0 6px; font-size: 14px; flex: 0 1 auto; }
+.ligne-objet > .bouton-choix { width: auto; min-height: 34px; padding: 0 10px; font-size: 14px; flex: 0 0 auto; }
+#zone-materiel .liste-charges .bouton-choix { min-height: 40px; }
+#zone-materiel .ligne-charge { margin-top: 6px; }
+#zone-materiel .ligne-charge .bouton { width: auto; flex: 0 0 auto; padding: 0 10px; min-height: 40px; }
+#zone-materiel .resultat { margin: 4px 0 0; }

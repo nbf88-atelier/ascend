@@ -3,7 +3,7 @@
    Chaque fichier est vérifié par son empreinte SHA-256 avant d'entrer dans le cache ;
    une seule empreinte fausse (fichier ancien servi par un cache) annule toute l'installation.
    Le service worker ne touche jamais aux données (IndexedDB). */
-var VERSION = "3.5";
+var VERSION = "3.6";
 var NOM = "ascend-" + VERSION;
 var FICHIERS = [
   {
@@ -12,11 +12,11 @@ var FICHIERS = [
   },
   {
     "chemin": "app.js",
-    "sha": "e0663fa99b5a9c122086c9e451df76ad501bd3c91edb6ea9483156509df406c2"
+    "sha": "d4e39156881bc50d036c9c71a1335e41e8d069ca7a1306b54b0f7ad81aa5c516"
   },
   {
     "chemin": "style.css",
-    "sha": "c5fc430c44337c0e92b7388db5cee2111161d12a846d92a7f5b4ab80f3321240"
+    "sha": "892ad8870b0567beaad739c573c5878f33410c15cc79e5c99f518977b82bfde0"
   },
   {
     "chemin": "exercices.json",
