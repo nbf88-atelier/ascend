@@ -16,7 +16,14 @@
              .chrono .chrono-fini .methode-consigne .saisie-erreur .choix .bouton-choix
              .choisi .indicateur-ecran .indicateur-ok .indicateur-secours .indicateur-ko
              .avertissement .video-secours .liste-charges .case .case-charge
-             .ligne-charge .resultat-materiel
+             .ligne-charge .resultat-materiel .menu .page .retour-page
+             .lien-discret .zone-effacer .bouton-danger
+   Identifiants ajoutés (2.2) : #bloc-reglages, #ouvrir-effacer, #resultat-effacer, #zone-effacer,
+   #titre-effacer, #saisie-effacer, #bouton-effacer, #refus-effacer, #annuler-effacer ; [hidden] sur #bloc-reglages et #zone-effacer.
+   Identifiants ajoutés (LOT 4, étape 9) : #carte-seances, #menu-accueil, #ouvrir-materiel,
+   #ouvrir-import, #ouvrir-reglages, #page-materiel, #page-import, #page-reglages.
+   États ajoutés : [hidden] sur les pages, la carte Séances, le menu, les alertes, .texte-coach.
+   Règle : aucun écran ne défile (contrôlé dans Chrome sans écran, iPhone 13 Pro Max).
    Identifiants ajoutés (LOT 4, étape 8) : #titre-materiel, #zone-materiel, #resultat-materiel.
    Bords d'écran : max(env(safe-area-inset-…), valeur fixe), jamais leur somme.
    Identifiant ajouté (LOT 4, étape 7) : #indicateur-ecran.
@@ -167,3 +174,51 @@
 .case-charge { width: 24px; height: 24px; }
 .ligne-charge { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .resultat-materiel { margin-top: 8px; }
+
+/* ==========================================================
+   SANS DÉFILEMENT (LOT 4, étape 9) — tout tient sur un écran.
+   ========================================================== */
+.menu .bouton { margin-top: 8px; }
+.page .retour-page { margin-top: 12px; }
+.alertes .alerte { margin: 0 0 8px; }
+
+/* Pendant la séance : pas d'en-tête, mise en page serrée. */
+.appli:has(#ecran-seance:not([hidden])) .entete { display: none; }
+.seance { padding: 8px var(--espace) 0; }
+.indicateur-ecran { margin: 0; font-size: 13px; }
+.seance-progression { margin: 0 0 4px; font-size: 13px; }
+.seance-titre { margin: 0 0 8px; font-size: 22px; line-height: 1.2; }
+.exercice-nom { margin: 0 0 4px; font-size: 22px; line-height: 1.2; }
+.exercice-note { margin: 0 0 4px; font-size: 15px; }
+.exercice-detail { margin: 0 0 2px; font-size: 15px; }
+.exercice-cible { margin: 4px 0 0; font-size: 34px; line-height: 1.1; }
+.exercice-lpp { margin: 0 0 4px; }
+.consigne { margin: 0 0 4px; font-size: 16px; line-height: 1.3; }
+.encadre { margin: 6px 0; padding: 10px 12px; }
+.saisie { margin: 8px 0 0; }
+.saisie-valeur { font-size: 48px; }
+.bouton-saisie { width: 80px; min-height: 72px; font-size: 34px; }
+.saisie-erreur { margin: 2px 0; font-size: 15px; }
+.chrono { margin: 6px 0; font-size: 56px; line-height: 1.1; }
+.methode-consigne { margin: 4px 0; }
+.choix { margin: 4px 0 10px; }
+.bouton-choix { min-height: 48px; }
+.question-texte { margin: 0 0 8px; }
+
+/* Actions : le bouton principal sur toute la largeur, les autres par deux. */
+.barre-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.barre-actions .bouton { margin: 0; min-height: 44px; }
+.barre-actions .bouton-principal { grid-column: 1 / -1; min-height: 52px; }
+.barre-actions .bouton-secondaire { line-height: 1.2; padding: 8px 4px; font-size: 16px; }
+.raisons { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.raisons .bouton { margin: 0; min-height: 44px; }
+.raisons p { grid-column: 1 / -1; margin: 0; }
+/* Pages de l'accueil : pas d'en-tête non plus. */
+.appli:has(.page:not([hidden])) .entete { display: none; }
+
+/* 2.2 : lien discret, effacement */
+.lien-discret { grid-column: 1 / -1; min-height: 36px !important; background: transparent; color: var(--texte-doux); text-decoration: underline; font-weight: 400; font-size: 15px; }
+.zone-effacer { width: 100%; min-height: 44px; margin: 0 0 8px; font: inherit; padding: 0 10px; box-sizing: border-box; }
+.bouton-danger { background: transparent; color: var(--ko); border: 2px solid var(--ko); }
+#ouvrir-effacer { margin-top: 12px; }
+#bouton-effacer { margin-bottom: 8px; }

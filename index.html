@@ -15,18 +15,27 @@
   </header>
 
   <main class="contenu" id="accueil">
-    <section class="carte" aria-labelledby="titre-seances">
+    <section class="carte" id="carte-seances" aria-labelledby="titre-seances">
       <h2 class="carte-titre" id="titre-seances">Séances</h2>
       <p class="texte" id="programme-actif">Aucun programme importé.</p>
       <div class="liste-seances" id="liste-seances"></div>
     </section>
 
-    <section class="carte" aria-labelledby="titre-materiel">
+    <div class="alertes" id="alertes" aria-live="polite"></div>
+
+    <nav class="menu" id="menu-accueil" aria-label="Menu">
+      <button type="button" class="bouton bouton-secondaire" id="ouvrir-materiel">Mon matériel</button>
+      <button type="button" class="bouton bouton-secondaire" id="ouvrir-import">Importer un programme</button>
+      <button type="button" class="bouton bouton-secondaire" id="ouvrir-reglages">Vérification et réglages</button>
+    </nav>
+
+    <section class="carte page" id="page-materiel" aria-labelledby="titre-materiel" hidden>
       <h2 class="carte-titre" id="titre-materiel">Mon matériel</h2>
       <div id="zone-materiel"></div>
+      <button type="button" class="bouton bouton-secondaire retour-page">Retour à l'accueil</button>
     </section>
 
-    <section class="carte" aria-labelledby="titre-import">
+    <section class="carte page" id="page-import" aria-labelledby="titre-import" hidden>
       <h2 class="carte-titre" id="titre-import">Importer un programme</h2>
       <p class="texte">Colle ici le bloc copié chez Coach.</p>
       <textarea class="zone-import" id="zone-import" rows="6" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Programme à importer"></textarea>
@@ -34,22 +43,33 @@
       <label class="bouton bouton-secondaire" for="fichier-import">Choisir un fichier</label>
       <input type="file" class="champ-fichier" id="fichier-import">
       <div class="resultat-import" id="resultat-import" aria-live="polite"></div>
+      <button type="button" class="bouton bouton-secondaire retour-page">Retour à l'accueil</button>
     </section>
 
-    <section class="carte" aria-labelledby="titre-verification">
-      <h2 class="carte-titre" id="titre-verification">Vérification</h2>
-      <p class="texte">Rejoue les tests du contrat sur cet iPhone.</p>
-      <button type="button" class="bouton bouton-principal" id="lancer-verification">Lancer la vérification</button>
-      <p class="resultat" id="resultat-verification" aria-live="polite"></p>
-      <ul class="liste-ecarts" id="liste-ecarts"></ul>
-    </section>
-
-    <section class="carte" aria-labelledby="titre-reglages">
-      <h2 class="carte-titre" id="titre-reglages">Réglages</h2>
-      <p class="reglage" id="etat-stockage">Chargement des données…</p>
-      <p class="reglage" id="taille-stockage"></p>
-      <p class="reglage" id="protection-stockage"></p>
-      <div class="alertes" id="alertes" aria-live="polite"></div>
+    <section class="carte page" id="page-reglages" aria-labelledby="titre-verification" hidden>
+      <div id="bloc-reglages">
+        <h2 class="carte-titre" id="titre-verification">Vérification</h2>
+        <p class="texte">Rejoue les tests du contrat sur cet iPhone.</p>
+        <button type="button" class="bouton bouton-principal" id="lancer-verification">Lancer la vérification</button>
+        <p class="resultat" id="resultat-verification" aria-live="polite"></p>
+        <ul class="liste-ecarts" id="liste-ecarts"></ul>
+        <h2 class="carte-titre" id="titre-reglages">Réglages</h2>
+        <p class="reglage" id="etat-stockage">Chargement des données…</p>
+        <p class="reglage" id="taille-stockage"></p>
+        <p class="reglage" id="protection-stockage"></p>
+        <button type="button" class="bouton bouton-danger" id="ouvrir-effacer">Effacer toutes les données</button>
+        <p class="resultat" id="resultat-effacer" aria-live="polite"></p>
+      </div>
+      <div id="zone-effacer" hidden>
+        <h2 class="carte-titre" id="titre-effacer">Effacer toutes les données</h2>
+        <p class="texte">Efface séances, records, programmes et matériel de cet iPhone.</p>
+        <p class="texte">Tape EFFACER, puis touche le bouton.</p>
+        <input type="text" class="zone-effacer" id="saisie-effacer" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="EFFACER" aria-label="Tape EFFACER pour confirmer">
+        <button type="button" class="bouton bouton-danger" id="bouton-effacer">Effacer pour de bon</button>
+        <p class="resultat" id="refus-effacer" aria-live="polite"></p>
+        <button type="button" class="bouton bouton-secondaire" id="annuler-effacer">Annuler</button>
+      </div>
+      <button type="button" class="bouton bouton-secondaire retour-page">Retour à l'accueil</button>
     </section>
   </main>
 

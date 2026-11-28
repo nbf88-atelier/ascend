@@ -1,5 +1,5 @@
 /* app.js — ASCEND, moteur.
-   Version de l'appli : 2.0 (LOT 4, étape 8 : Mon matériel, reprise, bords d'écran).
+   Version de l'appli : 2.2 (LOT 4, étape 9 : écran d'exercice en durée, effacer toutes les données).
    JavaScript pur, sans bibliothèque.
    Base IndexedDB « ascend » : l'adresse nbf88-atelier.github.io est partagée
    avec d'éventuels autres projets, qui utilisent d'autres noms de base. */
@@ -7,7 +7,7 @@
 var ASCEND = (function () {
   "use strict";
 
-  var VERSION_APPLI = "2.0";
+  var VERSION_APPLI = "2.2";
   var VERSION_STOCKAGE = 1;
   var NOM_BASE = "ascend";
   var VERSION_BASE = 1;
@@ -1772,6 +1772,21 @@ var ASCEND = (function () {
     return [prep, { nom: "", s: etape.cible }];
   }
 
+
+  /* Durée faite quand on arrête le chrono : secondes d'effort tenues, par côté.
+     Deux côtés : le plus petit des deux (un côté pas commencé compte 0). */
+  function dureeFaite(etape, debutMs, arretMs) {
+    var phases = phasesDuree(etape), ecoule = Math.max(0, (arretMs - debutMs) / 1000), cumul = 0, efforts = [];
+    phases.forEach(function (ph) {
+      if (!ph.preparation) efforts.push(Math.floor(Math.min(ph.s, Math.max(0, ecoule - cumul))));
+      cumul += ph.s;
+    });
+    return Math.min.apply(null, efforts);
+  }
+  function dureeTotaleMs(etape) {
+    return phasesDuree(etape).reduce(function (t, ph) { return t + ph.s; }, 0) * 1000;
+  }
+
   /* Où en est le chrono : phase en cours, secondes restantes, phases terminées. */
   function etatChrono(phases, debutMs, maintenantMs) {
     var ecoule = Math.max(0, (maintenantMs - debutMs) / 1000), cumul = 0;
@@ -1960,6 +1975,8 @@ var ASCEND = (function () {
   function vider(n) { while (n.firstChild) n.removeChild(n.firstChild); }
 
   /* Affiche un refus : lieu, cause, correction, et le bouton « Copier pour Coach ». */
+  var ECARTS_MONTRES = 1; // pas de défilement : le premier écart, puis « Et n autres écarts. »
+
   function afficherRefus(doc, conteneur, r, fichier, presse) {
     vider(conteneur);
     var bloc = el(doc, "div", "refus");
@@ -1970,13 +1987,14 @@ var ASCEND = (function () {
     var texte = texteCoach(r, fichier);
     var zone = el(doc, "textarea", "texte-coach");
     zone.readOnly = true; zone.value = texte;
+    zone.hidden = true; // montré seulement si la copie échoue (pas de défilement)
     var bouton = el(doc, "button", "bouton bouton-principal", "Copier pour Coach");
     bouton.type = "button";
     var info = el(doc, "p", "info-copie");
     bouton.addEventListener("click", function () {
       return copierTexte(texte, presse).then(function (c) {
         info.textContent = c.message;
-        if (!c.ok) { zone.focus(); zone.select(); }
+        if (!c.ok) { zone.hidden = false; zone.focus(); zone.select(); }
         return c;
       });
     });
@@ -2050,9 +2068,13 @@ var ASCEND = (function () {
           zone.textContent = texteResultat(r) + ". " + (r.ok ? MESSAGES_ECRAN.verification_ok : MESSAGES_ECRAN.verification_ko);
           zone.className = "resultat " + (r.ok ? "resultat-ok" : "resultat-ko");
         }
-        if (ecarts) r.ecarts.forEach(function (e) {
-          ecarts.appendChild(el(doc, "li", "ecart", e.id + " — " + e.description + " Attendu : " + e.attendu + ". Obtenu : " + e.obtenu + "."));
-        });
+        if (ecarts) {
+          r.ecarts.slice(0, ECARTS_MONTRES).forEach(function (e) {
+            ecarts.appendChild(el(doc, "li", "ecart", e.id + " — " + e.description + " Attendu : " + e.attendu + ". Obtenu : " + e.obtenu + "."));
+          });
+          var plus = r.ecarts.length - ECARTS_MONTRES;
+          if (plus > 0) ecarts.appendChild(el(doc, "li", "ecart", "Et " + plus + (plus === 1 ? " autre écart." : " autres écarts.")));
+        }
         return finV(r);
       }, function (e) {
         if (zone) { zone.textContent = MESSAGES_ECRAN.fichiers_introuvables.join(" "); zone.className = "resultat resultat-ko"; }
@@ -2179,6 +2201,22 @@ var ASCEND = (function () {
       else if (e === "secours") i.className = "indicateur-ecran indicateur-secours";
       else i.className = "indicateur-ecran indicateur-ko";
     }
+
+    /* Accueil sans défilement : Séances et menu ; chaque carte s'ouvre en page, avec « Retour à l'accueil ». */
+    var PAGES = ["materiel", "import", "reglages"];
+    function montrerPage(nom) {
+      PAGES.forEach(function (n) { var pg = $("page-" + n); if (pg) pg.hidden = n !== nom; });
+      ["carte-seances", "menu-accueil", "alertes"].forEach(function (id) { var x = $(id); if (x) x.hidden = !!nom; });
+      if (nom !== "reglages" && $("zone-effacer") && !$("zone-effacer").hidden) zoneEffacer(false);
+      if (win.scrollTo) try { win.scrollTo(0, 0); } catch (e) { /* jsdom */ }
+    }
+    PAGES.forEach(function (n) {
+      var b = $("ouvrir-" + n);
+      if (b) b.addEventListener("click", function () { montrerPage(n); });
+    });
+    Array.prototype.forEach.call(doc.querySelectorAll(".retour-page"), function (b) {
+      b.addEventListener("click", function () { montrerPage(null); });
+    });
 
     var aReprendre = null; // séance en cours lue au lancement (meta « seance_en_cours »)
 
@@ -2342,6 +2380,19 @@ var ASCEND = (function () {
       return enregistrerSeance().then(afficherEcran).then(function () { return { ok: true }; });
     }
 
+    /* Exercice en durée : « avant » (pas de chrono), « pendant », « apres » (chrono arrêté ou fini). */
+    function phaseDuree(e) {
+      var ch = enCours.etat.chrono;
+      if (!ch || ch.index !== enCours.etat.index) return "avant";
+      return ch.arret ? "apres" : "pendant";
+    }
+    function arreterChrono(e, arretMs) {
+      var ch = enCours.etat.chrono;
+      ch.arret = Math.min(arretMs, ch.debut + dureeTotaleMs(e));
+      ch.faite = dureeFaite(e, ch.debut, ch.arret);
+      return enregistrerSeance().then(afficherEcran);
+    }
+
     function afficherEcran() {
       var acc = $("accueil"), ecr = $("ecran-seance");
       if (!ecr || !enCours) return;
@@ -2392,24 +2443,35 @@ var ASCEND = (function () {
         ecr.appendChild(el(doc, "p", "exercice-detail", texteCharge(e, enCours.profil)));
         if (e.record_connu && e.record_connu.meilleur_tour) ecr.appendChild(el(doc, "p", "exercice-detail", "Record : " + e.record_connu.meilleur_tour + " sur un tour."));
         e.consignes.forEach(function (x) { ecr.appendChild(el(doc, "p", "consigne", x)); });
-        var sx = creerSaisie(ecr, e, valeurAffichee(e, enCours.etat));
-        if (e.mesure === "duree") {
+        var etapeDuree = e.mesure === "duree" ? phaseDuree(e) : null;
+        if (etapeDuree === "avant") {
+          /* Avant : la durée prévue en grand (cible), un seul bouton principal. */
+          actions.appendChild(bouton("Démarrer le chrono", "bouton-principal", function () {
+            enCours.etat.chrono = { index: enCours.etat.index, debut: maintenantMs(), bips: 0 };
+            bip.preparer();
+            return enregistrerSeance().then(afficherEcran);
+          }));
+          actions.appendChild(bouton("Valider sans chrono", "lien-discret", function () {
+            validerTour(enCours.deroule, enCours.etat, valeurAffichee(e, enCours.etat));
+            return enregistrerSeance().then(afficherEcran);
+          }));
+        } else if (etapeDuree === "pendant") {
+          /* Pendant : le chrono, et « Arrêter le chrono ». */
           zoneChrono = el(doc, "p", "chrono", "");
           zoneChrono.id = "chrono";
           ecr.appendChild(zoneChrono);
-          var ch = enCours.etat.chrono;
-          if (!ch || ch.index !== enCours.etat.index) {
-            actions.appendChild(bouton("Démarrer le chrono", "bouton-principal", function () {
-              enCours.etat.chrono = { index: enCours.etat.index, debut: maintenantMs(), bips: 0 };
-              bip.preparer();
-              return enregistrerSeance().then(afficherEcran);
-            }));
-          }
+          actions.appendChild(bouton("Arrêter le chrono", "bouton-principal", function () { return arreterChrono(e, maintenantMs()); }));
           tic();
+        } else {
+          /* Après (ou exercice en fois) : la valeur pré-remplie, − / +, « Valider ». */
+          var depart = etapeDuree === "apres" ? enCours.etat.chrono.faite : valeurAffichee(e, enCours.etat);
+          var sx = creerSaisie(ecr, e, depart);
+          actions.appendChild(bouton("Valider", "bouton-principal", function () { return validerSaisie(e, sx); }));
         }
-        actions.appendChild(bouton("Valider", "bouton-principal", function () { return validerSaisie(e, sx); }));
-        actions.appendChild(bouton("Passer", "bouton-secondaire", function () { afficherRaisons(ecr); }));
-        actions.appendChild(bouton("Douleur", "bouton-secondaire", function () { afficherZones(ecr); }));
+        if (etapeDuree !== "pendant") {
+          actions.appendChild(bouton("Passer", "bouton-secondaire", function () { afficherRaisons(ecr); }));
+          actions.appendChild(bouton("Douleur", "bouton-secondaire", function () { afficherZones(ecr); }));
+        }
       } else if (e.type === "methode") {
         ecr.appendChild(el(doc, "h2", "exercice-nom", e.nom));
         ecr.appendChild(el(doc, "p", "exercice-detail", "Tour " + e.tour + " sur " + e.tours + (e.reprises > 1 ? " · reprise " + e.reprise + " sur " + e.reprises : "")));
@@ -2481,8 +2543,9 @@ var ASCEND = (function () {
         term.disabled = !(notes.difficulte && notes.j_ai_aime);
         actions.appendChild(term);
       }
-      if (e.type !== "fin") actions.appendChild(bouton("Arrêter la séance", "bouton-secondaire", function () { afficherArret(ecr); }));
-      actions.appendChild(bouton("Retour", "bouton-secondaire", function () {
+      var chronoEnCours = e.type === "exercice" && e.mesure === "duree" && phaseDuree(e) === "pendant";
+      if (e.type !== "fin" && !chronoEnCours) actions.appendChild(bouton("Arrêter la séance", "bouton-secondaire", function () { afficherArret(ecr); }));
+      if (!chronoEnCours) actions.appendChild(bouton("Retour", "bouton-secondaire", function () {
         if (c.rang === 1) { afficherAccueil(); return; }
         retour(enCours.deroule, enCours.etat);
         return enregistrerSeance().then(afficherEcran);
@@ -2515,6 +2578,7 @@ var ASCEND = (function () {
       if (e.type === "exercice" && e.mesure === "duree") {
         var ch = st.chrono;
         if (!ch || ch.index !== st.index) { zoneChrono.textContent = e.cible + " s"; zoneChrono.className = "chrono"; return { reste: e.cible, attente: true }; }
+        if (ch.arret) return { reste: 0, fini: true, faite: ch.faite };
         var phases = phasesDuree(e), etatC = etatChrono(phases, ch.debut, maintenantMs());
         var enPrep = !etatC.fini && phases[etatC.phase].preparation;
         zoneChrono.textContent = enPrep ? TEXTE_PREPARATION + " " + etatC.reste + " s"
@@ -2528,6 +2592,7 @@ var ASCEND = (function () {
           bip.jouer(derniere.preparation ? "court" : "fin");
           enregistrerSeance();
         }
+        if (etatC.fini && !ch.arret) arreterChrono(e, ch.debut + dureeTotaleMs(e)); // fin du chrono : écran « après »
         return etatC;
       }
       return null;
@@ -2539,7 +2604,16 @@ var ASCEND = (function () {
 
 
 
+    /* Question (passer, douleur, arrêter) : remplace l'écran, pour tenir sans défiler. */
+    function panneau(ecr) {
+      vider(ecr);
+      zoneChrono = null;
+      var e = enCours.deroule.etapes[enCours.etat.index];
+      if (e.nom) ecr.appendChild(el(doc, "h2", "exercice-nom", e.nom));
+    }
+
     function afficherArret(ecr) {
+      panneau(ecr);
       var q = el(doc, "div", "question");
       q.appendChild(el(doc, "p", "question-texte", QUESTION_ARRET));
       q.appendChild(bouton("Arrêter", "bouton-principal", function () {
@@ -2551,6 +2625,7 @@ var ASCEND = (function () {
     }
 
     function afficherZones(ecr) {
+      panneau(ecr);
       var z = el(doc, "div", "raisons");
       z.appendChild(el(doc, "p", "texte", "Où as-tu mal ?"));
       z.appendChild(el(doc, "p", "consigne", TEXTE_DOULEUR));
@@ -2561,6 +2636,7 @@ var ASCEND = (function () {
         }));
       });
       ecr.appendChild(z);
+      ecr.appendChild(bouton("Annuler", "bouton-secondaire", function () { afficherEcran(); }));
     }
 
     /* Fin : séance faite enregistrée dans l'historique, records mis à jour, séance en cours effacée. */
@@ -2596,6 +2672,7 @@ var ASCEND = (function () {
     }
 
     function afficherRaisons(ecr) {
+      panneau(ecr);
       var z = el(doc, "div", "raisons");
       z.appendChild(el(doc, "p", "texte", "Pourquoi passer cet exercice ?"));
       RAISONS_PASSER.forEach(function (r) {
@@ -2605,7 +2682,44 @@ var ASCEND = (function () {
         }));
       });
       ecr.appendChild(z);
+      ecr.appendChild(bouton("Annuler", "bouton-secondaire", function () { afficherEcran(); }));
     }
+
+    /* « Effacer toutes les données » : saisie « EFFACER », puis base recréée vide. */
+    function zoneEffacer(ouverte) {
+      var b = $("bloc-reglages"), z = $("zone-effacer"), rf = $("refus-effacer"), ch = $("saisie-effacer");
+      if (b) b.hidden = ouverte; if (z) z.hidden = !ouverte;
+      if (rf) rf.textContent = ""; if (ch) ch.value = "";
+      if (ouverte) { var r0 = $("resultat-effacer"); if (r0) r0.textContent = ""; }
+    }
+    function effacer() {
+      var champ = $("saisie-effacer"), refus = $("refus-effacer"), res = $("resultat-effacer"), bt = $("bouton-effacer");
+      if (bt) bt.disabled = true;
+      var fin = function (r) { if (bt) bt.disabled = false; return r; };
+      return stockage.effacerTout(champ ? champ.value.trim() : "").then(function (r) {
+        if (!r.ok) {
+          if (refus) { refus.textContent = r.cause + " " + r.correction; refus.className = "resultat resultat-ko"; }
+          return fin(r);
+        }
+        zoneEffacer(false);
+        enCours = null; aReprendre = null; cacheContrat = null;
+        try { maintien.arreter(); } catch (e) { /* rien */ }
+        return stockage.charger().then(function (c) {
+          if (res) { res.textContent = c.ok ? "Données effacées. L'appli repart de zéro." : c.cause + " " + c.correction; res.className = "resultat " + (c.ok ? "resultat-ok" : "resultat-ko"); }
+          var zt = $("taille-stockage"); if (zt) zt.textContent = texteTaille(stockage.tailleDonnees());
+          var ze = $("etat-stockage"); if (ze && c.ok) ze.textContent = "Premier lancement : données créées.";
+          var za = $("alertes"); if (za) vider(za);
+          afficherAccueil();
+          return fin({ ok: c.ok });
+        });
+      });
+    }
+    var btEff = $("bouton-effacer");
+    if (btEff) btEff.addEventListener("click", function () { effacer(); });
+    var btOuvEff = $("ouvrir-effacer");
+    if (btOuvEff) btOuvEff.addEventListener("click", function () { zoneEffacer(true); });
+    var btAnnEff = $("annuler-effacer");
+    if (btAnnEff) btAnnEff.addEventListener("click", function () { zoneEffacer(false); });
 
     var btVerif = $("lancer-verification");
     if (btVerif) btVerif.addEventListener("click", function () { lancerVerification(); });
@@ -2619,7 +2733,7 @@ var ASCEND = (function () {
     });
 
     return { stockage: stockage, pret: pret, lancerVerification: lancerVerification, importer: importer, lireFichier: lireFichier,
-             commencer: commencer, reprendre: reprendre, afficherAccueil: afficherAccueil, enCours: function () { return enCours; }, tic: tic, maintien: maintien };
+             commencer: commencer, reprendre: reprendre, effacer: effacer, afficherAccueil: afficherAccueil, enCours: function () { return enCours; }, tic: tic, maintien: maintien };
   }
 
   return {
@@ -2674,6 +2788,7 @@ var ASCEND = (function () {
     texteCharge: texteCharge,
     texteCible: texteCible,
     texteProfil: texteProfil,
+    dureeFaite: dureeFaite,
     creerMaintien: creerMaintien,
     texteEcranReste: texteEcranReste,
     TEXTES_MAINTIEN: TEXTES_MAINTIEN,
