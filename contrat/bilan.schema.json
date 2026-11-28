@@ -776,7 +776,7 @@
       "semaine": "2026-W49",
       "du": "2026-11-30",
       "au": "2026-12-06",
-      "genere_le": "2026-12-06T20:00:00",
+      "genere_le": "2026-12-06T20:00:00+01:00",
       "programme_id": "programme_2026_w49",
       "phase": {
         "nom": "Programme 1",

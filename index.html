@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- index.html — ASCEND, version de travail du LOT 3 (moteur et vérification). -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <title>ASCEND</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="appli" data-ascend="auto">
+  <header class="entete">
+    <h1 class="titre">ASCEND</h1>
+    <p class="version" id="version-appli">Version</p>
+  </header>
+
+  <main class="contenu">
+    <section class="carte" aria-labelledby="titre-import">
+      <h2 class="carte-titre" id="titre-import">Importer un programme</h2>
+      <p class="texte">Colle ici le bloc copié chez Coach.</p>
+      <textarea class="zone-import" id="zone-import" rows="6" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Programme à importer"></textarea>
+      <button type="button" class="bouton bouton-principal" id="bouton-importer">Vérifier et importer</button>
+      <label class="bouton bouton-secondaire" for="fichier-import">Choisir un fichier</label>
+      <input type="file" class="champ-fichier" id="fichier-import">
+      <div class="resultat-import" id="resultat-import" aria-live="polite"></div>
+    </section>
+
+    <section class="carte" aria-labelledby="titre-verification">
+      <h2 class="carte-titre" id="titre-verification">Vérification</h2>
+      <p class="texte">Rejoue les tests du contrat sur cet iPhone.</p>
+      <button type="button" class="bouton bouton-principal" id="lancer-verification">Lancer la vérification</button>
+      <p class="resultat" id="resultat-verification" aria-live="polite"></p>
+      <ul class="liste-ecarts" id="liste-ecarts"></ul>
+    </section>
+
+    <section class="carte" aria-labelledby="titre-reglages">
+      <h2 class="carte-titre" id="titre-reglages">Réglages</h2>
+      <p class="reglage" id="etat-stockage">Chargement des données…</p>
+      <p class="reglage" id="taille-stockage"></p>
+      <p class="reglage" id="protection-stockage"></p>
+      <div class="alertes" id="alertes" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

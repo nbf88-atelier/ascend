@@ -1,5 +1,6 @@
 # ASCEND — Contrat de données — Conventions communes
-Version du contrat : 1.1 — 28/11/2026 (révision de 14:45)
+Version du contrat : 1.1 — 28/11/2026 (révision de 16:00)
+Révision du 28/11/2026, 16:00 : dates avec heure obligatoirement avec fuseau ; 2 exemples corrigés ; 111 tests.
 
 ## 1. En-tête de chaque fichier
 Chaque fichier JSON commence par ces trois champs :
@@ -20,6 +21,8 @@ L'appli refuse un fichier sans ces champs ou d'une version inconnue.
 - Durées : secondes, nombre entier (90, pas "1 min 30").
 - Dates : AAAA-MM-JJ. Heures : AAAA-MM-JJTHH:MM:SS, heure de Paris.
 - Les formats date et date-time sont toujours vérifiés.
+  date : AAAA-MM-JJ, jour réel du calendrier.
+  date-time : RFC 3339 avec fuseau obligatoire, par exemple 2026-11-29T18:00:00+01:00.
 - Semaine : du lundi au dimanche, notée AAAA-Www (2026-W49).
 - Banc : "droit" = dossier vertical à 90° (« Mets le banc droit ») ; "plat" = banc à plat, 0° (« Mets le banc à plat ») ;
   "incline_30" (« Mets le banc à 30 degrés ») ; "incline_45" (« Mets le banc à 45 degrés »). Le décliné n'existe pas.
@@ -149,7 +152,7 @@ repos avant le bloc suivant ; puis chaque exercice : inconnu, exclu, mesure,
 conflit de réglage.
 
 ## 12. Tests
-- contrat/tests.json liste les cas de référence (109 tests, 25 codes).
+- contrat/tests.json liste les cas de référence (111 tests, 25 codes).
 - Les modifications s'appliquent en JSON Patch strict : un replace ou un remove
   sur un chemin absent est une erreur d'application du test, jamais un refus.
 - La vérification codée dans l'appli doit donner exactement les mêmes résultats.

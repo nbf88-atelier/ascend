@@ -1,0 +1,103 @@
+/* style.css — ASCEND, version 1 de Claude (apparence minimale).
+   Contrat de style : la feuille définitive (ChatGPT, LOT 8) ne change que ces
+   variables et ces classes. Elle ne touche jamais au HTML ni au JS.
+
+   Variables : --fond, --surface, --texte, --texte-doux, --accent, --ok, --ko,
+               --alerte, --rayon, --espace, --police.
+   Classes : .appli .entete .titre .version .contenu .carte .carte-titre .texte
+             .bouton .bouton-principal .resultat .resultat-ok .resultat-ko
+             .liste-ecarts .ecart .reglage .alertes .alerte
+             .refus .refus-lieu .refus-detail .refus-cause .refus-correction
+             .info-copie .texte-coach .zone-import .bouton-secondaire
+             .champ-fichier .resultat-import .question .question-texte
+   États : [disabled] sur .bouton (action en cours), [readonly] sur .texte-coach. */
+
+:root {
+  --fond: #f4f4f2;
+  --surface: #ffffff;
+  --texte: #1c1c1e;
+  --texte-doux: #5c5c60;
+  --accent: #1f5fbf;
+  --ok: #1d7a3a;
+  --ko: #b3261e;
+  --alerte: #8a5a00;
+  --rayon: 12px;
+  --espace: 16px;
+  --police: -apple-system, system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+.appli {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: var(--police);
+  font-size: 17px;
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%;
+}
+
+.entete { padding: calc(var(--espace) * 2) var(--espace) var(--espace); }
+.titre { margin: 0; font-size: 28px; }
+.version { margin: 4px 0 0; color: var(--texte-doux); font-size: 14px; }
+
+.contenu { padding: 0 var(--espace) calc(var(--espace) * 3); }
+
+.carte {
+  background: var(--surface);
+  border-radius: var(--rayon);
+  padding: var(--espace);
+  margin-bottom: var(--espace);
+}
+.carte-titre { margin: 0 0 8px; font-size: 20px; }
+.texte { margin: 0 0 12px; color: var(--texte-doux); }
+
+.bouton {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--rayon);
+  font: inherit;
+  font-weight: 600;
+}
+.bouton-principal { background: var(--accent); color: #ffffff; }
+.bouton-secondaire {
+  margin-top: 8px;
+  background: transparent;
+  color: var(--accent);
+  border: 2px solid var(--accent);
+  text-align: center;
+  line-height: 44px;
+}
+.bouton[disabled] { opacity: 0.5; }
+.zone-import {
+  width: 100%;
+  min-height: 140px;
+  margin-bottom: 12px;
+  font: 14px/1.4 ui-monospace, monospace;
+}
+.champ-fichier { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.resultat-import { margin-top: 12px; }
+.question { border-left: 4px solid var(--alerte); padding-left: 12px; }
+.question-texte { margin: 0 0 12px; font-weight: 600; }
+
+.resultat { margin: 12px 0 0; font-weight: 600; }
+.resultat-ok { color: var(--ok); }
+.resultat-ko { color: var(--ko); }
+
+.liste-ecarts { margin: 8px 0 0; padding-left: 20px; }
+.ecart { margin-bottom: 6px; color: var(--ko); }
+
+.reglage { margin: 0 0 8px; }
+.alertes { margin: 0; }
+.alerte { margin: 8px 0 0; color: var(--alerte); font-weight: 600; }
+
+.refus { border-left: 4px solid var(--ko); padding-left: 12px; }
+.refus-lieu { margin: 0 0 4px; font-weight: 600; }
+.refus-detail { margin: 0 0 4px; color: var(--texte-doux); }
+.refus-cause { margin: 0 0 4px; }
+.refus-correction { margin: 0 0 12px; }
+.info-copie { margin: 8px 0; color: var(--texte-doux); }
+.texte-coach { width: 100%; min-height: 160px; font: 14px/1.4 ui-monospace, monospace; }

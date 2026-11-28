@@ -89,7 +89,7 @@
     },
     {
       "id": "squat_poids_du_corps",
-      "nom": "Squat au poids du corps",
+      "nom": "Squat au poids du corps, échauffement",
       "categorie": "echauffement",
       "muscle_principal": "cuisses",
       "muscles_secondaires": [

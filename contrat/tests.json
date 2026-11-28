@@ -1455,7 +1455,7 @@
           "op": "add",
           "path": "/journal_ecran/-",
           "value": {
-            "date_heure": "2026-12-01T10:00:00",
+            "date_heure": "2026-12-01T10:00:00+01:00",
             "evenement": "panne"
           }
         }
@@ -1523,6 +1523,36 @@
         }
       ],
       "attendu": "valide"
+    },
+    {
+      "id": "sav_10",
+      "schema": "sauvegarde",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Date d'export sans fuseau horaire.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/exporte_le",
+          "value": "2026-11-29T18:00:00"
+        }
+      ],
+      "attendu": "refuse"
+    },
+    {
+      "id": "bil_19",
+      "schema": "bilan",
+      "base_exemple": 1,
+      "niveau": "schema",
+      "description": "Date de génération mal écrite.",
+      "operations": [
+        {
+          "op": "replace",
+          "path": "/genere_le",
+          "value": "2026-12-06 20:00"
+        }
+      ],
+      "attendu": "refuse"
     },
     {
       "id": "coh_01",
